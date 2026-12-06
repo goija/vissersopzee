@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nehalennia — Transcribeer- &amp; Boekenopslag (Zero-Cloud / W3C Solid POD)</title>
+  <style>
+    /* =========================================================================
+       NEHALENNIA — TRANSCRIBEER-, SCAN- & BOEKENOPSLAG (ZERO-CDN, 100% LOKAAL)
+       Palet: Helder wit (#FFFFFF / #FAFAFA), Zeeuws meekrab-rood (#A31C1C),
+              Antraciet typografie (#1A1D21), Basislettertype 19px (A+ standaard)
+       ========================================================================= */
+    :root {
+      --bg-page: #FAFAFA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3F4F6;
+      --meekrab: #A31C1C;
+      --meekrab-dark: #7F1414;
+      --meekrab-soft: #FDF2F2;
+      --text-main: #1A1D21;
+      --text-muted: #4B5563;
+      --border: #D1D5DB;
+      --border-strong: #9CA3AF;
+      --ok: #166534;
+      --ok-bg: #DCFCE7;
+      --warn: #92400E;
+      --warn-bg: #FEF3C7;
+      --info: #1E40AF;
+      --info-bg: #DBEAFE;
+      --err: #991B1B;
+      --err-bg: #FEE2E2;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      --base-font: 19px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-size: var(--base-font);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--bg-card);
+      border-bottom: 3px solid var(--meekrab);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius);
+      background: var(--meekrab);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* NAVIGATIE TABBLADEN */
+    nav.main-nav {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      cursor: pointer;
+      min-height: 44px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--meekrab);
+      color: var(--meekrab);
+    }
+
+    .nav-btn.active {
+      background: var(--meekrab);
+      border-color: var(--meekrab);
+      color: #FFFFFF;
+    }
+
+    /* CONTAINER & SECTIES */
+    main {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 1.2rem;
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.2rem;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 0.8rem 1.1rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .card-body { padding: 1.1rem; }
+
+    /* KNOPPEN & FORMULIERELEMENTEN */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.48rem 0.88rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--bg-subtle);
+      border-color: var(--text-main);
+    }
+
+    .btn-primary {
+      background: var(--meekrab);
+      border-color: var(--meekrab);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--meekrab-dark);
+      border-color: var(--meekrab-dark);
+    }
+
+    .btn-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+
+    .btn-ok:hover { background: #14532D; }
+
+    .btn-dark {
+      background: #1A1D21;
+      border-color: #1A1D21;
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover { background: #374151; }
+
+    .btn-sm {
+      font-size: 0.76rem;
+      padding: 0.32rem 0.62rem;
+      min-height: 36px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--text-main);
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="password"],
+    input[type="search"],
+    input[type="number"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 0.52rem 0.72rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--meekrab);
+      outline-offset: 1px;
+      border-color: var(--meekrab);
+    }
+
+    /* SCHAKELAARS (TOGGLE SWITCHES) */
+    .switch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .switch-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-page);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-item:hover {
+      border-color: var(--meekrab);
+    }
+
+    .switch-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: #CBD5E1;
+      border-radius: 999px;
+      transition: background 0.18s ease;
+    }
+
+    .toggle-slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: transform 0.18s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    .toggle-switch input:checked + .toggle-slider {
+      background: var(--meekrab);
+    }
+
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(20px);
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .badge-ok { background: var(--ok-bg); border-color: #86EFAC; color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); border-color: #FCD34D; color: var(--warn); }
+    .badge-info { background: var(--info-bg); border-color: #93C5FD; color: var(--info); }
+    .badge-meekrab { background: var(--meekrab-soft); border-color: var(--meekrab); color: var(--meekrab); }
+
+    /* GRIDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 720px) {
+      .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+      .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    /* SCANNER VIEWPORT */
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      background: #111827;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viewport-wrap.large { min-height: 540px; }
+
+    #scannerVideo, #scannerPreviewImg {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      display: none;
+    }
+
+    .viewport-placeholder {
+      color: #D1D5DB;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+    }
+
+    .scanner-grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      background-image:
+        linear-gradient(to right, rgba(163, 28, 28, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(163, 28, 28, 0.35) 1px, transparent 1px);
+      background-size: 50% 100%, 100% 12.5%;
+    }
+
+    .scanner-grid-overlay.visible { display: block; }
+
+    .snap-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+    }
+
+    .snap-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .snap-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      background: #111827;
+    }
+
+    .snap-card-body {
+      padding: 0.45rem;
+      font-size: 0.74rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    /* BOEKEN & PAGINA'S */
+    .book-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--meekrab);
+      border-radius: var(--radius);
+      padding: 0.85rem;
+      margin-bottom: 0.75rem;
+      background: #FFFFFF;
+    }
+
+    .book-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .book-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .book-text {
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      margin: 0.5rem 0;
+      padding: 0.65rem;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      word-break: break-all;
+    }
+
+    .serif-mode { font-family: var(--font-serif); }
+
+    .hash-bar {
+      background: #1A1D21;
+      color: #FDE68A;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: var(--radius);
+      word-break: break-all;
+      margin: 0.7rem 0;
+    }
+
+    /* TOAST & INLINE BEVESTIGING */
+    #toastBox {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 92vw;
+    }
+
+    .toast {
+      background: #1A1D21;
+      color: #FFFFFF;
+      border-left: 5px solid var(--meekrab);
+      padding: 0.72rem 0.95rem;
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .inline-confirm {
+      display: none;
+      padding: 0.75rem;
+      background: var(--err-bg);
+      border: 1px solid #FCA5A5;
+      border-radius: var(--radius);
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--err);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .inline-confirm.visible { display: flex; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">NH</div>
+    <div>
+      <h1>Nehalennia — Transcribeer- &amp; Boekenopslag</h1>
+      <p>Boeken Inlezen &bull; WebRTC Scanner &bull; Omzetter &amp; Schakelaars &bull; Zero-Cloud / W3C Solid POD</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span class="badge badge-ok">100% Lokaal / Zero-Cloud</span>
+    <span class="badge badge-meekrab" id="hdrPageCount">0 pagina's</span>
+    <div style="display:flex; gap:0.25rem;" aria-label="Lettergrootte">
+      <button type="button" class="btn-sm" id="fontDec">A-</button>
+      <button type="button" class="btn-sm" id="fontReset">19px</button>
+      <button type="button" class="btn-sm" id="fontInc">A+</button>
+    </div>
+  </div>
+</header>
+
+<!-- HOOFDNAVIGATIE -->
+<nav class="main-nav" role="tablist" aria-label="Hoofdsecties">
+  <button type="button" class="nav-btn active" data-section="sec-studio" role="tab">1. Transcribeer &amp; Boekenopslag</button>
+  <button type="button" class="nav-btn" data-section="sec-scanner" role="tab">2. WebRTC Scanner (<span id="navSnapCount">0</span>)</button>
+  <button type="button" class="nav-btn" data-section="sec-converter" role="tab">3. Omzetter &amp; Schakelaars</button>
+  <button type="button" class="nav-btn" data-section="sec-export" role="tab">4. Import, Export &amp; Solid POD</button>
+</nav>
+
+<main>
+  <!-- =====================================================================
+       SECTIE 1: TRANSCRIBEER STUDIO & BOEKENOPSLAG
+       ===================================================================== -->
+  <section id="sec-studio" class="tab-section active">
+    <div class="card">
+      <div class="card-header">
+        <h2>Boekpagina Transcriberen &amp; Opslaan in Nehalennia</h2>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn-sm" id="btnToggleSerif">Lettertype: Sans / Serif</button>
+          <span class="badge badge-info">Automatische SHA-256</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="grid-2">
+          <!-- LINKERKOLOM: BRONBEELD OF INGELEZEN PAGINA -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+              <label style="margin:0;">Bronbeeld (Scan / Foto van boekpagina)</label>
+              <input type="file" id="studioImageInput" accept="image/*" style="width:auto; font-size:0.76rem; padding:0.3rem 0.5rem;">
+            </div>
+            <div class="viewport-wrap" style="min-height:360px;">
+              <img id="studioRefImg" alt="Ingelezen boekpagina" style="width:100%; max-height:520px; object-fit:contain; display:none;">
+              <div id="studioImgPlaceholder" class="viewport-placeholder">
+                Geen bronbeeld geladen.<br>
+                Kies een afbeelding hierboven of maak een opname in <strong>2. WebRTC Scanner</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- RECHTERKOLOM: METADATA & TRANSCRIPTIE EDITOR -->
+          <form id="formSavePage" class="form-grid">
+            <div class="form-grid cols-2">
+              <div>
+                <label for="bookTitle">Boektitel / Werk</label>
+                <input type="text" id="bookTitle" placeholder="bijv. Oudheidkundig Woordenboek" required>
+              </div>
+              <div>
+                <label for="bookAuthor">Auteur / Uitgever / Jaar</label>
+                <input type="text" id="bookAuthor" placeholder="bijv. Redactie, 1898">
+              </div>
+            </div>
+            <div class="form-grid cols-3">
+              <div>
+                <label for="pageNum">Pagina / Folio</label>
+                <input type="text" id="pageNum" placeholder="bijv. p. 412 (Romulus–Sacra Via)" required>
+              </div>
+              <div>
+                <label for="pageLang">Taal / Schrift</label>
+                <select id="pageLang">
+                  <option value="nl">Nederlands</option>
+                  <option value="nl-hist">Middelnederlands / Oud-NL</option>
+                  <option value="la">Latijn</option>
+                  <option value="fr">Frans</option>
+                  <option value="de">Duits</option>
+                  <option value="en">Engels</option>
+                </select>
+              </div>
+              <div>
+                <label for="pageStatus">Status</label>
+                <select id="pageStatus">
+                  <option value="In bewerking">In bewerking</option>
+                  <option value="Getranscribeerd">Getranscribeerd</option>
+                  <option value="Geverifieerd">Geverifieerd</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
+                <label for="pageText" style="margin:0;">Transcriptietekst</label>
+                <input type="file" id="studioTextInput" accept=".txt,.md,.xml,.ttl,.csv" style="width:auto; font-size:0.74rem; padding:0.25rem 0.45rem;" title="Lees tekstbestand in">
+              </div>
+              <textarea id="pageText" style="min-height:220px;" placeholder="Typ de transcriptie over vanaf het bronbeeld, of lees een tekstbestand in..." required></textarea>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <button type="submit" class="btn-primary">Opslaan in Nehalennia (+ SHA-256)</button>
+              <button type="button" class="btn-dark" id="btnSendToConverter">Stuur naar Omzetter &rarr;</button>
+              <button type="button" id="btnClearEditor">Leegmaken</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPGESLAGEN BOEKEN & PAGINA'S -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Nehalennia Opslagregister (<span id="libCount">0</span>)</h2>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <input type="search" id="libSearch" placeholder="Zoek op boek, pagina, tekst of hash..." style="width:260px;">
+          <select id="libStatusFilter" style="width:190px;">
+            <option value="ALLE">Alle statussen</option>
+            <option value="In bewerking">In bewerking</option>
+            <option value="Getranscribeerd">Getranscribeerd</option>
+            <option value="Geverifieerd">Geverifieerd</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-body" id="libraryList"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTIE 2: WEBRTC BOEKSCANNER & SCHAKELAARS (STANDAARD UIT)
+       ===================================================================== -->
+  <section id="sec-scanner" class="tab-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>WebRTC Scanner Viewport</h2>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <select id="cameraSelect" style="width:220px;" aria-label="Kies camera">
+            <option value="">Standaard camera</option>
+          </select>
+          <button type="button" class="btn-sm" id="btnViewportSize">Groter</button>
+          <button type="button" class="btn-sm btn-dark" id="btnViewportFull">Beeldvullend</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <!-- SCANNER SCHAKELAARS (ALLEMAAL STANDAARD UIT) -->
+        <div class="switch-grid" style="margin-bottom:1rem;">
+          <label class="switch-item">
+            <span class="switch-label">Camera Actief (WebRTC)</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swCamActive">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <label class="switch-item">
+            <span class="switch-label">Hulpraster (2-koloms boek)</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swGrid">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <label class="switch-item">
+            <span class="switch-label">180&deg; Rotatie (Overhead)</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swRotate180">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <label class="switch-item">
+            <span class="switch-label">Spiegelbeeld (Horizontaal)</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swMirror">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <label class="switch-item">
+            <span class="switch-label">Hoog Contrast / Inktfilter</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swContrast">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <label class="switch-item">
+            <span class="switch-label">Negatief (Invert)</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swInvert">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <!-- VIEWPORT -->
+        <div class="viewport-wrap" id="scannerViewport">
+          <video id="scannerVideo" autoplay playsinline muted></video>
+          <div class="scanner-grid-overlay" id="scannerGridOverlay"></div>
+          <div class="viewport-placeholder" id="scannerPlaceholder">
+            Camera staat standaard <strong>UIT</strong>.<br>
+            Zet de schakelaar <strong>Camera Actief (WebRTC)</strong> aan om boeken in te lezen.
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.9rem;">
+          <button type="button" class="btn-primary" id="btnTakeSnapshot">Maak Pagina-opname (Snapshot)</button>
+          <button type="button" id="btnRefreshCams">Ververs cameralijst</button>
+        </div>
+
+        <canvas id="snapCanvas" style="display:none;"></canvas>
+
+        <!-- OPNAME GALERIJ -->
+        <h3 style="margin:1.2rem 0 0.4rem 0; font-size:0.95rem;">Gemaakte Pagina-opnamen</h3>
+        <div class="snap-gallery" id="snapGallery">
+          <p style="color:var(--text-muted); font-size:0.84rem;">Nog geen opnamen gemaakt in deze sessie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTIE 3: OMZETTER & SCHAKELAARS (CONVERTER)
+       ===================================================================== -->
+  <section id="sec-converter" class="tab-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>Tekst- &amp; Formaat-omzetter met Schakelaars</h2>
+        <span class="badge badge-meekrab">Alle schakelaars standaard UIT</span>
+      </div>
+      <div class="card-body">
+        <div class="switch-grid" style="margin-bottom:1rem;">
+          <label class="switch-item">
+            <span class="switch-label">Lange s omzetten (&fnof; / &#383; &rarr; s)</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swLongS" class="conv-switch">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <label class="switch-item">
+            <span class="switch-label">Woordafbrekingen samenvoegen (-&crarr;)</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swDeHyphen" class="conv-switch">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <label class="switch-item">
+            <span class="switch-label">Spaties &amp; witregels opschonen</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swCleanSpaces" class="conv-switch">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <label class="switch-item">
+            <span class="switch-label">Regelnummers toevoegen</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swLineNums" class="conv-switch">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <label class="switch-item">
+            <span class="switch-label">Zwart-lakken (E-mail/Tel/Postcode)</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swRedact" class="conv-switch">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <label class="switch-item">
+            <span class="switch-label">Omzetten naar Kleine Letters</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swLower" class="conv-switch">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="form-grid cols-2" style="margin-bottom:0.85rem;">
+          <div>
+            <label for="convFormat">Doelformaat omzetter</label>
+            <select id="convFormat">
+              <option value="txt">Platte tekst (.txt)</option>
+              <option value="md">Markdown (.md)</option>
+              <option value="tei">TEI-XML Boektranscriptie (.xml)</option>
+              <option value="ttl">W3C RDF / Turtle (.ttl)</option>
+              <option value="json">JSON-LD / Archief (.json)</option>
+              <option value="csv">CSV Tabel (.csv)</option>
+            </select>
+          </div>
+          <div>
+            <label for="convExtraRedact">Extra termen om zwart te lakken (kommagescheiden)</label>
+            <input type="text" id="convExtraRedact" placeholder="bijv. naam, plaats, kenmerk">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="convInput">Invoertekst</label>
+            <textarea id="convInput" style="min-height:240px;" placeholder="Plak tekst of stuur vanuit 1. Transcribeer & Boekenopslag..."></textarea>
+          </div>
+          <div>
+            <label for="convOutput">Omgezette uitvoer</label>
+            <textarea id="convOutput" class="mono" style="min-height:240px;" readonly></textarea>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.85rem;">
+          <button type="button" class="btn-primary" id="btnRunConvert">Omzetten</button>
+          <button type="button" class="btn-ok" id="btnDownloadConverted">Download Uitvoer</button>
+          <button type="button" class="btn-dark" id="btnCopyConverted">Kopieer Uitvoer</button>
+          <button type="button" id="btnBackToStudio">&larr; Terug naar Editor</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTIE 4: IMPORT, MULTI-EXPORT, SOLID POD & AES-256-GCM
+       ===================================================================== -->
+  <section id="sec-export" class="tab-section">
+    <div class="grid-2">
+      <!-- LINKERKOLOM: IMPORT & MULTI-EXPORT -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Import &amp; Multi-Export (Nehalennia Archief)</h2>
+        </div>
+        <div class="card-body">
+          <label for="importJsonFile">Importeer Nehalennia JSON back-up of tekstbestand</label>
+          <input type="file" id="importJsonFile" accept=".json,.txt,.md,.ttl" style="margin-bottom:1rem;">
+
+          <h3 style="margin:0 0 0.5rem 0; font-size:0.94rem;">Eén-klik Downloads (met Web Crypto SHA-256)</h3>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.55rem;">
+            <button type="button" class="btn-primary" id="dlJson">Download nehalennia-opslag.json</button>
+            <button type="button" class="btn-dark" id="dlMd">Download nehalennia-boeken.md</button>
+            <button type="button" id="dlTtl">Download nehalennia.ttl (W3C)</button>
+            <button type="button" id="dlTei">Download nehalennia-tei.xml</button>
+            <button type="button" id="dlAcl">Download .acl (WAC)</button>
+            <button type="button" class="btn-ok" id="dlSha">Download SHA256SUMS.txt</button>
+          </div>
+
+          <hr style="border:0; border-top:1px solid var(--border); margin:1.15rem 0;">
+
+          <h3 style="margin:0 0 0.35rem 0; font-size:0.94rem;">Lokale Browseropslag (localStorage)</h3>
+          <button type="button" id="btnRequestClear">Wis lokale Nehalennia opslag</button>
+          <div class="inline-confirm" id="clearConfirmBox">
+            <span>Weet u zeker dat u alle opgeslagen transcripties wilt wissen?</span>
+            <div style="display:flex; gap:0.45rem;">
+              <button type="button" class="btn-primary btn-sm" id="btnConfirmClear">Ja, wis alles</button>
+              <button type="button" class="btn-sm" id="btnCancelClear">Annuleren</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECHTERKOLOM: W3C SOLID POD & AES-256-GCM -->
+      <div class="card">
+        <div class="card-header">
+          <h2>W3C Solid POD Connector &amp; AES-256-GCM</h2>
+        </div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div>
+              <label for="podUri">POD Container URI</label>
+              <input type="url" id="podUri" value="https://pod.dezeekrant.nl/public/nehalennia/">
+            </div>
+            <div>
+              <label for="webId">WebID</label>
+              <input type="url" id="webId" value="https://pod.dezeekrant.nl/profile/card#me">
+            </div>
+            <div>
+              <label for="podToken">Optionele Bearer / DPoP Token</label>
+              <input type="password" id="podToken" placeholder="Leeg laten bij openbare of lokale POD...">
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
+              <button type="button" class="btn-dark" id="btnSolidGet">Laad van POD (GET)</button>
+              <button type="button" class="btn-ok" id="btnSolidPut">Sync naar POD (PUT)</button>
+            </div>
+            <button type="button" class="btn-primary" id="btnGenPodBundle">Genereer RDF/Turtle Bundel</button>
+          </div>
+
+          <hr style="border:0; border-top:1px solid var(--border); margin:1rem 0;">
+
+          <label for="aesPassword">AES-256-GCM Wachtwoord (PBKDF2)</label>
+          <input type="password" id="aesPassword" placeholder="Wachtwoord voor versleutelen/ontsleutelen...">
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:0.45rem; margin-top:0.5rem;">
+            <button type="button" class="btn-dark" id="btnCalcSha">SHA-256</button>
+            <button type="button" class="btn-primary" id="btnAesEncrypt">Versleutel</button>
+            <button type="button" class="btn-ok" id="btnAesDecrypt">Ontsleutel</button>
+          </div>
+
+          <div class="hash-bar" id="bundleShaBar">BUNDLE SHA-256: Nog niet berekend</div>
+          <textarea id="solidPayload" class="mono" style="min-height:160px;" placeholder="Hier verschijnt de RDF/Turtle bundel of AES-256-GCM payload..."></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toastBox" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "nehalennia_transcribeer_opslag_v1";
+
+  const DEFAULT_STATE = {
+    pages: [
+      {
+        id: "NEH-001",
+        bookTitle: "Klassiek Oudheidkundig Woordenboek (Voorbeeld)",
+        author: "Archiefexemplaar",
+        pageNum: "p. 412 (Romulus–Sacra Via)",
+        lang: "nl-hist",
+        status: "In bewerking",
+        text: "Voorbeeldrecord in de lokale Nehalennia-opslag. Gebruik tab 2 (WebRTC Scanner) om boekpagina's in te lezen of importeer een afbeelding in tab 1.",
+        date: new Date().toISOString().slice(0, 10),
+        sha256: ""
+      }
+    ]
+  };
+
+  let appState = loadState();
+  let snapshots = [];
+  let mediaStream = null;
+  let currentFontSize = 19;
+  let isSerif = false;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.pages)) return parsed;
+      }
+    } catch (e) { /* fallback */ }
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    } catch (e) {
+      showToast("Waarschuwing: lokale opslag is vol of niet beschikbaar.");
+    }
+  }
+
+  /* =========================================================================
+     HULPFUNCTIES & WEB CRYPTO (SHA-256 / AES-256-GCM)
+     ========================================================================= */
+  function showToast(msg) {
+    const box = document.getElementById("toastBox");
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 3600);
+  }
+
+  function escHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escTtl(s) {
+    return String(s || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, " ");
+  }
+
+  function escXml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  async function sha256Hex(text) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text || "")));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function bytesToB64(bytes) {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  async function deriveAesKey(password, salt) {
+    const mat = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), { name: "PBKDF2" }, false, ["deriveKey"]);
+    return crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
+      mat,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["encrypt", "decrypt"]
+    );
+  }
+
+  async function encryptAesGcm(plain, pw) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveAesKey(pw, salt);
+    const enc = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(plain));
+    return JSON.stringify({
+      alg: "AES-256-GCM",
+      kdf: "PBKDF2-SHA256-100000",
+      salt: bytesToB64(salt),
+      iv: bytesToB64(iv),
+      ciphertext: bytesToB64(new Uint8Array(enc))
+    }, null, 2);
+  }
+
+  async function decryptAesGcm(jsonStr, pw) {
+    const obj = JSON.parse(jsonStr);
+    const key = await deriveAesKey(pw, b64ToBytes(obj.salt));
+    const dec = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(obj.iv) }, key, b64ToBytes(obj.ciphertext));
+    return new TextDecoder().decode(dec);
+  }
+
+  function downloadFile(filename, content) {
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  /* =========================================================================
+     NAVIGATIE & LETTERGROOTTE
+     ========================================================================= */
+  function switchTab(id) {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.section === id));
+    document.querySelectorAll(".tab-section").forEach(s => s.classList.toggle("active", s.id === id));
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.section)));
+
+  function applyFont() {
+    document.documentElement.style.setProperty("--base-font", currentFontSize + "px");
+    document.getElementById("fontReset").textContent = currentFontSize + "px";
+  }
+  document.getElementById("fontDec").addEventListener("click", () => { currentFontSize = Math.max(15, currentFontSize - 1); applyFont(); });
+  document.getElementById("fontReset").addEventListener("click", () => { currentFontSize = 19; applyFont(); });
+  document.getElementById("fontInc").addEventListener("click", () => { currentFontSize = Math.min(24, currentFontSize + 1); applyFont(); });
+
+  /* =========================================================================
+     SECTIE 1: TRANSCRIBEER STUDIO & BOEKENOPSLAG
+     ========================================================================= */
+  document.getElementById("btnToggleSerif").addEventListener("click", () => {
+    isSerif = !isSerif;
+    document.getElementById("pageText").classList.toggle("serif-mode", isSerif);
+    showToast(isSerif ? "Editor ingesteld op Serif (boekschrift)." : "Editor ingesteld op Sans-serif.");
+  });
+
+  document.getElementById("studioImageInput").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = document.getElementById("studioRefImg");
+      img.src = ev.target.result;
+      img.style.display = "block";
+      document.getElementById("studioImgPlaceholder").style.display = "none";
+      showToast(`Bronbeeld '${file.name}' lokaal geladen.`);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById("studioTextInput").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      document.getElementById("pageText").value = String(ev.target.result || "");
+      if (!document.getElementById("bookTitle").value.trim()) {
+        document.getElementById("bookTitle").value = file.name.replace(/\.[^.]+$/, "");
+      }
+      showToast(`Tekstbestand '${file.name}' ingelezen.`);
+    };
+    reader.readAsText(file, "UTF-8");
+  });
+
+  document.getElementById("formSavePage").addEventListener("submit", async e => {
+    e.preventDefault();
+    const bookTitle = document.getElementById("bookTitle").value.trim();
+    const author = document.getElementById("bookAuthor").value.trim() || "Onbekend";
+    const pageNum = document.getElementById("pageNum").value.trim();
+    const lang = document.getElementById("pageLang").value;
+    const status = document.getElementById("pageStatus").value;
+    const text = document.getElementById("pageText").value.trim();
+    const sha256 = await sha256Hex(`${bookTitle}|${pageNum}|${text}`);
+
+    appState.pages.unshift({
+      id: "NEH-" + Date.now().toString().slice(-5),
+      bookTitle,
+      author,
+      pageNum,
+      lang,
+      status,
+      text,
+      date: new Date().toISOString().slice(0, 10),
+      sha256
+    });
+
+    saveState();
+    renderLibrary();
+    showToast(`Opgeslagen in Nehalennia (${pageNum}) met SHA-256.`);
+  });
+
+  document.getElementById("btnClearEditor").addEventListener("click", () => {
+    document.getElementById("formSavePage").reset();
+    showToast("Editor leeggemaakt.");
+  });
+
+  document.getElementById("btnSendToConverter").addEventListener("click", () => {
+    document.getElementById("convInput").value = document.getElementById("pageText").value;
+    runConversion();
+    switchTab("sec-converter");
+  });
+
+  function renderLibrary() {
+    const q = document.getElementById("libSearch").value.trim().toLowerCase();
+    const st = document.getElementById("libStatusFilter").value;
+    const list = document.getElementById("libraryList");
+
+    const filtered = appState.pages.filter(p => {
+      const mSt = st === "ALLE" || p.status === st;
+      const mQ = !q ||
+        p.bookTitle.toLowerCase().includes(q) ||
+        p.pageNum.toLowerCase().includes(q) ||
+        p.text.toLowerCase().includes(q) ||
+        (p.sha256 || "").toLowerCase().includes(q);
+      return mSt && mQ;
+    });
+
+    document.getElementById("libCount").textContent = filtered.length;
+    document.getElementById("hdrPageCount").textContent = `${appState.pages.length} pagina's`;
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<p style="color:var(--text-muted);">Geen transcripties gevonden.</p>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(p => `
+      <article class="book-item">
+        <div class="book-head">
+          <div>
+            <div class="book-title">${escHtml(p.bookTitle)} &mdash; <span style="color:var(--meekrab);">${escHtml(p.pageNum)}</span></div>
+            <div style="font-size:0.76rem; color:var(--text-muted);">
+              ${escHtml(p.author)} &bull; Taal: <code>${escHtml(p.lang)}</code> &bull; ${escHtml(p.date)} &bull; ID: <code>${escHtml(p.id)}</code>
+            </div>
+          </div>
+          <div style="display:flex; gap:0.4rem; align-items:center;">
+            <span class="badge ${p.status === "Geverifieerd" ? "badge-ok" : p.status === "Getranscribeerd" ? "badge-info" : "badge-warn"}">${escHtml(p.status)}</span>
+            <button type="button" class="btn-sm" data-load-page="${escHtml(p.id)}">Bewerk</button>
+            <button type="button" class="btn-sm btn-dark" data-conv-page="${escHtml(p.id)}">Omzetter</button>
+          </div>
+        </div>
+        <div class="book-text">${escHtml(p.text)}</div>
+        <div class="mono" style="color:var(--text-muted);">SHA-256: ${escHtml(p.sha256 || "...")}</div>
+      </article>
+    `).join("");
+
+    list.querySelectorAll("[data-load-page]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = appState.pages.find(x => x.id === btn.dataset.loadPage);
+        if (!p) return;
+        document.getElementById("bookTitle").value = p.bookTitle;
+        document.getElementById("bookAuthor").value = p.author;
+        document.getElementById("pageNum").value = p.pageNum;
+        document.getElementById("pageLang").value = p.lang;
+        document.getElementById("pageStatus").value = p.status;
+        document.getElementById("pageText").value = p.text;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast(`'${p.pageNum}' geladen in editor.`);
+      });
+    });
+
+    list.querySelectorAll("[data-conv-page]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = appState.pages.find(x => x.id === btn.dataset.convPage);
+        if (!p) return;
+        document.getElementById("convInput").value = p.text;
+        runConversion();
+        switchTab("sec-converter");
+      });
+    });
+  }
+
+  document.getElementById("libSearch").addEventListener("input", renderLibrary);
+  document.getElementById("libStatusFilter").addEventListener("change", renderLibrary);
+
+  /* =========================================================================
+     SECTIE 2: WEBRTC BOEKSCANNER & SCHAKELAARS (STANDAARD UIT)
+     ========================================================================= */
+  const videoEl = document.getElementById("scannerVideo");
+  const placeholderEl = document.getElementById("scannerPlaceholder");
+  const viewportEl = document.getElementById("scannerViewport");
+
+  function updateVideoFilters() {
+    const rot = document.getElementById("swRotate180").checked ? "rotate(180deg) " : "";
+    const mir = document.getElementById("swMirror").checked ? "scaleX(-1)" : "";
+    videoEl.style.transform = (rot + mir).trim();
+
+    const filters = [];
+    if (document.getElementById("swContrast").checked) filters.push("grayscale(100%) contrast(165%)");
+    if (document.getElementById("swInvert").checked) filters.push("invert(100%)");
+    videoEl.style.filter = filters.join(" ");
+
+    document.getElementById("scannerGridOverlay").classList.toggle("visible", document.getElementById("swGrid").checked);
+  }
+
+  ["swGrid", "swRotate180", "swMirror", "swContrast", "swInvert"].forEach(id => {
+    document.getElementById(id).addEventListener("change", updateVideoFilters);
+  });
+
+  async function refreshCameras() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const cams = devices.filter(d => d.kind === "videoinput");
+    const sel = document.getElementById("cameraSelect");
+    const prev = sel.value;
+    sel.innerHTML = `<option value="">Standaard camera</option>` +
+      cams.map((c, i) => `<option value="${escHtml(c.deviceId)}">${escHtml(c.label || `Camera ${i + 1}`)}</option>`).join("");
+    if (prev) sel.value = prev;
+  }
+
+  async function startCamera() {
+    stopCamera();
+    const deviceId = document.getElementById("cameraSelect").value;
+    const constraints = {
+      video: deviceId ? { deviceId: { exact: deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+                      : { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: false
+    };
+    try {
+      mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
+      videoEl.srcObject = mediaStream;
+      videoEl.style.display = "block";
+      placeholderEl.style.display = "none";
+      updateVideoFilters();
+      await refreshCameras();
+      showToast("WebRTC camera actief.");
+    } catch (err) {
+      document.getElementById("swCamActive").checked = false;
+      showToast("Camera kon niet worden gestart (controleer browserrechten of HTTPS/localhost).");
+    }
+  }
+
+  function stopCamera() {
+    if (mediaStream) {
+      mediaStream.getTracks().forEach(t => t.stop());
+      mediaStream = null;
+    }
+    videoEl.srcObject = null;
+    videoEl.style.display = "none";
+    placeholderEl.style.display = "block";
+  }
+
+  document.getElementById("swCamActive").addEventListener("change", e => {
+    if (e.target.checked) startCamera();
+    else { stopCamera(); showToast("Camera uitgeschakeld."); }
+  });
+
+  document.getElementById("cameraSelect").addEventListener("change", () => {
+    if (document.getElementById("swCamActive").checked) startCamera();
+  });
+
+  document.getElementById("btnRefreshCams").addEventListener("click", () => {
+    refreshCameras();
+    showToast("Cameralijst ververst.");
+  });
+
+  document.getElementById("btnViewportSize").addEventListener("click", e => {
+    const isLarge = viewportEl.classList.toggle("large");
+    e.target.textContent = isLarge ? "Kleiner" : "Groter";
+  });
+
+  document.getElementById("btnViewportFull").addEventListener("click", () => {
+    if (!document.fullscreenElement) viewportEl.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  document.getElementById("btnTakeSnapshot").addEventListener("click", () => {
+    if (!mediaStream || !videoEl.videoWidth) {
+      showToast("Zet eerst de WebRTC camera aan.");
+      return;
+    }
+    const canvas = document.getElementById("snapCanvas");
+    canvas.width = videoEl.videoWidth;
+    canvas.height = videoEl.videoHeight;
+    const ctx = canvas.getContext("2d");
+
+    ctx.save();
+    if (document.getElementById("swRotate180").checked) {
+      ctx.translate(canvas.width, canvas.height);
+      ctx.rotate(Math.PI);
+    }
+    if (document.getElementById("swMirror").checked) {
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+    }
+    ctx.filter = videoEl.style.filter || "none";
+    ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+    ctx.restore();
+
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+    snapshots.unshift({
+      id: "SCAN-" + String(snapshots.length + 1).padStart(2, "0"),
+      time: new Date().toLocaleTimeString("nl-NL"),
+      dataUrl
+    });
+    renderSnapshots();
+    showToast("Pagina-opname opgeslagen in sessiegalerij.");
+  });
+
+  function renderSnapshots() {
+    document.getElementById("navSnapCount").textContent = snapshots.length;
+    const gal = document.getElementById("snapGallery");
+    if (snapshots.length === 0) {
+      gal.innerHTML = `<p style="color:var(--text-muted); font-size:0.84rem;">Nog geen opnamen gemaakt in deze sessie.</p>`;
+      return;
+    }
+    gal.innerHTML = snapshots.map((s, idx) => `
+      <div class="snap-card">
+        <img src="${s.dataUrl}" alt="${escHtml(s.id)}">
+        <div class="snap-card-body">
+          <strong>${escHtml(s.id)} (${escHtml(s.time)})</strong>
+          <div style="display:flex; gap:0.3rem;">
+            <button type="button" class="btn-sm btn-primary" data-use-snap="${idx}" style="flex:1;">Naar Studio</button>
+            <a href="${s.dataUrl}" download="${escHtml(s.id)}.jpg" class="btn btn-sm" style="text-decoration:none;">JPG</a>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    gal.querySelectorAll("[data-use-snap]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const s = snapshots[Number(btn.dataset.useSnap)];
+        if (!s) return;
+        const img = document.getElementById("studioRefImg");
+        img.src = s.dataUrl;
+        img.style.display = "block";
+        document.getElementById("studioImgPlaceholder").style.display = "none";
+        switchTab("sec-studio");
+        showToast(`${s.id} geladen in Transcribeer Studio.`);
+      });
+    });
+  }
+
+  /* =========================================================================
+     SECTIE 3: OMZETTER & SCHAKELAARS
+     ========================================================================= */
+  function runConversion() {
+    let text = document.getElementById("convInput").value;
+
+    if (document.getElementById("swLongS").checked) {
+      text = text.replace(/[\u017F\u0192]/g, "s");
+    }
+    if (document.getElementById("swDeHyphen").checked) {
+      text = text.replace(/-\r?\n\s*/g, "");
+    }
+    if (document.getElementById("swCleanSpaces").checked) {
+      text = text.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+    }
+    if (document.getElementById("swRedact").checked) {
+      text = text
+        .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[EMAIL_VERWIJDERD]")
+        .replace(/(\+31|06|0[1-9][0-9])[\s-]?[0-9]{7,8}/g, "[TEL_VERWIJDERD]")
+        .replace(/\b[1-9][0-9]{3}\s?[A-Za-z]{2}\b/g, "[POSTCODE_VERWIJDERD]");
+      const extra = document.getElementById("convExtraRedact").value.split(",").map(x => x.trim()).filter(Boolean);
+      extra.forEach(term => {
+        const esc = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        text = text.replace(new RegExp(esc, "gi"), "[GEPSEUDONIMISEERD]");
+      });
+    }
+    if (document.getElementById("swLower").checked) {
+      text = text.toLowerCase();
+    }
+    if (document.getElementById("swLineNums").checked) {
+      text = text.split("\n").map((line, i) => `${String(i + 1).padStart(3, "0")} | ${line}`).join("\n");
+    }
+
+    const fmt = document.getElementById("convFormat").value;
+    const title = document.getElementById("bookTitle").value.trim() || "Nehalennia Transcriptie";
+    const page = document.getElementById("pageNum").value.trim() || "p. 1";
+    let out = text;
+
+    if (fmt === "md") {
+      out = `# ${title}\n\n**Pagina:** ${page}\n**Datum:** ${new Date().toISOString().slice(0, 10)}\n\n---\n\n${text}\n`;
+    } else if (fmt === "tei") {
+      const paras = text.split(/\n\n+/).map(p => `        <p>${escXml(p)}</p>`).join("\n");
+      out = `<?xml version="1.0" encoding="UTF-8"?>\n<TEI xmlns="http://www.tei-c.org/ns/1.0">\n  <teiHeader>\n    <fileDesc>\n      <titleStmt><title>${escXml(title)} — ${escXml(page)}</title></titleStmt>\n    </fileDesc>\n  </teiHeader>\n  <text>\n    <body>\n      <div type="page" n="${escXml(page)}">\n${paras}\n      </div>\n    </body>\n  </text>\n</TEI>\n`;
+    } else if (fmt === "ttl") {
+      out = `@prefix dcterms: <http://purl.org/dc/terms/>.\n@prefix bibo: <http://purl.org/ontology/bibo/>.\n\n<#transcriptie>\n  a bibo:DocumentPart;\n  dcterms:title "${escTtl(title)} (${escTtl(page)})"@nl;\n  dcterms:description "${escTtl(text)}"@nl.\n`;
+    } else if (fmt === "json") {
+      out = JSON.stringify({ "@context": "https://schema.org", "@type": "Book", name: title, pageStart: page, text }, null, 2);
+    } else if (fmt === "csv") {
+      out = `"titel","pagina","tekst"\n"${title.replace(/"/g, '""')}","${page.replace(/"/g, '""')}","${text.replace(/"/g, '""')}"\n`;
+    }
+
+    document.getElementById("convOutput").value = out;
+  }
+
+  document.querySelectorAll(".conv-switch").forEach(el => el.addEventListener("change", runConversion));
+  document.getElementById("convFormat").addEventListener("change", runConversion);
+  document.getElementById("btnRunConvert").addEventListener("click", () => { runConversion(); showToast("Omzetting uitgevoerd."); });
+
+  document.getElementById("btnDownloadConverted").addEventListener("click", () => {
+    runConversion();
+    const fmt = document.getElementById("convFormat").value;
+    const ext = fmt === "tei" ? "xml" : fmt;
+    downloadFile(`nehalennia-omgezet.${ext}`, document.getElementById("convOutput").value);
+    showToast(`Gedownload: nehalennia-omgezet.${ext}`);
+  });
+
+  document.getElementById("btnCopyConverted").addEventListener("click", async () => {
+    await navigator.clipboard.writeText(document.getElementById("convOutput").value);
+    showToast("Uitvoer gekopieerd naar klembord.");
+  });
+
+  document.getElementById("btnBackToStudio").addEventListener("click", () => {
+    document.getElementById("pageText").value = document.getElementById("convOutput").value;
+    switchTab("sec-studio");
+    showToast("Omgezette tekst teruggeplaatst in editor.");
+  });
+
+  /* =========================================================================
+     SECTIE 4: IMPORT, EXPORT, SOLID POD & AES-256-GCM
+     ========================================================================= */
+  function buildFullTurtle() {
+    const podUri = document.getElementById("podUri").value.trim() || "https://pod.dezeekrant.nl/public/nehalennia/";
+    const webId = document.getElementById("webId").value.trim() || "https://pod.dezeekrant.nl/profile/card#me";
+    let ttl = `@prefix dcterms: <http://purl.org/dc/terms/>.\n@prefix bibo: <http://purl.org/ontology/bibo/>.\n@prefix prov: <http://www.w3.org/ns/prov#>.\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.\n@prefix neh: <${podUri}schema.ttl#>.\n\n`;
+    ttl += `<${podUri}nehalennia.ttl>\n  a prov:Entity;\n  dcterms:title "Nehalennia Boeken- & Transcriptieopslag"@nl;\n  dcterms:creator <${webId}>;\n  dcterms:modified "${new Date().toISOString()}"^^xsd:dateTime.\n\n`;
+    appState.pages.forEach(p => {
+      ttl += `<#${p.id}>\n  a bibo:DocumentPart;\n  dcterms:title "${escTtl(p.bookTitle)}"@nl;\n  dcterms:creator "${escTtl(p.author)}";\n  neh:pagina "${escTtl(p.pageNum)}";\n  neh:taal "${escTtl(p.lang)}";\n  neh:status "${escTtl(p.status)}";\n  neh:sha256 "${escTtl(p.sha256)}";\n  dcterms:description "${escTtl(p.text)}"@nl.\n\n`;
+    });
+    return ttl;
+  }
+
+  function buildFullMarkdown() {
+    return appState.pages.map(p =>
+      `# ${p.bookTitle} — ${p.pageNum}\n- **Auteur/Bron:** ${p.author}\n- **Status:** ${p.status} | **Taal:** ${p.lang} | **Datum:** ${p.date}\n- **SHA-256:** \`${p.sha256}\`\n\n${p.text}\n\n---\n`
+    ).join("\n");
+  }
+
+  function buildFullTei() {
+    const divs = appState.pages.map(p =>
+      `      <div type="page" xml:id="${escXml(p.id)}" n="${escXml(p.pageNum)}">\n        <head>${escXml(p.bookTitle)} (${escXml(p.author)})</head>\n        <p>${escXml(p.text)}</p>\n      </div>`
+    ).join("\n");
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<TEI xmlns="http://www.tei-c.org/ns/1.0">\n  <teiHeader><fileDesc><titleStmt><title>Nehalennia Boekenopslag</title></titleStmt></fileDesc></teiHeader>\n  <text>\n    <body>\n${divs}\n    </body>\n  </text>\n</TEI>\n`;
+  }
+
+  function buildAcl() {
+    const webId = document.getElementById("webId").value.trim() || "https://pod.dezeekrant.nl/profile/card#me";
+    return `@prefix acl: <http://www.w3.org/ns/auth/acl#>.\n@prefix foaf: <http://xmlns.com/foaf/0.1/>.\n\n<#owner>\n  a acl:Authorization;\n  acl:agent <${webId}>;\n  acl:accessTo <./>;\n  acl:default <./>;\n  acl:mode acl:Read, acl:Write, acl:Control.\n`;
+  }
+
+  document.getElementById("importJsonFile").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async ev => {
+      const content = String(ev.target.result || "");
+      if (file.name.endsWith(".json")) {
+        try {
+          const parsed = JSON.parse(content);
+          if (Array.isArray(parsed.pages)) {
+            appState.pages = parsed.pages.concat(appState.pages);
+            await ensureHashes();
+            saveState();
+            renderLibrary();
+            showToast(`${parsed.pages.length} pagina('s) geïmporteerd uit JSON.`);
+            return;
+          }
+        } catch (err) { /* val terug op losse pagina */ }
+      }
+      const hash = await sha256Hex(content);
+      appState.pages.unshift({
+        id: "IMP-" + Date.now().toString().slice(-5),
+        bookTitle: file.name,
+        author: "Geïmporteerd bestand",
+        pageNum: "Import",
+        lang: "nl",
+        status: "In bewerking",
+        text: content,
+        date: new Date().toISOString().slice(0, 10),
+        sha256: hash
+      });
+      saveState();
+      renderLibrary();
+      showToast(`Bestand '${file.name}' geïmporteerd in Nehalennia.`);
+    };
+    reader.readAsText(file, "UTF-8");
+  });
+
+  document.getElementById("dlJson").addEventListener("click", () => downloadFile("nehalennia-opslag.json", JSON.stringify(appState, null, 2)));
+  document.getElementById("dlMd").addEventListener("click", () => downloadFile("nehalennia-boeken.md", buildFullMarkdown()));
+  document.getElementById("dlTtl").addEventListener("click", () => downloadFile("nehalennia.ttl", buildFullTurtle()));
+  document.getElementById("dlTei").addEventListener("click", () => downloadFile("nehalennia-tei.xml", buildFullTei()));
+  document.getElementById("dlAcl").addEventListener("click", () => downloadFile(".acl", buildAcl()));
+  document.getElementById("dlSha").addEventListener("click", async () => {
+    const files = [
+      { n: "nehalennia-opslag.json", c: JSON.stringify(appState, null, 2) },
+      { n: "nehalennia-boeken.md", c: buildFullMarkdown() },
+      { n: "nehalennia.ttl", c: buildFullTurtle() },
+      { n: "nehalennia-tei.xml", c: buildFullTei() }
+    ];
+    const lines = [];
+    for (const f of files) lines.push(`${await sha256Hex(f.c)}  ${f.n}`);
+    downloadFile("SHA256SUMS.txt", lines.join("\n") + "\n");
+  });
+
+  // Solid POD & Crypto
+  function authHeaders(ct) {
+    const h = {};
+    if (ct) h["Content-Type"] = ct;
+    const t = document.getElementById("podToken").value.trim();
+    if (t) h["Authorization"] = `Bearer ${t}`;
+    return h;
+  }
+
+  document.getElementById("btnGenPodBundle").addEventListener("click", async () => {
+    const ttl = buildFullTurtle();
+    document.getElementById("solidPayload").value = ttl;
+    document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256: " + await sha256Hex(ttl);
+    showToast("RDF/Turtle bundel gegenereerd.");
+  });
+
+  document.getElementById("btnSolidGet").addEventListener("click", async () => {
+    const uri = document.getElementById("podUri").value.trim();
+    try {
+      const res = await fetch(uri, { method: "GET", headers: authHeaders("text/turtle") });
+      const txt = await res.text();
+      document.getElementById("solidPayload").value = txt;
+      document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256 (GET): " + await sha256Hex(txt);
+      showToast(`Solid POD geladen (${res.status}).`);
+    } catch (e) {
+      showToast("POD niet bereikbaar (CORS of offline).");
+    }
+  });
+
+  document.getElementById("btnSolidPut").addEventListener("click", async () => {
+    const target = document.getElementById("podUri").value.trim().replace(/\/?$/, "/") + "nehalennia.ttl";
+    const body = document.getElementById("solidPayload").value.trim() || buildFullTurtle();
+    try {
+      const res = await fetch(target, { method: "PUT", headers: authHeaders("text/turtle"), body });
+      showToast(`POD PUT status: ${res.status}`);
+    } catch (e) {
+      showToast("POD PUT geblokkeerd (CORS/401/offline).");
+    }
+  });
+
+  document.getElementById("btnCalcSha").addEventListener("click", async () => {
+    const txt = document.getElementById("solidPayload").value;
+    if (!txt) return showToast("Payload is leeg.");
+    document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256: " + await sha256Hex(txt);
+  });
+
+  document.getElementById("btnAesEncrypt").addEventListener("click", async () => {
+    const pw = document.getElementById("aesPassword").value;
+    const txt = document.getElementById("solidPayload").value;
+    if (!pw || !txt) return showToast("Vul wachtwoord en payload in.");
+    const enc = await encryptAesGcm(txt, pw);
+    document.getElementById("solidPayload").value = enc;
+    document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256 (AES-256-GCM): " + await sha256Hex(enc);
+    showToast("Payload versleuteld met AES-256-GCM.");
+  });
+
+  document.getElementById("btnAesDecrypt").addEventListener("click", async () => {
+    const pw = document.getElementById("aesPassword").value;
+    const txt = document.getElementById("solidPayload").value;
+    if (!pw || !txt) return showToast("Vul wachtwoord en versleutelde payload in.");
+    try {
+      const dec = await decryptAesGcm(txt, pw);
+      document.getElementById("solidPayload").value = dec;
+      document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256 (Ontsleuteld): " + await sha256Hex(dec);
+      showToast("Payload ontsleuteld.");
+    } catch (e) {
+      showToast("Ontsleuteling mislukt: onjuist wachtwoord of formaat.");
+    }
+  });
+
+  // Wis lokale opslag
+  const clearBox = document.getElementById("clearConfirmBox");
+  document.getElementById("btnRequestClear").addEventListener("click", () => clearBox.classList.add("visible"));
+  document.getElementById("btnCancelClear").addEventListener("click", () => clearBox.classList.remove("visible"));
+  document.getElementById("btnConfirmClear").addEventListener("click", async () => {
+    localStorage.removeItem(STORAGE_KEY);
+    appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    await ensureHashes();
+    clearBox.classList.remove("visible");
+    renderLibrary();
+    showToast("Lokale Nehalennia opslag gewist.");
+  });
+
+  async function ensureHashes() {
+    for (const p of appState.pages) {
+      if (!p.sha256) p.sha256 = await sha256Hex(`${p.bookTitle}|${p.pageNum}|${p.text}`);
+    }
+  }
+
+  window.addEventListener("load", async () => {
+    applyFont();
+    await ensureHashes();
+    saveState();
+    renderLibrary();
+  });
+})();
+</script>
+</body>
+</html>
