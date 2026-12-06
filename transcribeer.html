@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nehalennia — WCAG AAA Transcribeer-, Audio- &amp; Boekenopslag (W3C / Zero-Cloud)</title>
+  <title>Nehalennia — WCAG AAA Transcribeer-, Audio-, Klassieke &amp; Bugtracker-opslag (W3C / Zero-Cloud)</title>
   <style>
     /* =========================================================================
        NEHALENNIA — WCAG 2.2 AAA & W3C TOEGANKELIJKE TRANSCRIBEEROPSLAG
@@ -38,7 +38,7 @@
       --touch-min: 54px;
       --main-max: 1560px;
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-serif: Georgia, "Times New Roman", "Palatino Linotype", "Gentium Plus", serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
@@ -335,6 +335,44 @@
       font-size: 0.84rem;
     }
 
+    /* KLASSIEKE HULPBALK (LATIJN / GRIEKS / LEIDSE CONVENTIES) */
+    .classical-toolbar {
+      display: none;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .classical-toolbar.visible { display: block; }
+
+    .char-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+      align-items: center;
+    }
+
+    .char-group:last-child { margin-bottom: 0; }
+
+    .char-group-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--meekrab);
+      min-width: 115px;
+    }
+
+    .btn-char {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.25rem 0.55rem;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
     /* FORMULIERELEMENTEN */
     label {
       display: block;
@@ -470,6 +508,7 @@
     .badge-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
     .badge-warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
     .badge-info { background: var(--info-bg); border-color: var(--info); color: var(--info); }
+    .badge-err { background: var(--err-bg); border-color: var(--err); color: var(--err); }
     .badge-meekrab { background: var(--meekrab-soft); border-color: var(--meekrab); color: var(--meekrab); }
 
     /* GRIDS */
@@ -619,14 +658,19 @@
       gap: 0.45rem;
     }
 
-    /* BOEKEN & PAGINA'S REGISTER */
-    .book-item {
+    /* BOEKEN, PAGINA'S & BUGTRACKER REGISTER */
+    .book-item, .bug-item {
       border: 2px solid var(--border);
       border-left: 6px solid var(--meekrab);
       border-radius: var(--radius);
       padding: 1rem;
       margin-bottom: 0.9rem;
       background: var(--bg-card);
+    }
+
+    .bug-item.bug-resolved {
+      border-left-color: var(--ok);
+      opacity: 0.9;
     }
 
     .book-head {
@@ -655,6 +699,29 @@
       overflow-y: auto;
       max-width: 78ch;
     }
+
+    .bug-diff {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      margin: 0.65rem 0;
+    }
+
+    @media (min-width: 720px) {
+      .bug-diff { grid-template-columns: 1fr 1fr; }
+    }
+
+    .diff-box {
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      background: var(--bg-page);
+    }
+
+    .diff-box.lectio { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+    .diff-box.emendatio { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
 
     .mono {
       font-family: var(--font-mono);
@@ -737,13 +804,14 @@
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">NH</div>
     <div>
-      <h1>Nehalennia — Transcribeer-, Audio- &amp; Boekenopslag</h1>
-      <p>W3C WCAG 2.2 AAA &bull; Touchscreen &bull; Groot Beeld &bull; Zero-Cloud / Solid POD</p>
+      <h1>Nehalennia — Transcribeer-, Klassieke &amp; Bugtracker-opslag</h1>
+      <p>W3C WCAG 2.2 AAA &bull; Latijn &amp; Oudgrieks (Leiden/EpiDoc) &bull; Zero-Cloud / Solid POD</p>
     </div>
   </div>
   <div class="header-actions" role="group" aria-label="Beeld- en toegankelijkheidsinstellingen">
     <span class="badge badge-ok">WCAG AAA</span>
     <span class="badge badge-meekrab" id="hdrPageCount">0 pagina's</span>
+    <span class="badge badge-warn" id="hdrBugCount">0 open bugs</span>
     <button type="button" class="btn-compact" id="btnWideMode" aria-pressed="false">Breedbeeld</button>
     <button type="button" class="btn-compact" id="btnHighContrast" aria-pressed="false">Hoog Contrast</button>
     <button type="button" class="btn-compact" id="fontDec" aria-label="Lettergrootte kleiner">A-</button>
@@ -759,6 +827,7 @@
   <button type="button" class="nav-btn" id="tab-scanner" data-section="sec-scanner" role="tab" aria-selected="false" aria-controls="sec-scanner">3. WebRTC Scanner (<span id="navSnapCount">0</span>)</button>
   <button type="button" class="nav-btn" id="tab-converter" data-section="sec-converter" role="tab" aria-selected="false" aria-controls="sec-converter">4. Omzetter &amp; Schakelaars</button>
   <button type="button" class="nav-btn" id="tab-export" data-section="sec-export" role="tab" aria-selected="false" aria-controls="sec-export">5. Import, Export &amp; Solid POD</button>
+  <button type="button" class="nav-btn" id="tab-bugs" data-section="sec-bugs" role="tab" aria-selected="false" aria-controls="sec-bugs">6. Tekst-Bugtracker (<span id="navBugCount">0</span>)</button>
 </nav>
 
 <main id="hoofdinhoud" tabindex="-1">
@@ -771,6 +840,7 @@
       <div class="card-header">
         <h2>Boekpagina Transcriberen &amp; Groot Bronbeeld</h2>
         <div class="touch-bar">
+          <button type="button" class="btn-compact" id="btnToggleClassicalBar" aria-pressed="false">Latijn/Grieks Balk: UIT</button>
           <button type="button" class="btn-compact" id="btnLayoutStack" aria-pressed="false">Indeling: Naast elkaar</button>
           <button type="button" class="btn-compact" id="btnToggleSerif" aria-pressed="false">Lettertype: Sans</button>
         </div>
@@ -801,25 +871,27 @@
           <form id="formSavePage" class="form-grid">
             <div class="form-grid cols-2">
               <div>
-                <label for="bookTitle">Boektitel / Werk</label>
-                <input type="text" id="bookTitle" placeholder="bijv. Oudheidkundig Woordenboek" required>
+                <label for="bookTitle">Boektitel / Inscriptie / Werk</label>
+                <input type="text" id="bookTitle" placeholder="bijv. CIL XIII 8779 (Nehalennia) of Ilias I" required>
               </div>
               <div>
-                <label for="bookAuthor">Auteur / Uitgever / Jaar</label>
-                <input type="text" id="bookAuthor" placeholder="bijv. Redactie, 1898">
+                <label for="bookAuthor">Auteur / Vindplaats / Jaar</label>
+                <input type="text" id="bookAuthor" placeholder="bijv. Domburg / Colijnsplaat, ca. 200 n.Chr.">
               </div>
             </div>
             <div class="form-grid cols-3">
               <div>
-                <label for="pageNum">Pagina / Folio</label>
-                <input type="text" id="pageNum" placeholder="bijv. p. 412" required>
+                <label for="pageNum">Pagina / Folio / Vers</label>
+                <input type="text" id="pageNum" placeholder="bijv. r. 1–6 / p. 412" required>
               </div>
               <div>
                 <label for="pageLang">Taal / Schrift</label>
                 <select id="pageLang">
+                  <option value="la">Latijn (Klassiek)</option>
+                  <option value="la-epig">Latijn (Epigrafie / Inscriptie)</option>
+                  <option value="grc">Oudgrieks (Polytoon)</option>
                   <option value="nl">Nederlands</option>
                   <option value="nl-hist">Middelnederlands / Oud-NL</option>
-                  <option value="la">Latijn</option>
                   <option value="fr">Frans</option>
                   <option value="de">Duits</option>
                   <option value="en">Engels</option>
@@ -835,18 +907,78 @@
               </div>
             </div>
 
+            <!-- KLASSIEKE INVOERBALK (STANDAARD UIT) -->
+            <div id="classicalToolbar" class="classical-toolbar" role="region" aria-label="Latijn, Oudgrieks en Leidse Conventies invoerbalk">
+              <div class="char-group">
+                <span class="char-group-label">Leiden / Epig.:</span>
+                <button type="button" class="btn-char" data-wrap="[,]" title="Lacune / Aanvulling">[ ]</button>
+                <button type="button" class="btn-char" data-wrap="(,)" title="Oplossing afkorting">( )</button>
+                <button type="button" class="btn-char" data-wrap="<,>" title="Toevoeging editor">&lt; &gt;</button>
+                <button type="button" class="btn-char" data-wrap="{,}" title="Schrapping">{ }</button>
+                <button type="button" class="btn-char" data-wrap="⟦,⟧" title="Rasuur">⟦ ⟧</button>
+                <button type="button" class="btn-char" data-wrap="†,†" title="Crux desperationis">† †</button>
+                <button type="button" class="btn-char" data-ins="·" title="Interpunctie">·</button>
+                <button type="button" class="btn-char" data-ins="vac." title="Vacat">vac.</button>
+              </div>
+              <div class="char-group">
+                <span class="char-group-label">Latijn Macron:</span>
+                <button type="button" class="btn-char" data-ins="ā">ā</button>
+                <button type="button" class="btn-char" data-ins="ē">ē</button>
+                <button type="button" class="btn-char" data-ins="ī">ī</button>
+                <button type="button" class="btn-char" data-ins="ō">ō</button>
+                <button type="button" class="btn-char" data-ins="ū">ū</button>
+                <button type="button" class="btn-char" data-ins="ȳ">ȳ</button>
+                <button type="button" class="btn-char" data-ins="æ">æ</button>
+                <button type="button" class="btn-char" data-ins="œ">œ</button>
+              </div>
+              <div class="char-group">
+                <span class="char-group-label">Oudgrieks:</span>
+                <button type="button" class="btn-char" data-ins="α">α</button>
+                <button type="button" class="btn-char" data-ins="β">β</button>
+                <button type="button" class="btn-char" data-ins="γ">γ</button>
+                <button type="button" class="btn-char" data-ins="δ">δ</button>
+                <button type="button" class="btn-char" data-ins="ε">ε</button>
+                <button type="button" class="btn-char" data-ins="ζ">ζ</button>
+                <button type="button" class="btn-char" data-ins="η">η</button>
+                <button type="button" class="btn-char" data-ins="θ">θ</button>
+                <button type="button" class="btn-char" data-ins="ι">ι</button>
+                <button type="button" class="btn-char" data-ins="κ">κ</button>
+                <button type="button" class="btn-char" data-ins="λ">λ</button>
+                <button type="button" class="btn-char" data-ins="μ">μ</button>
+                <button type="button" class="btn-char" data-ins="ν">ν</button>
+                <button type="button" class="btn-char" data-ins="ξ">ξ</button>
+                <button type="button" class="btn-char" data-ins="ο">ο</button>
+                <button type="button" class="btn-char" data-ins="π">π</button>
+                <button type="button" class="btn-char" data-ins="ρ">ρ</button>
+                <button type="button" class="btn-char" data-ins="σ">σ</button>
+                <button type="button" class="btn-char" data-ins="ς">ς</button>
+                <button type="button" class="btn-char" data-ins="τ">τ</button>
+                <button type="button" class="btn-char" data-ins="υ">υ</button>
+                <button type="button" class="btn-char" data-ins="φ">φ</button>
+                <button type="button" class="btn-char" data-ins="χ">χ</button>
+                <button type="button" class="btn-char" data-ins="ψ">ψ</button>
+                <button type="button" class="btn-char" data-ins="ω">ω</button>
+                <button type="button" class="btn-char" data-ins="·" title="Ano teleia">·</button>
+                <button type="button" class="btn-char" data-ins=";" title="Grieks vraagteken">;</button>
+              </div>
+            </div>
+
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.35rem;">
                 <label for="pageText" style="margin:0;">Transcriptietekst</label>
-                <label for="studioTextInput" class="btn btn-compact" style="margin:0;">Lees .txt/.md in</label>
-                <input type="file" id="studioTextInput" accept=".txt,.md,.xml,.ttl,.csv" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">
+                <div class="touch-bar">
+                  <button type="button" class="btn-compact" id="btnLintEditor">Scan op Bugs (Lat/Gr)</button>
+                  <label for="studioTextInput" class="btn btn-compact" style="margin:0;">Lees .txt/.md in</label>
+                  <input type="file" id="studioTextInput" accept=".txt,.md,.xml,.ttl,.csv" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">
+                </div>
               </div>
-              <textarea id="pageText" style="min-height:240px;" placeholder="Typ de transcriptie over, gebruik de Audio Transcribeerder (tab 2) of lees een tekstbestand in..." required></textarea>
+              <textarea id="pageText" style="min-height:240px;" placeholder="Typ de transcriptie over (ook Beta-Code mogelijk via Omzetter), gebruik de Latijn/Grieks-balk of lees een bestand in..." required></textarea>
             </div>
 
             <div class="touch-bar">
               <button type="submit" class="btn-primary btn-xl">Opslaan in Nehalennia (+ SHA-256)</button>
               <button type="button" class="btn-dark" id="btnSendToConverter">Naar Omzetter &rarr;</button>
+              <button type="button" class="btn-ok" id="btnReportSelectionBug">Meld Selectie als Bug</button>
               <button type="button" id="btnClearEditor">Leegmaken</button>
             </div>
           </form>
@@ -882,7 +1014,6 @@
         <span class="badge badge-info" id="audioStatusBadge">Microfoon: UIT</span>
       </div>
       <div class="card-body">
-        <!-- AUDIO SCHAKELAARS (STANDAARD UIT) -->
         <div class="switch-grid" style="margin-bottom:1.1rem;">
           <label class="switch-item">
             <span class="switch-label">Live Dictaat (Spraak-naar-Tekst)</span>
@@ -908,7 +1039,6 @@
         </div>
 
         <div class="grid-2">
-          <!-- LINKERKOLOM: AUDIOBESTAND INLEZEN & TOUCHSCREEN BEDIENING -->
           <div class="audio-deck">
             <h3 style="margin:0 0 0.65rem 0; font-size:1rem;">Lokale Audiospeler &amp; Opname</h3>
             <div class="form-grid cols-2" style="margin-bottom:0.65rem;">
@@ -920,6 +1050,8 @@
                 <label for="speechLang">Dictaattaal</label>
                 <select id="speechLang">
                   <option value="nl-NL">Nederlands (nl-NL)</option>
+                  <option value="el-GR">Grieks (el-GR)</option>
+                  <option value="it-IT">Italiaans / Latijn-klank (it-IT)</option>
                   <option value="en-US">Engels (en-US)</option>
                   <option value="de-DE">Duits (de-DE)</option>
                   <option value="fr-FR">Frans (fr-FR)</option>
@@ -945,7 +1077,6 @@
             </div>
           </div>
 
-          <!-- RECHTERKOLOM: AUDIO TRANSCRIPTIEVELD -->
           <div>
             <label for="audioTranscript">Audio-transcriptie (live dictaat of handmatig uittypen)</label>
             <textarea id="audioTranscript" style="min-height:250px;" placeholder="Zet 'Live Dictaat' aan of speel een lokaal audiobestand af en typ mee met grote knoppen..."></textarea>
@@ -1026,7 +1157,7 @@
           <div class="scanner-grid-overlay" id="scannerGridOverlay"></div>
           <div class="viewport-placeholder" id="scannerPlaceholder">
             Camera staat standaard <strong>UIT</strong>.<br><br>
-            Zet de schakelaar <strong>Camera Actief (WebRTC)</strong> aan om boeken in te lezen.
+            Zet de schakelaar <strong>Camera Actief (WebRTC)</strong> aan om boeken of inscripties in te lezen.
           </div>
         </div>
 
@@ -1046,16 +1177,37 @@
   </section>
 
   <!-- =====================================================================
-       SECTIE 4: OMZETTER & SCHAKELAARS (CONVERTER)
+       SECTIE 4: SUPERLOGISCHE OMZETTER & SCHAKELAARS (LATIJN / GRIEKS / EPIDOC)
        ===================================================================== -->
   <section id="sec-converter" class="tab-section" role="tabpanel" aria-labelledby="tab-converter">
     <div class="card">
       <div class="card-header">
-        <h2>Tekst- &amp; Formaat-omzetter met Schakelaars</h2>
+        <h2>Superlogische Omzetter — Latijn, Oudgrieks &amp; EpiDoc</h2>
         <span class="badge badge-meekrab">Alle schakelaars standaard UIT</span>
       </div>
       <div class="card-body">
         <div class="switch-grid" style="margin-bottom:1.1rem;">
+          <label class="switch-item">
+            <span class="switch-label">Beta-Code &rarr; Oudgrieks (Polytoon)</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swBetaGreek" class="conv-switch">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <label class="switch-item">
+            <span class="switch-label">Latijn Epigrafie (V&rarr;U, J&rarr;I)</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swLatinUV" class="conv-switch">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+          <label class="switch-item">
+            <span class="switch-label">Eind-sigma herstellen (σ &rarr; ς)</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="swFixSigma" class="conv-switch">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
           <label class="switch-item">
             <span class="switch-label">Lange s omzetten (&fnof; / &#383; &rarr; s)</span>
             <span class="toggle-switch">
@@ -1106,6 +1258,7 @@
             <select id="convFormat">
               <option value="txt">Platte tekst (.txt)</option>
               <option value="md">Markdown (.md)</option>
+              <option value="epidoc">TEI-XML EpiDoc (Leidse Conventies &rarr; XML)</option>
               <option value="tei">TEI-XML Boektranscriptie (.xml)</option>
               <option value="ttl">W3C RDF / Turtle (.ttl)</option>
               <option value="json">JSON-LD / Archief (.json)</option>
@@ -1120,7 +1273,7 @@
 
         <div class="grid-2">
           <div>
-            <label for="convInput">Invoertekst</label>
+            <label for="convInput">Invoertekst (tip Beta-Code: bijv. <code>a)/ndra moi e)/nnepe, mou=sa</code>)</label>
             <textarea id="convInput" style="min-height:260px;" placeholder="Plak tekst of stuur vanuit 1. Transcribeer & Boeken..."></textarea>
           </div>
           <div>
@@ -1144,10 +1297,9 @@
        ===================================================================== -->
   <section id="sec-export" class="tab-section" role="tabpanel" aria-labelledby="tab-export">
     <div class="grid-2">
-      <!-- LINKERKOLOM: IMPORT & MULTI-EXPORT -->
       <div class="card">
         <div class="card-header">
-          <h2>Import &amp; Multi-Export (Nehalennia Archief)</h2>
+          <h2>Import &amp; Multi-Export (Nehalennia Archief + Bugs)</h2>
         </div>
         <div class="card-body">
           <label for="importJsonFile">Importeer Nehalennia JSON back-up of tekstbestand</label>
@@ -1168,7 +1320,7 @@
           <h3 style="margin:0 0 0.45rem 0; font-size:0.96rem;">Lokale Browseropslag (localStorage)</h3>
           <button type="button" id="btnRequestClear">Wis lokale Nehalennia opslag</button>
           <div class="inline-confirm" id="clearConfirmBox" role="alert">
-            <span>Weet u zeker dat u alle opgeslagen transcripties wilt wissen?</span>
+            <span>Weet u zeker dat u alle opgeslagen transcripties en bugs wilt wissen?</span>
             <div class="touch-bar">
               <button type="button" class="btn-primary btn-compact" id="btnConfirmClear">Ja, wis alles</button>
               <button type="button" class="btn-compact" id="btnCancelClear">Annuleren</button>
@@ -1177,7 +1329,6 @@
         </div>
       </div>
 
-      <!-- RECHTERKOLOM: W3C SOLID POD & AES-256-GCM -->
       <div class="card">
         <div class="card-header">
           <h2>W3C Solid POD Connector &amp; AES-256-GCM</h2>
@@ -1220,10 +1371,121 @@
       </div>
     </div>
   </section>
+
+  <!-- =====================================================================
+       SECTIE 6: TEKSTKRITISCHE BUGTRACKER (LATIJN & OUDGRIEKS)
+       ===================================================================== -->
+  <section id="sec-bugs" class="tab-section" role="tabpanel" aria-labelledby="tab-bugs">
+    <div class="card">
+      <div class="card-header">
+        <h2>Tekstkritische Bugtracker — Latijn &amp; Oudgrieks (Apparatus Criticus)</h2>
+        <div class="touch-bar">
+          <button type="button" class="btn-primary btn-compact" id="btnAutoLintBugs">Auto-Scan Editor op Bugs</button>
+          <button type="button" class="btn-dark btn-compact" id="btnExportBugsMd">Exporteer Bugs (.md)</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <form id="formAddBug" class="form-grid">
+          <div class="form-grid cols-3">
+            <div>
+              <label for="bugSource">Bron / Pagina / Inscriptie</label>
+              <input type="text" id="bugSource" placeholder="bijv. CIL XIII 8779, r. 3" required>
+            </div>
+            <div>
+              <label for="bugLang">Taal</label>
+              <select id="bugLang">
+                <option value="la">Latijn</option>
+                <option value="grc">Oudgrieks (Polytoon)</option>
+                <option value="both">Tweetalig (Latijn/Grieks)</option>
+              </select>
+            </div>
+            <div>
+              <label for="bugCategory">Bug-categorie</label>
+              <select id="bugCategory">
+                <option value="Lacune / Beschadiging">Lacune / Beschadiging</option>
+                <option value="Kopiist / Lapicida-fout">Kopiist / Lapicida-fout</option>
+                <option value="Polytoon / Accentfout">Polytoon / Accentfout</option>
+                <option value="Homoglyf (Lat/Gr mix)">Homoglyf (Lat/Gr mix)</option>
+                <option value="Leidse Conventie / XML">Leidse Conventie / XML</option>
+                <option value="Variant (Apparatus)">Variant (Apparatus)</option>
+                <option value="Crux (Onleesbaar)">Crux (Onleesbaar)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid cols-2">
+            <div>
+              <label for="bugSeverity">Ernst</label>
+              <select id="bugSeverity">
+                <option value="Hoog">Hoog (Betekeniswijziging)</option>
+                <option value="Kritiek">Kritiek (Tekst onleesbaar / corrupt)</option>
+                <option value="Middel">Middel (Spelling / Accent / Sigma)</option>
+                <option value="Laag">Laag (Interpunctie / Opmaak)</option>
+              </select>
+            </div>
+            <div>
+              <label for="bugStatus">Status</label>
+              <select id="bugStatus">
+                <option value="Open">Open</option>
+                <option value="In onderzoek">In onderzoek</option>
+                <option value="Opgelost">Opgelost</option>
+                <option value="Verworpen">Verworpen</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid cols-2">
+            <div>
+              <label for="bugLectio">Aangetroffen lezing (Lectio / Bug)</label>
+              <input type="text" id="bugLectio" placeholder="bijv. DEAE NEHALENNIAE [---] of ἄνδρα (met Latijnse a)" required>
+            </div>
+            <div>
+              <label for="bugEmendatio">Voorgestelde verbetering (Emendatio)</label>
+              <input type="text" id="bugEmendatio" placeholder="bijv. Deae Nehalenniae [V(otum) S(olvit)]">
+            </div>
+          </div>
+
+          <div>
+            <label for="bugNote">Filologische / Epigrafische toelichting</label>
+            <textarea id="bugNote" style="min-height:95px;" placeholder="Verwijzing naar handschrift, editie (bijv. CIL, IG, OCT) of reden van correctie..."></textarea>
+          </div>
+
+          <div class="touch-bar">
+            <button type="submit" class="btn-primary btn-xl">Registreer Bug (+ SHA-256)</button>
+            <button type="button" id="btnResetBugForm">Formulier leegmaken</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- BUGREGISTER -->
+    <div class="card">
+      <div class="card-header">
+        <h2>Geregistreerde Tekst-Bugs (<span id="bugListCount">0</span>)</h2>
+        <div class="touch-bar">
+          <input type="search" id="bugSearch" aria-label="Zoek in tekst-bugs" placeholder="Zoek op bron, lectio, emendatio..." style="width:250px;">
+          <select id="bugFilterStatus" aria-label="Filter bugs op status" style="width:185px;">
+            <option value="ALLE">Alle statussen</option>
+            <option value="Open">Open</option>
+            <option value="In onderzoek">In onderzoek</option>
+            <option value="Opgelost">Opgelost</option>
+            <option value="Verworpen">Verworpen</option>
+          </select>
+          <select id="bugFilterLang" aria-label="Filter bugs op taal" style="width:170px;">
+            <option value="ALLE">Alle talen</option>
+            <option value="la">Latijn</option>
+            <option value="grc">Oudgrieks</option>
+            <option value="both">Tweetalig</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-body" id="bugList"></div>
+    </div>
+  </section>
 </main>
 
 <footer role="contentinfo">
-  Nehalennia Transcribeer-, Audio- &amp; Boekenopslag &bull; W3C WCAG 2.2 AAA &bull; 100% Lokaal in de browser (Zero-Cloud, geen externe CDN's).
+  Nehalennia Transcribeer-, Klassieke &amp; Bugtracker-opslag &bull; W3C WCAG 2.2 AAA &bull; 100% Lokaal in de browser (Zero-Cloud, geen externe CDN's).
 </footer>
 
 <div id="toastBox" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -1232,18 +1494,33 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "nehalennia_aaa_opslag_v2";
+  const STORAGE_KEY = "nehalennia_aaa_opslag_v3";
 
   const DEFAULT_STATE = {
     pages: [
       {
         id: "NEH-001",
-        bookTitle: "Klassiek Oudheidkundig Woordenboek (Voorbeeld)",
-        author: "Archiefexemplaar",
-        pageNum: "p. 412 (Romulus–Sacra Via)",
-        lang: "nl-hist",
+        bookTitle: "CIL XIII 8779 — Nehalennia Altaar (Voorbeeld)",
+        author: "Domburg / Zeeland, ca. 200 n.Chr.",
+        pageNum: "r. 1–5",
+        lang: "la-epig",
         status: "In bewerking",
-        text: "Voorbeeldrecord in de lokale Nehalennia-opslag. Laad een boekfoto in tab 1, gebruik de Audio Transcribeerder in tab 2 of de WebRTC Scanner in tab 3.",
+        text: "DEAE · NEHALENNIAE\nOB · MERCES · RECTE · CONSERVATAS\nSECVNDVS · SILVANI · F(ilius)\nV(otum) · S(olvit) · L(ibens) · M(erito)",
+        date: new Date().toISOString().slice(0, 10),
+        sha256: ""
+      }
+    ],
+    bugs: [
+      {
+        id: "BUG-001",
+        source: "CIL XIII 8779, r. 3",
+        lang: "la",
+        category: "Leidse Conventie / XML",
+        severity: "Laag",
+        status: "Open",
+        lectio: "SECVNDVS SILVANI F",
+        emendatio: "Secundus Silvani f(ilius)",
+        note: "Afkorting F opgelost volgens Leidse conventies met ronde haken.",
         date: new Date().toISOString().slice(0, 10),
         sha256: ""
       }
@@ -1257,7 +1534,6 @@
   let isSerif = false;
   let studioZoom = 100;
 
-  // Audio state
   let speechRec = null;
   let audioMediaRecorder = null;
   let audioStream = null;
@@ -1265,10 +1541,13 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("nehalennia_aaa_opslag_v2");
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.pages)) return parsed;
+        if (parsed && Array.isArray(parsed.pages)) {
+          if (!Array.isArray(parsed.bugs)) parsed.bugs = JSON.parse(JSON.stringify(DEFAULT_STATE.bugs));
+          return parsed;
+        }
       }
     } catch (e) { /* fallback */ }
     return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1378,6 +1657,71 @@
   }
 
   /* =========================================================================
+     SUPERLOGISCHE KLASSIEKE OMZETTERS (BETA-CODE -> POLYTOON GRIEKS & EPIDOC)
+     ========================================================================= */
+  function betaCodeToPolytonicGreek(input) {
+    const lowerMap = {
+      a: "α", b: "β", g: "γ", d: "δ", e: "ε", z: "ζ", h: "η", q: "θ",
+      i: "ι", k: "κ", l: "λ", m: "μ", n: "ν", c: "ξ", o: "ο", p: "π",
+      r: "ρ", s: "σ", t: "τ", u: "υ", f: "φ", x: "χ", y: "ψ", w: "ω"
+    };
+    const upperMap = {
+      a: "Α", b: "Β", g: "Γ", d: "Δ", e: "Ε", z: "Ζ", h: "Η", q: "Θ",
+      i: "Ι", k: "Κ", l: "Λ", m: "Μ", n: "Ν", c: "Ξ", o: "Ο", p: "Π",
+      r: "Ρ", s: "Σ", t: "Τ", u: "Υ", f: "Φ", x: "Χ", y: "Ψ", w: "Ω"
+    };
+    const combMap = {
+      ")": "\u0313", // spiritus lenis
+      "(": "\u0314", // spiritus asper
+      "/": "\u0301", // acutus
+      "\\": "\u0300", // gravis
+      "=": "\u0342", // circumflexus
+      "+": "\u0308", // diaeresis
+      "|": "\u0345"  // iota subscriptum
+    };
+
+    let out = "";
+    let i = 0;
+    while (i < input.length) {
+      let isUpper = false;
+      if (input[i] === "*") {
+        isUpper = true;
+        i++;
+      }
+      const ch = input[i];
+      if (!ch) break;
+      const low = ch.toLowerCase();
+      if (lowerMap[low]) {
+        let base = isUpper ? upperMap[low] : lowerMap[low];
+        i++;
+        let diacs = "";
+        while (i < input.length && combMap[input[i]]) {
+          diacs += combMap[input[i]];
+          i++;
+        }
+        out += (base + diacs).normalize("NFC");
+      } else {
+        out += ch;
+        i++;
+      }
+    }
+    return fixFinalSigma(out);
+  }
+
+  function fixFinalSigma(text) {
+    return text.replace(/σ(?=($|[\s.,;:·!?()[\]{}<>«»"'—–-]))/g, "ς");
+  }
+
+  function leidenToEpiDocXml(text) {
+    let xml = escXml(text);
+    xml = xml.replace(/\[([^\]]+)\]/g, '<supplied reason="lost">$1</supplied>');
+    xml = xml.replace(/\(([^)]+)\)/g, "<ex>$1</ex>");
+    xml = xml.replace(/\{([^}]+)\}/g, "<surplus>$1</surplus>");
+    xml = xml.replace(/⟦([^⟧]+)⟧/g, "<del rend=\"erasure\">$1</del>");
+    return xml;
+  }
+
+  /* =========================================================================
      WCAG AAA NAVIGATIE, TOETSENBORD, BREEDBEELD & CONTRAST
      ========================================================================= */
   const navBtns = Array.from(document.querySelectorAll(".nav-btn"));
@@ -1432,24 +1776,54 @@
   });
 
   /* =========================================================================
-     SECTIE 1: TRANSCRIBEER STUDIO, GROOT BRONBEELD VIEWPORT & BOEKENOPSLAG
+     SECTIE 1: TRANSCRIBEER STUDIO, KLASSIEKE BALK & BOEKENOPSLAG
      ========================================================================= */
   const studioVp = document.getElementById("studioViewport");
   const studioImg = document.getElementById("studioRefImg");
-  let studioVpMode = 0; // 0=normaal, 1=groot, 2=bioscoop
+  const pageTextEl = document.getElementById("pageText");
+  let studioVpMode = 0;
+
+  document.getElementById("btnToggleClassicalBar").addEventListener("click", e => {
+    const visible = document.getElementById("classicalToolbar").classList.toggle("visible");
+    e.target.setAttribute("aria-pressed", String(visible));
+    e.target.textContent = visible ? "Latijn/Grieks Balk: AAN" : "Latijn/Grieks Balk: UIT";
+  });
+
+  function insertAtCursor(el, text) {
+    const start = el.selectionStart ?? el.value.length;
+    const end = el.selectionEnd ?? el.value.length;
+    el.value = el.value.slice(0, start) + text + el.value.slice(end);
+    el.selectionStart = el.selectionEnd = start + text.length;
+    el.focus();
+  }
+
+  function wrapSelection(el, left, right) {
+    const start = el.selectionStart ?? el.value.length;
+    const end = el.selectionEnd ?? el.value.length;
+    const sel = el.value.slice(start, end);
+    el.value = el.value.slice(0, start) + left + sel + right + el.value.slice(end);
+    el.selectionStart = start + left.length;
+    el.selectionEnd = start + left.length + sel.length;
+    el.focus();
+  }
+
+  document.querySelectorAll("#classicalToolbar [data-ins]").forEach(btn => {
+    btn.addEventListener("click", () => insertAtCursor(pageTextEl, btn.dataset.ins));
+  });
+
+  document.querySelectorAll("#classicalToolbar [data-wrap]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const [l, r] = btn.dataset.wrap.split(",");
+      wrapSelection(pageTextEl, l, r);
+    });
+  });
 
   document.getElementById("btnStudioSize").addEventListener("click", e => {
     studioVpMode = (studioVpMode + 1) % 3;
     studioVp.classList.remove("vp-large", "vp-cinema");
-    if (studioVpMode === 1) {
-      studioVp.classList.add("vp-large");
-      e.target.textContent = "Extra groot";
-    } else if (studioVpMode === 2) {
-      studioVp.classList.add("vp-cinema");
-      e.target.textContent = "Normaal beeld";
-    } else {
-      e.target.textContent = "Groot beeld";
-    }
+    if (studioVpMode === 1) { studioVp.classList.add("vp-large"); e.target.textContent = "Extra groot"; }
+    else if (studioVpMode === 2) { studioVp.classList.add("vp-cinema"); e.target.textContent = "Normaal beeld"; }
+    else { e.target.textContent = "Groot beeld"; }
   });
 
   document.getElementById("btnStudioFull").addEventListener("click", () => {
@@ -1475,7 +1849,7 @@
 
   document.getElementById("btnToggleSerif").addEventListener("click", e => {
     isSerif = !isSerif;
-    document.getElementById("pageText").classList.toggle("serif-mode", isSerif);
+    pageTextEl.classList.toggle("serif-mode", isSerif);
     e.target.setAttribute("aria-pressed", String(isSerif));
     e.target.textContent = isSerif ? "Lettertype: Serif" : "Lettertype: Sans";
   });
@@ -1500,7 +1874,7 @@
     if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => {
-      document.getElementById("pageText").value = String(ev.target.result || "");
+      pageTextEl.value = String(ev.target.result || "");
       if (!document.getElementById("bookTitle").value.trim()) {
         document.getElementById("bookTitle").value = file.name.replace(/\.[^.]+$/, "");
       }
@@ -1516,7 +1890,7 @@
     const pageNum = document.getElementById("pageNum").value.trim();
     const lang = document.getElementById("pageLang").value;
     const status = document.getElementById("pageStatus").value;
-    const text = document.getElementById("pageText").value.trim();
+    const text = pageTextEl.value.trim();
     const sha256 = await sha256Hex(`${bookTitle}|${pageNum}|${text}`);
 
     appState.pages.unshift({
@@ -1537,9 +1911,24 @@
   });
 
   document.getElementById("btnSendToConverter").addEventListener("click", () => {
-    document.getElementById("convInput").value = document.getElementById("pageText").value;
+    document.getElementById("convInput").value = pageTextEl.value;
     runConversion();
     switchTab("sec-converter");
+  });
+
+  document.getElementById("btnReportSelectionBug").addEventListener("click", () => {
+    const start = pageTextEl.selectionStart;
+    const end = pageTextEl.selectionEnd;
+    const selected = pageTextEl.value.slice(start, end).trim() || pageTextEl.value.slice(0, 80).trim();
+    const title = document.getElementById("bookTitle").value.trim() || "Actieve transcriptie";
+    const page = document.getElementById("pageNum").value.trim();
+    const langVal = document.getElementById("pageLang").value;
+    document.getElementById("bugSource").value = page ? `${title}, ${page}` : title;
+    document.getElementById("bugLectio").value = selected;
+    document.getElementById("bugLang").value = langVal === "grc" ? "grc" : "la";
+    switchTab("sec-bugs");
+    document.getElementById("bugEmendatio").focus();
+    showToast("Selectie klaargezet in de Tekst-Bugtracker.");
   });
 
   function renderLibrary() {
@@ -1580,7 +1969,7 @@
             <button type="button" class="btn-compact btn-dark" data-conv-page="${escHtml(p.id)}">Omzetter</button>
           </div>
         </div>
-        <div class="book-text">${escHtml(p.text)}</div>
+        <div class="book-text serif-mode">${escHtml(p.text)}</div>
         <div class="mono" style="color:var(--text-muted);">SHA-256: ${escHtml(p.sha256 || "...")}</div>
       </article>
     `).join("");
@@ -1594,7 +1983,7 @@
         document.getElementById("pageNum").value = p.pageNum;
         document.getElementById("pageLang").value = p.lang;
         document.getElementById("pageStatus").value = p.status;
-        document.getElementById("pageText").value = p.text;
+        pageTextEl.value = p.text;
         window.scrollTo({ top: 0, behavior: "smooth" });
         showToast(`'${p.pageNum}' geladen in editor.`);
       });
@@ -1615,7 +2004,7 @@
   document.getElementById("libStatusFilter").addEventListener("change", renderLibrary);
 
   /* =========================================================================
-     SECTIE 2: AUDIO TRANSCRIBEERDER (WEB SPEECH API + LOKALE SPELER + OPNAME)
+     SECTIE 2: AUDIO TRANSCRIBEERDER
      ========================================================================= */
   const audioPlayer = document.getElementById("audioPlayer");
   const audioTranscriptEl = document.getElementById("audioTranscript");
@@ -1658,21 +2047,17 @@
 
   function insertTimestamp() {
     const stamp = `[${formatTime(audioPlayer.currentTime)}] `;
-    const pos = audioTranscriptEl.selectionStart || audioTranscriptEl.value.length;
-    const val = audioTranscriptEl.value;
-    audioTranscriptEl.value = val.slice(0, pos) + stamp + val.slice(pos);
-    audioTranscriptEl.focus();
+    insertAtCursor(audioTranscriptEl, stamp);
   }
 
   document.getElementById("btnInsertStamp").addEventListener("click", insertTimestamp);
 
-  // Live Dictaat (Web Speech API — standaard UIT)
   document.getElementById("swSpeechRec").addEventListener("change", e => {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (e.target.checked) {
       if (!SpeechRec) {
         e.target.checked = false;
-        showToast("Spraakherkenning wordt niet ondersteund in deze browser. Gebruik de lokale audiospeler of opnameknop.");
+        showToast("Spraakherkenning wordt niet ondersteund in deze browser.");
         return;
       }
       speechRec = new SpeechRec();
@@ -1683,9 +2068,7 @@
         for (let i = ev.resultIndex; i < ev.results.length; i++) {
           if (ev.results[i].isFinal) {
             const txt = ev.results[i][0].transcript.trim();
-            if (txt) {
-              audioTranscriptEl.value += (audioTranscriptEl.value ? " " : "") + txt;
-            }
+            if (txt) audioTranscriptEl.value += (audioTranscriptEl.value ? " " : "") + txt;
           }
         }
       };
@@ -1703,17 +2086,12 @@
       audioStatusBadge.textContent = "Dictaat: ACTIEF";
       showToast("Live dictaat gestart.");
     } else {
-      if (speechRec) {
-        speechRec.onend = null;
-        speechRec.stop();
-        speechRec = null;
-      }
+      if (speechRec) { speechRec.onend = null; speechRec.stop(); speechRec = null; }
       audioStatusBadge.textContent = "Microfoon: UIT";
       showToast("Live dictaat gestopt.");
     }
   });
 
-  // Lokale Audio-opname (MediaRecorder — standaard UIT)
   document.getElementById("swAudioRec").addEventListener("change", async e => {
     if (e.target.checked) {
       try {
@@ -1747,8 +2125,7 @@
   document.getElementById("btnAudioToStudio").addEventListener("click", () => {
     const txt = audioTranscriptEl.value.trim();
     if (!txt) return showToast("Geen audiotranscriptie om over te zetten.");
-    const editor = document.getElementById("pageText");
-    editor.value = editor.value ? editor.value + "\n\n" + txt : txt;
+    pageTextEl.value = pageTextEl.value ? pageTextEl.value + "\n\n" + txt : txt;
     switchTab("sec-studio");
     showToast("Audiotranscriptie toegevoegd aan Boekeditor.");
   });
@@ -1765,7 +2142,7 @@
   });
 
   /* =========================================================================
-     SECTIE 3: WEBRTC BOEKSCANNER & SCHAKELAARS (STANDAARD UIT)
+     SECTIE 3: WEBRTC BOEKSCANNER
      ========================================================================= */
   const videoEl = document.getElementById("scannerVideo");
   const placeholderEl = document.getElementById("scannerPlaceholder");
@@ -1776,12 +2153,10 @@
     const rot = document.getElementById("swRotate180").checked ? "rotate(180deg) " : "";
     const mir = document.getElementById("swMirror").checked ? "scaleX(-1)" : "";
     videoEl.style.transform = (rot + mir).trim();
-
     const filters = [];
     if (document.getElementById("swContrast").checked) filters.push("grayscale(100%) contrast(165%)");
     if (document.getElementById("swInvert").checked) filters.push("invert(100%)");
     videoEl.style.filter = filters.join(" ");
-
     document.getElementById("scannerGridOverlay").classList.toggle("visible", document.getElementById("swGrid").checked);
   }
 
@@ -1818,15 +2193,12 @@
       showToast("WebRTC camera actief.");
     } catch (err) {
       document.getElementById("swCamActive").checked = false;
-      showToast("Camera kon niet worden gestart (controleer rechten of HTTPS/localhost).");
+      showToast("Camera kon niet worden gestart.");
     }
   }
 
   function stopCamera() {
-    if (mediaStream) {
-      mediaStream.getTracks().forEach(t => t.stop());
-      mediaStream = null;
-    }
+    if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
     videoEl.srcObject = null;
     videoEl.style.display = "none";
     placeholderEl.style.display = "block";
@@ -1841,10 +2213,7 @@
     if (document.getElementById("swCamActive").checked) startCamera();
   });
 
-  document.getElementById("btnRefreshCams").addEventListener("click", () => {
-    refreshCameras();
-    showToast("Cameralijst ververst.");
-  });
+  document.getElementById("btnRefreshCams").addEventListener("click", () => { refreshCameras(); showToast("Cameralijst ververst."); });
 
   document.getElementById("btnViewportSize").addEventListener("click", e => {
     scanVpMode = (scanVpMode + 1) % 3;
@@ -1865,20 +2234,14 @@
     canvas.width = videoEl.videoWidth;
     canvas.height = videoEl.videoHeight;
     const ctx = canvas.getContext("2d");
-
     ctx.save();
     if (document.getElementById("swRotate180").checked) { ctx.translate(canvas.width, canvas.height); ctx.rotate(Math.PI); }
     if (document.getElementById("swMirror").checked) { ctx.translate(canvas.width, 0); ctx.scale(-1, 1); }
     ctx.filter = videoEl.style.filter || "none";
     ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
     ctx.restore();
-
     const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-    snapshots.unshift({
-      id: "SCAN-" + String(snapshots.length + 1).padStart(2, "0"),
-      time: new Date().toLocaleTimeString("nl-NL"),
-      dataUrl
-    });
+    snapshots.unshift({ id: "SCAN-" + String(snapshots.length + 1).padStart(2, "0"), time: new Date().toLocaleTimeString("nl-NL"), dataUrl });
     renderSnapshots();
     showToast("Pagina-opname opgeslagen in galerij.");
   });
@@ -1924,6 +2287,11 @@
   function runConversion() {
     let text = document.getElementById("convInput").value;
 
+    if (document.getElementById("swBetaGreek").checked) text = betaCodeToPolytonicGreek(text);
+    if (document.getElementById("swLatinUV").checked) {
+      text = text.replace(/V/g, "U").replace(/v/g, "u").replace(/J/g, "I").replace(/j/g, "i");
+    }
+    if (document.getElementById("swFixSigma").checked) text = fixFinalSigma(text);
     if (document.getElementById("swLongS").checked) text = text.replace(/[\u017F\u0192]/g, "s");
     if (document.getElementById("swDeHyphen").checked) text = text.replace(/-\r?\n\s*/g, "");
     if (document.getElementById("swCleanSpaces").checked) text = text.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
@@ -1949,7 +2317,10 @@
     let out = text;
 
     if (fmt === "md") {
-      out = `# ${title}\n\n**Pagina:** ${page}\n**Datum:** ${new Date().toISOString().slice(0, 10)}\n\n---\n\n${text}\n`;
+      out = `# ${title}\n\n**Pagina/Regels:** ${page}\n**Datum:** ${new Date().toISOString().slice(0, 10)}\n\n---\n\n${text}\n`;
+    } else if (fmt === "epidoc") {
+      const lines = text.split("\n").map((ln, idx) => `          <lb n="${idx + 1}"/>${leidenToEpiDocXml(ln)}`).join("\n");
+      out = `<?xml version="1.0" encoding="UTF-8"?>\n<TEI xmlns="http://www.tei-c.org/ns/1.0">\n  <teiHeader>\n    <fileDesc>\n      <titleStmt><title>${escXml(title)} (${escXml(page)})</title></titleStmt>\n    </fileDesc>\n  </teiHeader>\n  <text>\n    <body>\n      <div type="edition">\n        <ab>\n${lines}\n        </ab>\n      </div>\n    </body>\n  </text>\n</TEI>\n`;
     } else if (fmt === "tei") {
       const paras = text.split(/\n\n+/).map(p => `        <p>${escXml(p)}</p>`).join("\n");
       out = `<?xml version="1.0" encoding="UTF-8"?>\n<TEI xmlns="http://www.tei-c.org/ns/1.0">\n  <teiHeader>\n    <fileDesc>\n      <titleStmt><title>${escXml(title)} — ${escXml(page)}</title></titleStmt>\n    </fileDesc>\n  </teiHeader>\n  <text>\n    <body>\n      <div type="page" n="${escXml(page)}">\n${paras}\n      </div>\n    </body>\n  </text>\n</TEI>\n`;
@@ -1971,7 +2342,7 @@
   document.getElementById("btnDownloadConverted").addEventListener("click", () => {
     runConversion();
     const fmt = document.getElementById("convFormat").value;
-    const ext = fmt === "tei" ? "xml" : fmt;
+    const ext = (fmt === "tei" || fmt === "epidoc") ? "xml" : fmt;
     downloadFile(`nehalennia-omgezet.${ext}`, document.getElementById("convOutput").value);
     showToast(`Gedownload: nehalennia-omgezet.${ext}`);
   });
@@ -1982,9 +2353,210 @@
   });
 
   document.getElementById("btnBackToStudio").addEventListener("click", () => {
-    document.getElementById("pageText").value = document.getElementById("convOutput").value;
+    pageTextEl.value = document.getElementById("convOutput").value;
     switchTab("sec-studio");
     showToast("Omgezette tekst teruggeplaatst in editor.");
+  });
+
+  /* =========================================================================
+     SECTIE 6: TEKSTKRITISCHE BUGTRACKER & AUTO-LINT (LATIJN / OUDGRIEKS)
+     ========================================================================= */
+  async function runAutoLintOnEditor() {
+    const text = pageTextEl.value;
+    if (!text.trim()) return showToast("Editor is leeg: niets om te scannen.");
+
+    const title = document.getElementById("bookTitle").value.trim() || "Actieve editor";
+    const page = document.getElementById("pageNum").value.trim();
+    const sourceBase = page ? `${title}, ${page}` : title;
+    const found = [];
+
+    // 1. Ongebalanceerde Leidse haken
+    const pairs = [["[", "]"], ["(", ")"], ["{", "}"], ["<", ">"], ["⟦", "⟧"]];
+    pairs.forEach(([o, c]) => {
+      const openCount = (text.split(o).length - 1);
+      const closeCount = (text.split(c).length - 1);
+      if (openCount !== closeCount) {
+        found.push({
+          source: sourceBase,
+          lang: "both",
+          category: "Leidse Conventie / XML",
+          severity: "Hoog",
+          lectio: `${o} (${openCount}x) vs ${c} (${closeCount}x)`,
+          emendatio: `Balanceer ${o}...${c} haken`,
+          note: "Automatische lint-controle: ongebalanceerde epigrafische/Leidse haken."
+        });
+      }
+    });
+
+    // 2. Foutieve eind-sigma (σ op woordeinde i.p.v. ς)
+    const badSigmas = text.match(/[\u0370-\u03FF\u1F00-\u1FFF]*σ(?=$|[\s.,;:·!?()[\]{}<>«»"'—–-])/g);
+    if (badSigmas) {
+      badSigmas.slice(0, 5).forEach(w => {
+        found.push({
+          source: sourceBase,
+          lang: "grc",
+          category: "Polytoon / Accentfout",
+          severity: "Middel",
+          lectio: w,
+          emendatio: w.slice(0, -1) + "ς",
+          note: "Automatische lint-controle: mediale sigma (σ) aan het einde van een Grieks woord."
+        });
+      });
+    }
+
+    // 3. Homoglyfen (Latijnse + Griekse letters gemengd in één woord)
+    const words = text.split(/\s+/);
+    const mixed = words.filter(w => /[A-Za-z]/.test(w) && /[\u0370-\u03FF\u1F00-\u1FFF]/.test(w));
+    mixed.slice(0, 5).forEach(w => {
+      found.push({
+        source: sourceBase,
+        lang: "both",
+        category: "Homoglyf (Lat/Gr mix)",
+        severity: "Hoog",
+        lectio: w,
+        emendatio: "Controleer schrift (Latijn vs. Grieks)",
+        note: "Automatische lint-controle: Latijnse en Griekse tekens gemengd binnen één woord."
+      });
+    });
+
+    if (found.length === 0) {
+      showToast("Auto-Scan: geen formele Latijn/Grieks-bugs gevonden.");
+      return;
+    }
+
+    for (const f of found) {
+      const sha256 = await sha256Hex(`${f.source}|${f.lectio}|${f.emendatio}`);
+      appState.bugs.unshift({
+        id: "BUG-" + Date.now().toString().slice(-4) + Math.floor(Math.random() * 10),
+        ...f,
+        status: "Open",
+        date: new Date().toISOString().slice(0, 10),
+        sha256
+      });
+    }
+
+    saveState();
+    renderBugs();
+    switchTab("sec-bugs");
+    showToast(`Auto-Scan voltooide: ${found.length} bug(s) toegevoegd aan de tracker.`);
+  }
+
+  document.getElementById("btnLintEditor").addEventListener("click", runAutoLintOnEditor);
+  document.getElementById("btnAutoLintBugs").addEventListener("click", runAutoLintOnEditor);
+
+  document.getElementById("formAddBug").addEventListener("submit", async e => {
+    e.preventDefault();
+    const source = document.getElementById("bugSource").value.trim();
+    const lang = document.getElementById("bugLang").value;
+    const category = document.getElementById("bugCategory").value;
+    const severity = document.getElementById("bugSeverity").value;
+    const status = document.getElementById("bugStatus").value;
+    const lectio = document.getElementById("bugLectio").value.trim();
+    const emendatio = document.getElementById("bugEmendatio").value.trim();
+    const note = document.getElementById("bugNote").value.trim();
+    const sha256 = await sha256Hex(`${source}|${lectio}|${emendatio}|${note}`);
+
+    appState.bugs.unshift({
+      id: "BUG-" + Date.now().toString().slice(-5),
+      source, lang, category, severity, status, lectio, emendatio, note,
+      date: new Date().toISOString().slice(0, 10),
+      sha256
+    });
+
+    saveState();
+    renderBugs();
+    e.target.reset();
+    showToast(`Bug geregistreerd voor '${source}'.`);
+  });
+
+  document.getElementById("btnResetBugForm").addEventListener("click", () => {
+    document.getElementById("formAddBug").reset();
+  });
+
+  function renderBugs() {
+    const q = document.getElementById("bugSearch").value.trim().toLowerCase();
+    const fSt = document.getElementById("bugFilterStatus").value;
+    const fLang = document.getElementById("bugFilterLang").value;
+    const list = document.getElementById("bugList");
+
+    const openCount = appState.bugs.filter(b => b.status === "Open" || b.status === "In onderzoek").length;
+    document.getElementById("navBugCount").textContent = openCount;
+    document.getElementById("hdrBugCount").textContent = `${openCount} open bugs`;
+
+    const filtered = appState.bugs.filter(b => {
+      const mSt = fSt === "ALLE" || b.status === fSt;
+      const mL = fLang === "ALLE" || b.lang === fLang;
+      const mQ = !q ||
+        b.source.toLowerCase().includes(q) ||
+        b.lectio.toLowerCase().includes(q) ||
+        (b.emendatio || "").toLowerCase().includes(q) ||
+        (b.note || "").toLowerCase().includes(q);
+      return mSt && mL && mQ;
+    });
+
+    document.getElementById("bugListCount").textContent = filtered.length;
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<p style="color:var(--text-muted);">Geen tekst-bugs gevonden voor dit filter.</p>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(b => `
+      <article class="bug-item ${b.status === "Opgelost" ? "bug-resolved" : ""}">
+        <div class="book-head">
+          <div>
+            <div class="book-title">${escHtml(b.source)} &mdash; <span style="color:var(--meekrab);">${escHtml(b.category)}</span></div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">
+              ID: <code>${escHtml(b.id)}</code> &bull; Taal: <code>${escHtml(b.lang)}</code> &bull; Ernst: <strong>${escHtml(b.severity)}</strong> &bull; ${escHtml(b.date)}
+            </div>
+          </div>
+          <div class="touch-bar">
+            <span class="badge ${b.status === "Opgelost" ? "badge-ok" : b.severity === "Kritiek" ? "badge-err" : "badge-warn"}">${escHtml(b.status)}</span>
+            <button type="button" class="btn-compact btn-ok" data-toggle-bug="${escHtml(b.id)}">${b.status === "Opgelost" ? "Heropen" : "Markeer Opgelost"}</button>
+            <button type="button" class="btn-compact" data-del-bug="${escHtml(b.id)}">Verwijder</button>
+          </div>
+        </div>
+        <div class="bug-diff">
+          <div class="diff-box lectio"><strong>Lectio (Bug):</strong><br>${escHtml(b.lectio)}</div>
+          <div class="diff-box emendatio"><strong>Emendatio (Voorstel):</strong><br>${escHtml(b.emendatio || "—")}</div>
+        </div>
+        ${b.note ? `<p style="margin:0.45rem 0; font-size:0.88rem;">${escHtml(b.note)}</p>` : ""}
+        <div class="mono" style="color:var(--text-muted);">SHA-256: ${escHtml(b.sha256 || "...")}</div>
+      </article>
+    `).join("");
+
+    list.querySelectorAll("[data-toggle-bug]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const b = appState.bugs.find(x => x.id === btn.dataset.toggleBug);
+        if (!b) return;
+        b.status = b.status === "Opgelost" ? "Open" : "Opgelost";
+        saveState();
+        renderBugs();
+        showToast(`${b.id} status gewijzigd naar '${b.status}'.`);
+      });
+    });
+
+    list.querySelectorAll("[data-del-bug]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        appState.bugs = appState.bugs.filter(x => x.id !== btn.dataset.delBug);
+        saveState();
+        renderBugs();
+        showToast("Bug verwijderd uit register.");
+      });
+    });
+  }
+
+  document.getElementById("bugSearch").addEventListener("input", renderBugs);
+  document.getElementById("bugFilterStatus").addEventListener("change", renderBugs);
+  document.getElementById("bugFilterLang").addEventListener("change", renderBugs);
+
+  document.getElementById("btnExportBugsMd").addEventListener("click", () => {
+    const md = `# Nehalennia Tekstkritische Bugtracker (Apparatus Criticus)\n\n` +
+      appState.bugs.map(b =>
+        `## ${b.id} — ${b.source}\n- **Taal:** ${b.lang} | **Categorie:** ${b.category} | **Ernst:** ${b.severity} | **Status:** ${b.status}\n- **Lectio:** \`${b.lectio}\`\n- **Emendatio:** \`${b.emendatio}\`\n- **Toelichting:** ${b.note}\n- **SHA-256:** \`${b.sha256}\`\n`
+      ).join("\n");
+    downloadFile("nehalennia-bugs.md", md);
+    showToast("Bugtracker geëxporteerd als Markdown.");
   });
 
   /* =========================================================================
@@ -1994,17 +2566,24 @@
     const podUri = document.getElementById("podUri").value.trim() || "https://pod.dezeekrant.nl/public/nehalennia/";
     const webId = document.getElementById("webId").value.trim() || "https://pod.dezeekrant.nl/profile/card#me";
     let ttl = `@prefix dcterms: <http://purl.org/dc/terms/>.\n@prefix bibo: <http://purl.org/ontology/bibo/>.\n@prefix prov: <http://www.w3.org/ns/prov#>.\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.\n@prefix neh: <${podUri}schema.ttl#>.\n\n`;
-    ttl += `<${podUri}nehalennia.ttl>\n  a prov:Entity;\n  dcterms:title "Nehalennia Boeken- & Transcriptieopslag"@nl;\n  dcterms:creator <${webId}>;\n  dcterms:modified "${new Date().toISOString()}"^^xsd:dateTime.\n\n`;
+    ttl += `<${podUri}nehalennia.ttl>\n  a prov:Entity;\n  dcterms:title "Nehalennia Boeken-, Transcriptie- & Bugopslag"@nl;\n  dcterms:creator <${webId}>;\n  dcterms:modified "${new Date().toISOString()}"^^xsd:dateTime.\n\n`;
     appState.pages.forEach(p => {
       ttl += `<#${p.id}>\n  a bibo:DocumentPart;\n  dcterms:title "${escTtl(p.bookTitle)}"@nl;\n  dcterms:creator "${escTtl(p.author)}";\n  neh:pagina "${escTtl(p.pageNum)}";\n  neh:taal "${escTtl(p.lang)}";\n  neh:status "${escTtl(p.status)}";\n  neh:sha256 "${escTtl(p.sha256)}";\n  dcterms:description "${escTtl(p.text)}"@nl.\n\n`;
+    });
+    appState.bugs.forEach(b => {
+      ttl += `<#${b.id}>\n  a neh:TextBug;\n  dcterms:source "${escTtl(b.source)}";\n  neh:taal "${escTtl(b.lang)}";\n  neh:categorie "${escTtl(b.category)}";\n  neh:status "${escTtl(b.status)}";\n  neh:lectio "${escTtl(b.lectio)}";\n  neh:emendatio "${escTtl(b.emendatio)}";\n  neh:sha256 "${escTtl(b.sha256)}".\n\n`;
     });
     return ttl;
   }
 
   function buildFullMarkdown() {
-    return appState.pages.map(p =>
+    const pagesMd = appState.pages.map(p =>
       `# ${p.bookTitle} — ${p.pageNum}\n- **Auteur/Bron:** ${p.author}\n- **Status:** ${p.status} | **Taal:** ${p.lang} | **Datum:** ${p.date}\n- **SHA-256:** \`${p.sha256}\`\n\n${p.text}\n\n---\n`
     ).join("\n");
+    const bugsMd = "\n# Apparatus Criticus / Tekst-Bugs\n\n" + appState.bugs.map(b =>
+      `- **${b.id}** (${b.source} | ${b.lang} | ${b.status}): \`${b.lectio}\` → \`${b.emendatio}\` — ${b.note}`
+    ).join("\n");
+    return pagesMd + bugsMd + "\n";
   }
 
   function buildFullTei() {
@@ -2030,13 +2609,15 @@
           const parsed = JSON.parse(content);
           if (Array.isArray(parsed.pages)) {
             appState.pages = parsed.pages.concat(appState.pages);
+            if (Array.isArray(parsed.bugs)) appState.bugs = parsed.bugs.concat(appState.bugs);
             await ensureHashes();
             saveState();
             renderLibrary();
+            renderBugs();
             showToast(`${parsed.pages.length} pagina('s) geïmporteerd uit JSON.`);
             return;
           }
-        } catch (err) { /* val terug op losse pagina */ }
+        } catch (err) { /* fallback */ }
       }
       const hash = await sha256Hex(content);
       appState.pages.unshift({
@@ -2044,7 +2625,7 @@
         bookTitle: file.name,
         author: "Geïmporteerd bestand",
         pageNum: "Import",
-        lang: "nl",
+        lang: "la",
         status: "In bewerking",
         text: content,
         date: new Date().toISOString().slice(0, 10),
@@ -2152,12 +2733,16 @@
     await ensureHashes();
     clearBox.classList.remove("visible");
     renderLibrary();
+    renderBugs();
     showToast("Lokale Nehalennia opslag gewist.");
   });
 
   async function ensureHashes() {
     for (const p of appState.pages) {
       if (!p.sha256) p.sha256 = await sha256Hex(`${p.bookTitle}|${p.pageNum}|${p.text}`);
+    }
+    for (const b of appState.bugs) {
+      if (!b.sha256) b.sha256 = await sha256Hex(`${b.source}|${b.lectio}|${b.emendatio}`);
     }
   }
 
@@ -2166,6 +2751,7 @@
     await ensureHashes();
     saveState();
     renderLibrary();
+    renderBugs();
   });
 })();
 </script>
