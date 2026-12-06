@@ -3,25 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Padmos Beheergroep — WCAG AAA Live Viewport &amp; Studio</title>
+  <title>Padmos Beheergroep — Robuuste Onderzoeksstudio &amp; Back-up</title>
   <style>
-    /* =========================================================================
-       WCAG AAA COMPLIANT DESIGN SYSTEM (Contrast > 7:1, Focusringen, Schaalbaar)
-       ========================================================================= */
     :root {
       --bg-page: #FFFFFF;
       --bg-card: #FFFFFF;
       --bg-subtle: #F0F2F5;
-      --meekrab: #8B1515; /* Donkerder meekrab-rood voor WCAG AAA contrast (> 7:1 op wit) */
+      --meekrab: #8B1515;
       --meekrab-dark: #5C0E0E;
-      --text-main: #111315; /* Diep antraciet voor maximaal contrast */
-      --text-muted: #3D444D; /* Voldoet ruimschoots aan AA/AAA contrast */
-      --border: #59616A; /* Duidelijke contrastrijke randen */
+      --text-main: #111315;
+      --text-muted: #3D444D;
+      --border: #59616A;
       --border-strong: #111315;
       --ok: #0D4A1F;
       --ok-bg: #D1FAE5;
       --radius: 8px;
-      --base-font: 19px; /* Royale basisgrootte conform AAA richtlijnen */
+      --base-font: 19px;
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -38,7 +35,6 @@
 
     body { margin: 0; padding: 0; overflow-x: hidden; }
 
-    /* WCAG AAA Focusringen voor Toetsenbordnavigatie */
     a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
       outline: 3px solid var(--text-main) !important;
       outline-offset: 3px !important;
@@ -175,7 +171,6 @@
       font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
     }
 
-    /* WCAG AAA Print Media Query: Druk alleen de inhoud af zonder knoppen/menu's */
     @media print {
       header, nav.main-nav, .card-header button, button, .btn, form, input, select, .nav-btn {
         display: none !important;
@@ -191,19 +186,19 @@
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">PB</div>
     <div>
-      <h1>Padmos Beheergroep — WCAG AAA Studio</h1>
-      <p>Live Viewport &bull; Workbench &bull; Zichtbare Beelden &bull; Multi-Format Export</p>
+      <h1>Padmos Beheergroep — Onderzoeksstudio &amp; Back-up</h1>
+      <p>Live Viewport &bull; Workbench &bull; JSON Back-up/Import &bull; Multi-Format Export</p>
     </div>
   </div>
   <div>
-    <span class="badge badge-ok" aria-label="Conformiteitsniveau">WCAG AAA / 100% Lokaal</span>
+    <span class="badge badge-ok">WCAG AAA / JSON Back-up</span>
   </div>
 </header>
 
 <nav class="main-nav" role="navigation" aria-label="Hoofdmenu">
   <button type="button" class="nav-btn active" data-section="sec-viewport">1. Live Viewport &amp; Lezer</button>
   <button type="button" class="nav-btn" data-section="sec-workbench">2. Fragmenten Workbench</button>
-  <button type="button" class="nav-btn" data-section="sec-convert">3. Converteren &amp; Downloaden</button>
+  <button type="button" class="nav-btn" data-section="sec-convert">3. Converteren &amp; Back-up</button>
   <button type="button" class="nav-btn" data-section="sec-beelden">4. Online Opslag &amp; Beelden</button>
 </nav>
 
@@ -213,7 +208,7 @@
     <div class="card">
       <div class="card-header">
         <h2 id="heading-viewport">Live Viewport — Volledige Document Lezer &amp; Zichtbare Beelden</h2>
-        <span class="badge badge-meekrab">WCAG AAA Contrast</span>
+        <span class="badge badge-meekrab">Automatische Opslag</span>
       </div>
       <div class="card-body">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.75rem;">
@@ -221,6 +216,7 @@
             <label for="fileInput">Laad lokaal bestand in:</label>
             <input type="file" id="fileInput" accept=".txt,.md,.ttl,.json,.csv">
           </div>
+          <button type="button" class="btn-dark" id="btnClearStorage">Wis Alle Opgeslagen Data</button>
         </div>
 
         <div class="hash-bar" id="globalHashBar" role="status">SHA-256: Nog niet berekend</div>
@@ -245,23 +241,35 @@
     </div>
   </section>
 
-  <!-- TAB 3: CONVERTEREN & DOWNLOADEN -->
+  <!-- TAB 3: CONVERTEREN & BACK-UP -->
   <section id="sec-convert" class="tab-section" aria-labelledby="heading-convert">
     <div class="card">
       <div class="card-header">
-        <h2 id="heading-convert">Multi-Format Export &amp; Downloaders</h2>
-        <span class="badge badge-meekrab">Toegankelijke Bestanden</span>
+        <h2 id="heading-convert">Multi-Format Export &amp; JSON Back-up / Import</h2>
+        <span class="badge badge-meekrab">Veilig Beheer</span>
       </div>
       <div class="card-body">
         <p style="color:var(--text-muted); font-size:0.95rem; margin-top:0;">
-          Zet al uw tekstfragmenten en ingevoerde beelden direct om in bestanden om te downloaden of te bekijken.
+          Exporteer uw documenten, of maak een volledige JSON-back-up inclusief al uw afbeeldingen en fragmenten, of herstel een eerdere back-up.
         </p>
-        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
-          <button type="button" class="btn-primary" id="dlHtml">Download als HTML</button>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem; margin-bottom:1.5rem;">
           <button type="button" class="btn-primary" id="dlMarkdown">Download als Markdown (.md)</button>
+          <button type="button" class="btn-primary" id="dlHtml">Download als HTML</button>
           <button type="button" class="btn-dark" id="dlDocx">Download als Word (.doc)</button>
           <button type="button" class="btn-ok" id="dlPdfPrint">Print / Opslaan als PDF</button>
           <button type="button" class="btn-dark" id="dlShaSums">Download SHA256SUMS.txt</button>
+        </div>
+
+        <hr style="border:0; border-top:2px solid var(--border); margin:1.5rem 0;">
+
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end;">
+          <div>
+            <button type="button" class="btn-ok" id="dlJsonBackup">Exporteer Volledige JSON Back-up</button>
+          </div>
+          <div style="flex:1; min-width:280px;">
+            <label for="importJsonFile">Importeer JSON Back-upbestand:</label>
+            <input type="file" id="importJsonFile" accept=".json">
+          </div>
         </div>
       </div>
     </div>
@@ -272,12 +280,12 @@
     <div class="card">
       <div class="card-header">
         <h2 id="heading-beelden">Online Opslag — Afbeeldingen &amp; Scans</h2>
-        <span class="badge badge-ok">Visueel Toegankelijk</span>
+        <span class="badge badge-ok">Permanente Opslag</span>
       </div>
       <div class="card-body">
         <form id="formAddImage" style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
           <div>
-            <label for="imgTitle">Titel / Omschrijving (Alt-tekst voor WCAG AAA)</label>
+            <label for="imgTitle">Titel / Omschrijving</label>
             <input type="text" id="imgTitle" placeholder="bijv. Historische Kaart Molenplaat" required>
           </div>
           <div>
@@ -285,11 +293,11 @@
             <input type="file" id="imgFile" accept="image/*" required>
           </div>
           <div style="grid-column: 1 / -1;">
-            <button type="submit" class="btn-primary">Upload &amp; Opslaan in Online Opslag</button>
+            <button type="submit" class="btn-primary">Upload &amp; Opslaan in Permanente Opslag</button>
           </div>
         </form>
 
-        <h3 style="margin:1rem 0 0.5rem 0; font-size:1.1rem;">Opslag Afbeeldingen (<span id="imageCount">0</span>)</h3>
+        <h3 style="margin:1rem 0 0.5rem 0; font-size:1.1rem;">Opgeslagen Afbeeldingen (<span id="imageCount">0</span>)</h3>
         <div class="image-grid" id="imageGrid"></div>
       </div>
     </div>
@@ -302,7 +310,7 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "padmos_wcag_aaa_studio_v10";
+  const STORAGE_KEY = "padmos_robuust_backup_studio_v12";
 
   const DEFAULT_DATA = {
     fragments: [
@@ -317,7 +325,10 @@
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.fragments)) return parsed;
+      }
     } catch(e) {}
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
   }
@@ -355,6 +366,18 @@
     });
   });
 
+  /* WIS LOKALE OPSLAG */
+  document.getElementById("btnClearStorage").addEventListener("click", () => {
+    if (confirm("Weet u zeker dat u alle opgeslagen data wilt wissen?")) {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      renderFragments();
+      updateLiveViewport();
+      renderImages();
+      showToast("Alle opgeslagen data is gewist en hersteld naar standaard.");
+    }
+  });
+
   /* FILE UPLOAD */
   document.getElementById("fileInput").addEventListener("change", (e) => {
     const file = e.target.files[0];
@@ -367,7 +390,38 @@
       saveState();
       renderFragments();
       updateLiveViewport();
-      showToast(`Bestand '${file.name}' ingelezen en geladen in Live Viewport.`);
+      showToast(`Bestand '${file.name}' ingelezen en permanent opgeslagen.`);
+    };
+    reader.readAsText(file, "UTF-8");
+  });
+
+  /* JSON BACK-UP EXPORT & IMPORT */
+  document.getElementById("dlJsonBackup").addEventListener("click", () => {
+    const jsonStr = JSON.stringify(state, null, 2);
+    downloadFile("padmos-onderzoek-backup.json", jsonStr, "application/json;charset=utf-8");
+    showToast("Volledige JSON back-up gedownload.");
+  });
+
+  document.getElementById("importJsonFile").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(String(ev.target.result || ""));
+        if (parsed && Array.isArray(parsed.fragments)) {
+          state = parsed;
+          saveState();
+          renderFragments();
+          updateLiveViewport();
+          renderImages();
+          showToast(`Back-up '${file.name}' succesvol geïmporteerd!`);
+        } else {
+          showToast("Fout: Ongeldig back-upformaat.");
+        }
+      } catch (err) {
+        showToast("Fout bij het lezen van het JSON-bestand.");
+      }
     };
     reader.readAsText(file, "UTF-8");
   });
@@ -438,7 +492,7 @@
     saveState();
     renderFragments();
     updateLiveViewport();
-    showToast("Nieuw tekstvak toegevoegd.");
+    showToast("Nieuw tekstvak toegevoegd en opgeslagen.");
   });
 
   async function updateLiveViewport() {
@@ -577,7 +631,7 @@
       renderImages();
       updateLiveViewport();
       e.target.reset();
-      showToast("Afbeelding opgeslagen en direct zichtbaar in Live Viewport.");
+      showToast("Afbeelding permanent opgeslagen en direct zichtbaar in Live Viewport.");
     };
     reader.readAsDataURL(file);
   });
