@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Padmos Beheergroep — Onderzoekslezer &amp; Solid POD Studio</title>
+  <title>Padmos Beheergroep — Live Viewport &amp; Onderzoeksstudio</title>
   <style>
     :root {
       --bg-page: #FAFAFA;
@@ -147,16 +147,13 @@
     }
 
     .image-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem;
     }
     .image-card {
       border: 1px solid var(--border); border-radius: var(--radius);
       background: #FFFFFF; overflow: hidden; display: flex; flex-direction: column;
     }
-    .image-card img { width: 100%; height: 160px; object-fit: cover; background: var(--bg-subtle); }
+    .image-card img { width: 100%; height: 150px; object-fit: cover; background: var(--bg-subtle); }
     .image-card-body { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.82rem; }
 
     #toastBox {
@@ -176,8 +173,8 @@
   <div class="brand">
     <div class="brand-mark">PB</div>
     <div>
-      <h1>Padmos Beheergroep — Onderzoekslezer &amp; Solid POD Studio</h1>
-      <p>Viewport Lezer &bull; Workbench &bull; Online Opslag &bull; W3C Solid POD PUT-Sync</p>
+      <h1>Padmos Beheergroep — Live Viewport &amp; Onderzoeksstudio</h1>
+      <p>Real-time Lezer Viewport &bull; Workbench &bull; Online Opslag &bull; Solid POD Sync</p>
     </div>
   </div>
   <div>
@@ -186,64 +183,56 @@
 </header>
 
 <nav class="main-nav" role="tablist">
-  <button type="button" class="nav-btn active" data-section="sec-lezer">1. Lezer &amp; Workbench</button>
-  <button type="button" class="nav-btn" data-section="sec-solid">2. W3C Solid POD Sync &amp; Export</button>
-  <button type="button" class="nav-btn" data-section="sec-beelden">3. Online Opslag &amp; Afbeeldingen</button>
+  <button type="button" class="nav-btn active" data-section="sec-viewport">1. Live Viewport &amp; Lezer</button>
+  <button type="button" class="nav-btn" data-section="sec-workbench">2. Fragmenten Workbench</button>
+  <button type="button" class="nav-btn" data-section="sec-solid">3. W3C Solid POD Sync</button>
+  <button type="button" class="nav-btn" data-section="sec-beelden">4. Online Opslag &amp; Beelden</button>
 </nav>
 
 <main>
-  <!-- TAB 1: DOCUMENTEN LEZER & WORKBENCH -->
-  <section id="sec-lezer" class="tab-section active">
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <div class="card-header">
-            <h2>Documenten Lezer (Viewport)</h2>
-            <span class="badge badge-meekrab">Lees &amp; Splits Bestand</span>
-          </div>
-          <div class="card-body">
-            <label for="fileInput">Selecteer lokaal document (.txt, .md, .ttl)</label>
-            <input type="file" id="fileInput" accept=".txt,.md,.ttl,.json,.csv" style="margin-bottom:1rem;">
-            
-            <label for="docViewport">Lees Viewport (Volledige Tekst):</label>
-            <div id="docViewport" style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius); padding:1rem; min-height:200px; max-height:300px; overflow-y:auto; font-size:0.9rem; white-space:pre-wrap; margin-bottom:1rem;">Geen document geladen. Selecteer hierboven een bestand om de tekst volledig te lezen.</div>
-
-            <button type="button" class="btn-primary" id="btnSendToWorkbench" style="width:100%;">Stuur Viewport Tekst naar Workbench Vakken</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h2>Samengevoegd Onderzoeksdocument</h2>
-            <span class="badge badge-ok">Real-time SHA-256</span>
-          </div>
-          <div class="card-body">
-            <textarea id="combinedOutput" readonly style="min-height:160px; font-family:var(--font-mono); font-size:0.82rem;" placeholder="Hier verschijnt het samengevoegde document..."></textarea>
-            <div class="hash-bar" id="globalHashBar">SHA-256: Nog niet berekend</div>
-            
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
-              <button type="button" class="btn-primary" id="dlCombinedMd" style="flex:1;">Download Document (.md)</button>
-              <button type="button" class="btn-ok" id="dlShaSums">Download SHA256SUMS</button>
-            </div>
-          </div>
-        </div>
+  <!-- TAB 1: LIVE VIEWPORT & LEZER -->
+  <section id="sec-viewport" class="tab-section active">
+    <div class="card">
+      <div class="card-header">
+        <h2>Live Viewport — Volledige Document Lezer</h2>
+        <span class="badge badge-ok">Real-time Synchronisatie van alle Invoer</span>
       </div>
+      <div class="card-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <label for="fileInput" style="display:inline-block; margin-right:0.5rem;">Laad lokaal bestand in:</label>
+            <input type="file" id="fileInput" accept=".txt,.md,.ttl,.json,.csv" style="display:inline-block; width:auto;">
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="btn-primary" id="dlCombinedMd">Download als Markdown (.md)</button>
+            <button type="button" class="btn-ok" id="dlShaSums">Download SHA256SUMS</button>
+          </div>
+        </div>
 
-      <div>
-        <div class="card">
-          <div class="card-header">
-            <h2>Fragmenten Workbench (<span id="fragmentCount">0</span>)</h2>
-            <button type="button" class="btn-sm btn-ok" id="btnAddFragment">+ Nieuw Tekstvak</button>
-          </div>
-          <div class="card-body" id="fragmentContainer" style="max-height: 600px; overflow-y: auto;">
-            <p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Geen fragmenten in workbench.</p>
-          </div>
+        <div class="hash-bar" id="globalHashBar">SHA-256: Nog niet berekend</div>
+
+        <!-- HET GROTE LIVE LEESVENSTER -->
+        <div id="liveViewport" style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem; min-height:450px; max-height:650px; overflow-y:auto; font-size:0.95rem; white-space:pre-wrap;">
+          [Laden live invoer...]
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: SOLID POD SYNC & EXPORT -->
+  <!-- TAB 2: FRAGMENTEN WORKBENCH -->
+  <section id="sec-workbench" class="tab-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>Fragmenten Workbench (<span id="fragmentCount">0</span>)</h2>
+        <button type="button" class="btn-sm btn-ok" id="btnAddFragment">+ Nieuw Tekstvak</button>
+      </div>
+      <div class="card-body" id="fragmentContainer" style="max-height: 650px; overflow-y: auto;">
+        <p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Geen fragmenten in workbench.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: W3C SOLID POD SYNC -->
   <section id="sec-solid" class="tab-section">
     <div class="card">
       <div class="card-header">
@@ -253,7 +242,7 @@
       <div class="card-body">
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom:1rem;">
           <div>
-            <label for="podUri">POD Container / Target URL</label>
+            <label for="podUri">POD Target URL</label>
             <input type="url" id="podUri" value="https://pod.dezeekrant.nl/public/westerschelde-pipe/onderzoek-vissers.ttl">
           </div>
           <div>
@@ -267,23 +256,23 @@
         </div>
 
         <label for="ttlPreview">Gegenereerde RDF / Turtle Output:</label>
-        <textarea id="ttlPreview" readonly style="min-height:200px; font-family:var(--font-mono); font-size:0.8rem;"></textarea>
+        <textarea id="ttlPreview" readonly style="min-height:220px; font-family:var(--font-mono); font-size:0.8rem;"></textarea>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: ONLINE OPSLAG & AFBEELDINGEN -->
+  <!-- TAB 4: ONLINE OPSLAG & AFBEELDINGEN -->
   <section id="sec-beelden" class="tab-section">
     <div class="card">
       <div class="card-header">
         <h2>Online Opslag — Afbeeldingen &amp; Scans</h2>
-        <span class="badge badge-info">Direct Invoegbaar in Workbench</span>
+        <span class="badge badge-info">Direct Zichtbaar in Live Viewport</span>
       </div>
       <div class="card-body">
         <form id="formAddImage" style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
           <div>
             <label for="imgTitle">Titel / Omschrijving</label>
-            <input type="text" id="imgTitle" placeholder="bijv. Akte van verkoop 1972" required>
+            <input type="text" id="imgTitle" placeholder="bijv. Historische Kaart Molenplaat" required>
           </div>
           <div>
             <label for="imgFile">Selecteer lokaal afbeeldingsbestand</label>
@@ -307,13 +296,12 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "padmos_solid_studio_v7";
+  const STORAGE_KEY = "padmos_live_viewport_studio_v8";
 
   const DEFAULT_DATA = {
-    fileContent: "# Druk op vissers door liggelden: De discussie in Bergen op Zoom (1896-1907)\n\nAan het einde van de negentiende eeuw stond de visserij onder zware druk door stijgende haven- en liggelden.",
     fragments: [
       { id: "frag-1", text: "# Druk op vissers door liggelden: De discussie in Bergen op Zoom (1896-1907)" },
-      { id: "frag-2", text: "## Inleiding\nOnderzoek naar de economische lasten en de juridische implicaties voor de visserijvloot." }
+      { id: "frag-2", text: "## Inleiding\nOnderzoek naar de economische lasten en de juridische implicaties voor de visserijvloot in de regio." }
     ],
     images: []
   };
@@ -361,33 +349,21 @@
     });
   });
 
-  /* DOCUMENTEN LEZER & VIEWPORT */
-  const fileInput = document.getElementById("fileInput");
-  const docViewport = document.getElementById("docViewport");
-
-  fileInput.addEventListener("change", (e) => {
+  /* FILE UPLOAD & VIEWPORT SYNC */
+  document.getElementById("fileInput").addEventListener("change", (e) => {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
       const text = String(ev.target.result || "");
-      state.fileContent = text;
-      docViewport.textContent = text;
+      const parts = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+      state.fragments = parts.map((p, i) => ({ id: "frag-" + Date.now() + "-" + i, text: p }));
       saveState();
-      showToast(`Bestand '${file.name}' ingelezen in Lezer Viewport.`);
+      renderFragments();
+      updateLiveViewport();
+      showToast(`Bestand '${file.name}' ingelezen en geladen in Live Viewport.`);
     };
     reader.readAsText(file, "UTF-8");
-  });
-
-  document.getElementById("btnSendToWorkbench").addEventListener("click", () => {
-    const text = docViewport.textContent;
-    if (!text.trim()) { showToast("Viewport is leeg."); return; }
-    const parts = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-    state.fragments = parts.map((p, i) => ({ id: "frag-" + Date.now() + "-" + i, text: p }));
-    saveState();
-    renderFragments();
-    updateCombined();
-    showToast("Viewport tekst opgesplitst en ingevoerd in Workbench!");
   });
 
   /* FRAGMENTEN WORKBENCH */
@@ -422,7 +398,7 @@
         if (item) {
           item.text = ta.value;
           saveState();
-          updateCombined();
+          updateLiveViewport();
         }
       });
 
@@ -445,7 +421,7 @@
           }
           saveState();
           renderFragments();
-          updateCombined();
+          updateLiveViewport();
         });
       });
     });
@@ -455,22 +431,25 @@
     state.fragments.push({ id: "frag-" + Date.now(), text: "Nieuw onderzoeksfragment..." });
     saveState();
     renderFragments();
-    updateCombined();
+    updateLiveViewport();
     showToast("Nieuw tekstvak toegevoegd.");
   });
 
-  async function updateCombined() {
-    const combined = state.fragments.map(f => f.text).join("\n\n");
-    document.getElementById("combinedOutput").value = combined;
+  async function updateLiveViewport() {
+    const textParts = state.fragments.map(f => f.text);
+    const imgParts = state.images.map(img => `\n### Afbeelding: ${img.titel}\n![${img.titel}](${img.url})\n`);
+    const combined = textParts.join("\n\n") + "\n\n" + imgParts.join("\n");
+
+    document.getElementById("liveViewport").textContent = combined;
     const hash = await sha256Hex(combined);
     document.getElementById("globalHashBar").textContent = "SHA-256: " + hash;
 
-    // Genereer Turtle RDF preview
-    const ttl = `@prefix dcterms: <http://purl.org/dc/terms/>.\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.\n\n<#onderzoek>\n  dcterms:title "Padmos Onderzoeksbundel Vissers"@nl;\n  dcterms:description "${combined.replace(/"/g, '\\"').replace(/\n/g, ' ')}";\n  dcterms:issued "${new Date().toISOString()}"^^xsd:dateTime.\n`;
+    // RDF preview
+    const ttl = `@prefix dcterms: <http://purl.org/dc/terms/>.\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.\n\n<#onderzoek>\n  dcterms:title "Padmos Live Viewport Bundel"@nl;\n  dcterms:description "${combined.replace(/"/g, '\\"').replace(/\n/g, ' ')}";\n  dcterms:issued "${new Date().toISOString()}"^^xsd:dateTime.\n`;
     document.getElementById("ttlPreview").value = ttl;
   }
 
-  /* SOLID POD PUT SYNC */
+  /* SOLID POD PUT */
   document.getElementById("btnSolidPut").addEventListener("click", async () => {
     const targetUrl = document.getElementById("podUri").value.trim();
     const token = document.getElementById("podToken").value.trim();
@@ -480,18 +459,14 @@
     if (token) headers["Authorization"] = `Bearer ${token}`;
 
     try {
-      const res = await fetch(targetUrl, {
-        method: "PUT",
-        headers,
-        body: ttlContent
-      });
+      const res = await fetch(targetUrl, { method: "PUT", headers, body: ttlContent });
       if (res.ok || res.status === 201 || res.status === 204) {
         showToast(`Succesvol gesynchroniseerd naar Solid POD (${res.status})!`);
       } else {
-        showToast(`Solid POD gaf HTTP ${res.status} — controleer CORS of rechten.`);
+        showToast(`Solid POD gaf HTTP ${res.status}.`);
       }
     } catch(err) {
-      showToast("Solid POD PUT geblokkeerd (CORS/netwerk offline) — zie console.");
+      showToast("Solid POD PUT geblokkeerd (CORS/netwerk offline).");
     }
   });
 
@@ -507,23 +482,21 @@
   }
 
   document.getElementById("dlCombinedMd").addEventListener("click", () => {
-    const combined = document.getElementById("combinedOutput").value;
-    if (!combined.trim()) { showToast("Geen inhoud."); return; }
-    downloadFile("onderzoek-gecombineerd-dossier.md", combined);
-    showToast("Document gedownload als Markdown (.md).");
+    const combined = document.getElementById("liveViewport").textContent;
+    downloadFile("onderzoek-live-dossier.md", combined);
+    showToast("Gedownload als Markdown (.md).");
   });
 
   document.getElementById("dlShaSums").addEventListener("click", async () => {
-    const combined = document.getElementById("combinedOutput").value;
+    const combined = document.getElementById("liveViewport").textContent;
     const h = await sha256Hex(combined);
-    downloadFile("SHA256SUMS.txt", `${h}  onderzoek-gecombineerd-dossier.md\n`);
-    showToast("Integriteitssom gedownload (SHA256SUMS.txt).");
+    downloadFile("SHA256SUMS.txt", `${h}  onderzoek-live-dossier.md\n`);
+    showToast("SHA256SUMS.txt gedownload.");
   });
 
   document.getElementById("dlTtl").addEventListener("click", () => {
-    const ttl = document.getElementById("ttlPreview").value;
-    downloadFile("onderzoek-bundel.ttl", ttl);
-    showToast("RDF Turtle bestand gedownload (.ttl).");
+    downloadFile("onderzoek-bundel.ttl", document.getElementById("ttlPreview").value);
+    showToast("RDF Turtle gedownload (.ttl).");
   });
 
   /* ONLINE OPSLAG & AFBEELDINGEN */
@@ -559,9 +532,9 @@
           });
           saveState();
           renderFragments();
-          updateCombined();
-          showToast(`Afbeelding '${img.titel}' toegevoegd als nieuw tekstvak!`);
-          document.querySelector('[data-section="sec-lezer"]').click();
+          updateLiveViewport();
+          showToast(`Afbeelding '${img.titel}' toegevoegd in workbench!`);
+          document.querySelector('[data-section="sec-viewport"]').click();
         }
       });
     });
@@ -571,7 +544,8 @@
         state.images = state.images.filter(x => x.id !== btn.dataset.delImg);
         saveState();
         renderImages();
-        showToast("Afbeelding verwijderd uit online opslag.");
+        updateLiveViewport();
+        showToast("Afbeelding verwijderd.");
       });
     });
   }
@@ -592,17 +566,17 @@
       });
       saveState();
       renderImages();
+      updateLiveViewport();
       e.target.reset();
-      showToast("Afbeelding succesvol opgeslagen in online opslag.");
+      showToast("Afbeelding opgeslagen in online opslag en live zichtbaar.");
     };
     reader.readAsDataURL(file);
   });
 
   /* INIT */
   window.addEventListener("load", async () => {
-    docViewport.textContent = state.fileContent;
     renderFragments();
-    await updateCombined();
+    await updateLiveViewport();
     renderImages();
   });
 })();
