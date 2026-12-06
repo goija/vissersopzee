@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Padmos Beheergroep — Tekst- &amp; Bestandslezer Studio</title>
+  <title>Padmos Beheergroep — Domeinen, Documenten &amp; Fragmenten Studio</title>
   <style>
+    /* =========================================================================
+       PADMOS BEHEERGROEP — OBSERVATORY DESIGN SYSTEM (100% LOKAAL, ZERO-CDN)
+       Palet: Wit (#FFFFFF / #FAFAFA), Meekrab-rood (#A31C1C), Antraciet (#1A1D21)
+       Basislettertype: 18px
+       ========================================================================= */
     :root {
       --bg-page: #FAFAFA;
       --bg-card: #FFFFFF;
@@ -18,6 +23,10 @@
       --border-strong: #9CA3AF;
       --ok: #166534;
       --ok-bg: #DCFCE7;
+      --warn: #92400E;
+      --warn-bg: #FEF3C7;
+      --info: #1E40AF;
+      --info-bg: #DBEAFE;
       --radius: 10px;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
       --base-font: 18px;
@@ -37,36 +46,107 @@
 
     body {
       margin: 0;
-      padding: 1.25rem;
-      max-width: 1480px;
-      margin-left: auto;
-      margin-right: auto;
+      padding: 0;
+      overflow-x: hidden;
     }
 
     header {
       background: var(--bg-card);
       border-bottom: 3px solid var(--meekrab);
-      padding: 1rem 1.25rem;
-      border-radius: var(--radius);
-      margin-bottom: 1.25rem;
-      box-shadow: var(--shadow);
+      padding: 0.9rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow);
     }
 
-    h1 { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
-    p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
     }
-    @media (min-width: 900px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius);
+      background: var(--meekrab);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* NAVIGATIE TABBLADEN */
+    nav.main-nav {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      cursor: pointer;
+      min-height: 44px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--meekrab);
+      color: var(--meekrab);
+    }
+
+    .nav-btn.active {
+      background: var(--meekrab);
+      border-color: var(--meekrab);
+      color: #FFFFFF;
+    }
+
+    main {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
     }
 
     .card {
@@ -83,12 +163,21 @@
       background: var(--bg-subtle);
       border-bottom: 1px solid var(--border);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 0.5rem;
     }
 
-    .card-header h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
-    .card-body { padding: 1.1rem; }
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 1.1rem;
+    }
 
     button, .btn {
       font-family: inherit;
@@ -108,25 +197,68 @@
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    button:hover { background: var(--bg-subtle); border-color: var(--text-main); }
+    button:hover {
+      background: var(--bg-subtle);
+      border-color: var(--text-main);
+    }
+
     .btn-primary { background: var(--meekrab); border-color: var(--meekrab); color: #FFFFFF; }
     .btn-primary:hover { background: var(--meekrab-dark); border-color: var(--meekrab-dark); }
     .btn-ok { background: var(--ok); border-color: var(--ok); color: #FFFFFF; }
     .btn-ok:hover { background: #14532D; }
+    .btn-dark { background: #1A1D21; border-color: #1A1D21; color: #FFFFFF; }
+    .btn-dark:hover { background: #374151; }
+    .btn-sm { font-size: 0.78rem; padding: 0.35rem 0.65rem; min-height: 36px; }
 
     label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.25rem; }
-    input[type="file"], textarea {
+
+    input[type="text"], input[type="url"], input[type="password"], input[type="search"], select, textarea {
       width: 100%;
       font-family: inherit;
       font-size: 0.9rem;
-      padding: 0.65rem;
+      padding: 0.55rem 0.75rem;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       background: #FFFFFF;
       color: var(--text-main);
     }
-    textarea { min-height: 180px; resize: vertical; font-family: var(--font-mono); font-size: 0.82rem; }
 
+    textarea { min-height: 115px; resize: vertical; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .badge-ok { background: var(--ok-bg); border-color: #86EFAC; color: var(--ok); }
+    .badge-info { background: var(--info-bg); border-color: #93C5FD; color: var(--info); }
+    .badge-meekrab { background: var(--meekrab-soft); border-color: var(--meekrab); color: var(--meekrab); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+    @media (min-width: 720px) {
+      .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+      .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    /* WORKBENCH & FRAGMENTEN */
     .fragment-box {
       border: 1px solid var(--border);
       border-left: 4px solid var(--meekrab);
@@ -155,7 +287,38 @@
       padding: 0.65rem 0.85rem;
       border-radius: var(--radius);
       word-break: break-all;
-      margin-top: 0.75rem;
+      margin: 0.75rem 0;
+    }
+
+    /* BEELDEN GRID */
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .image-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: var(--bg-subtle);
+    }
+
+    .image-card-body {
+      padding: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.85rem;
     }
 
     #toastBox {
@@ -181,71 +344,161 @@
 <body>
 
 <header>
-  <div>
-    <h1>Padmos Beheergroep — Tekst- &amp; Bestandslezer Studio</h1>
-    <p>Lees lokale bestanden in (.txt, .md, .ttl), bewerk losse fragmenten en combineer ze met SHA-256 integriteit.</p>
+  <div class="brand">
+    <div class="brand-mark">PB</div>
+    <div>
+      <h1>Padmos Beheergroep — Beheer- &amp; Fragmenten Studio</h1>
+      <p>W3C Solid POD &bull; Bestandslezer &bull; Beeldeninvoer &bull; SHA-256</p>
+    </div>
   </div>
   <div>
-    <button type="button" class="btn-primary" id="btnExportCombined">Exporteer Gecombineerde Bundel</button>
+    <span class="badge badge-ok">100% Lokaal / Zero-Cloud</span>
   </div>
 </header>
 
-<div class="grid-2">
-  <!-- LINKER KOLOM: BESTANDSLEZER & RUWE TEKST -->
-  <div>
-    <div class="card">
-      <div class="card-header">
-        <h2>1. Bestand Inlezen</h2>
+<nav class="main-nav" role="tablist">
+  <button type="button" class="nav-btn active" data-section="sec-fragmenten">1. Bestandslezer &amp; Workbench</button>
+  <button type="button" class="nav-btn" data-section="sec-beelden">2. Beelden &amp; Visuele Invoer</button>
+  <button type="button" class="nav-btn" data-section="sec-domeinen">3. Domeinen &amp; Documenten</button>
+  <button type="button" class="nav-btn" data-section="sec-solid">4. Solid POD &amp; Export</button>
+</nav>
+
+<main>
+  <!-- =====================================================================
+       SECTIE 1: BESTANDSLEZER & FRAGMENTEN WORKBENCH
+       ===================================================================== -->
+  <section id="sec-fragmenten" class="tab-section active">
+    <div class="grid-2">
+      <!-- LINKERKOLOM: INLEZEN & RUWE TEKST -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Lokaal Bestand Inlezen</h2>
+            <span class="badge badge-meekrab">.txt, .md, .ttl, .json, .csv</span>
+          </div>
+          <div class="card-body">
+            <label for="fileInput">Selecteer lokaal document</label>
+            <input type="file" id="fileInput" accept=".txt,.md,.ttl,.json,.csv" style="margin-bottom:1rem;">
+            
+            <label for="rawTextArea">Of plak/bewerk ruwe tekst hier:</label>
+            <textarea id="rawTextArea" placeholder="Plak hier uw historisch dossier of brontekst..."></textarea>
+            
+            <div style="display:flex; gap:0.5rem; margin-top:0.75rem;">
+              <button type="button" class="btn-primary" id="btnSplitFragments">Splits in Bewerkbare Vakken</button>
+              <button type="button" id="btnClearAll">Alles Wissen</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Gecombineerde Uitvoer</h2>
+          </div>
+          <div class="card-body">
+            <textarea id="combinedOutput" readonly style="min-height:160px; font-family:var(--font-mono); font-size:0.82rem;" placeholder="Hier verschijnt de samengevoegde tekst van alle vakken..."></textarea>
+            <div class="hash-bar" id="globalHashBar">SHA-256: Nog niet berekend</div>
+            <button type="button" class="btn-ok" id="dlCombinedMd" style="width:100%; margin-top:0.5rem;">Download als Gecombineerde Markdown</button>
+          </div>
+        </div>
       </div>
-      <div class="card-body">
-        <label for="fileInput">Selecteer lokaal bestand (.txt, .md, .ttl, .json, .csv)</label>
-        <input type="file" id="fileInput" accept=".txt,.md,.ttl,.json,.csv" style="margin-bottom:1rem;">
-        
-        <label for="rawTextArea">Of plak/bewerk ruwe tekst hier:</label>
-        <textarea id="rawTextArea" placeholder="Plak hier uw documenttekst..."></textarea>
-        
-        <div style="display:flex; gap:0.5rem; margin-top:0.75rem;">
-          <button type="button" class="btn-primary" id="btnSplitFragments">Splits in Bewerkbare Vakken</button>
-          <button type="button" id="btnClearAll">Alles Wissen</button>
+
+      <!-- RECHTERKOLOM: WORKBENCH & VAKKEN -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Fragmenten Workbench (<span id="fragmentCount">0</span>)</h2>
+            <button type="button" class="btn-sm btn-ok" id="btnAddFragment">+ Nieuw Vak</button>
+          </div>
+          <div class="card-body" id="fragmentContainer" style="max-height: 600px; overflow-y: auto;">
+            <p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Geen fragmenten geladen. Upload een bestand of klik op 'Splits in Bewerkbare Vakken'.</p>
+          </div>
         </div>
       </div>
     </div>
+  </section>
 
+  <!-- =====================================================================
+       SECTIE 2: BEELDEN & VISUELE INVOER
+       ===================================================================== -->
+  <section id="sec-beelden" class="tab-section">
     <div class="card">
       <div class="card-header">
-        <h2>Metadata &amp; SHA-256 Integriteit</h2>
+        <h2>Visuele Beeldeninvoer &amp; Archiefviewer</h2>
+        <span class="badge badge-info">Lokale Afbeeldingen &amp; URL's</span>
       </div>
       <div class="card-body">
-        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">
-          Elke bewerking genereert direct een cryptografische SHA-256 hash van het gecombineerde resultaat.
-        </p>
-        <div class="hash-bar" id="globalHashBar">SHA-256: Nog niet berekend</div>
+        <form id="formAddImage" class="form-grid cols-3" style="margin-bottom:1.5rem;">
+          <div>
+            <label for="imgTitle">Titel / Beschrijving</label>
+            <input type="text" id="imgTitle" placeholder="bijv. Hoogaars in de haven van Tholen" required>
+          </div>
+          <div>
+            <label for="imgSourceUrl">Afbeelding URL of Bestand</label>
+            <input type="url" id="imgSourceUrl" placeholder="https://..." required>
+          </div>
+          <div>
+            <label for="imgCategory">Categorie</label>
+            <select id="imgCategory">
+              <option value="Vaartuigen">Vaartuigen &amp; Schepen</option>
+              <option value="Archief">Archiefstukken &amp; Kaarten</option>
+              <option value="Veldonderzoek">Veldonderzoek &amp; Locaties</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" class="btn-primary">Afbeelding Toevoegen aan Viewer</button>
+          </div>
+        </form>
+
+        <div class="image-grid" id="imageGrid">
+          <!-- Dynamisch gevuld met standaard historische referentiebeelden -->
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- RECHTER KOLOM: FRAGMENTEN WORKBENCH & COMBINATIE -->
-  <div>
+  <!-- =====================================================================
+       SECTIE 3: DOMEINEN & DOCUMENTENBEHEER
+       ===================================================================== -->
+  <section id="sec-domeinen" class="tab-section">
     <div class="card">
       <div class="card-header">
-        <h2>2. Fragmenten Workbench (<span id="fragmentCount">0</span>)</h2>
-        <button type="button" class="btn-sm btn-ok" id="btnAddFragment">+ Nieuw Vrij Vak</button>
-      </div>
-      <div class="card-body" id="fragmentContainer" style="max-height: 480px; overflow-y: auto;">
-        <p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Nog geen fragmenten ingeladen. Upload een bestand of klik op 'Splits in Bewerkbare Vakken'.</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h2>3. Gecombineerde Uitvoer</h2>
+        <h2>Domeinen &amp; Dossiers overzicht</h2>
+        <input type="search" id="domainSearch" placeholder="Filter domeinen..." style="width:220px;">
       </div>
       <div class="card-body">
-        <textarea id="combinedOutput" readonly placeholder="Hier verschijnt de samengevoegde tekst van alle vakken..."></textarea>
+        <div class="form-grid cols-3" id="domainGrid" style="margin-bottom:1.5rem;"></div>
       </div>
     </div>
-  </div>
-</div>
+  </section>
+
+  <!-- =====================================================================
+       SECTIE 4: SOLID POD & EXPORT
+       ===================================================================== -->
+  <section id="sec-solid" class="tab-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>W3C Solid POD &amp; Integriteitsexport</h2>
+      </div>
+      <div class="card-body">
+        <div class="form-grid cols-2" style="margin-bottom:1rem;">
+          <div>
+            <label for="podUri">POD Container URI</label>
+            <input type="url" id="podUri" value="https://pod.dezeekrant.nl/public/westerschelde-pipe/">
+          </div>
+          <div>
+            <label for="webId">Architect WebID</label>
+            <input type="url" id="webId" value="https://pod.dezeekrant.nl/profile/card#me">
+          </div>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" id="dlTtl">Download .ttl (RDF)</button>
+          <button type="button" class="btn-dark" id="dlAcl">Download .acl (WAC)</button>
+          <button type="button" class="btn-ok" id="dlSha">Download SHA256SUMS.txt</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <div id="toastBox" aria-live="polite"></div>
 
@@ -253,7 +506,40 @@
 (() => {
   "use strict";
 
-  let fragments = [];
+  const STORAGE_KEY = "padmos_studio_data_v2";
+
+  /* Standaard data inclusief historische beelden */
+  const DEFAULT_DATA = {
+    fragments: [
+      { id: "frag-1", text: "Inleiding tot de Visserijrechten en Liggelden in Bergen op Zoom en Tholen (1896-1907)." },
+      { id: "frag-2", text: "Archiefinventarisatie Zeeuws Archief: Oosterschelde en Molenplaat percelen." },
+      { id: "frag-3", text: "Technische specificaties van traditionele Zeeuwse vaartuigen en hoogaarzen." }
+    ],
+    images: [
+      { id: "img-1", titel: "Hoogaars in de haven van Tholen", url: "https://kotterspotter.jouwweb.nl/upload/e/d/9/kotterspotter/ab-th4-in-haven-van-tholen-mit-div-andere.large.jpg", categorie: "Vaartuigen" },
+      { id: "img-2", titel: "Historische Oosterschelde Kaart", url: "https://images.memorix.nl/zzm/thumb/1600x1600/20033298-39dd-2658-a479-2bd9bb658c76.jpg", categorie: "Archief" }
+    ],
+    domains: [
+      { id: "d1", naam: "Maritiem & Visserij", pad: "/vis/", status: "Actief", omschrijving: "Vaartuigen en pachtregisters." },
+      { id: "d2", naam: "Bodem & KLIC", pad: "/bodem/", status: "Actief", omschrijving: "Westerschelde leidingtracés." }
+    ]
+  };
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch(e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch(e) {}
+  }
 
   function showToast(msg) {
     const box = document.getElementById("toastBox");
@@ -272,7 +558,17 @@
       .join("");
   }
 
-  // Bestand inlezen
+  /* TABBLAD NAVIGATIE */
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.section).classList.add("active");
+    });
+  });
+
+  /* 1. BESTANDSLEZER & WORKBENCH */
   document.getElementById("fileInput").addEventListener("change", (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -281,48 +577,42 @@
       const text = String(ev.target.result || "");
       document.getElementById("rawTextArea").value = text;
       splitTextIntoFragments(text);
-      showToast(`Bestand '${file.name}' succesvol ingelezen.`);
+      showToast(`Bestand '${file.name}' ingelezen.`);
     };
     reader.readAsText(file, "UTF-8");
   });
 
   document.getElementById("btnSplitFragments").addEventListener("click", () => {
-    const text = document.getElementById("rawTextArea").value;
-    splitTextIntoFragments(text);
-    showToast("Tekst opgesplitst in bewakingsvakken.");
+    splitTextIntoFragments(document.getElementById("rawTextArea").value);
+    showToast("Tekst opgesplitst in bewerkbare vakken.");
   });
 
   function splitTextIntoFragments(text) {
-    // Splits op basis van alinea's of kopteksten (# of \n\n)
-    const rawParts = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-    if (rawParts.length === 0) {
-      fragments = [{ id: "f1", text: text.trim() }];
-    } else {
-      fragments = rawParts.map((part, idx) => ({
-        id: "frag-" + (idx + 1),
-        text: part
-      }));
-    }
+    const parts = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+    state.fragments = parts.length > 0 
+      ? parts.map((p, i) => ({ id: "frag-" + Date.now() + "-" + i, text: p }))
+      : [{ id: "frag-1", text: text.trim() }];
+    saveState();
     renderFragments();
     updateCombined();
   }
 
   function renderFragments() {
     const container = document.getElementById("fragmentContainer");
-    document.getElementById("fragmentCount").textContent = fragments.length;
+    document.getElementById("fragmentCount").textContent = state.fragments.length;
 
-    if (fragments.length === 0) {
-      container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Geen fragmenten beschikbaar.</p>`;
+    if (state.fragments.length === 0) {
+      container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Geen fragmenten.</p>`;
       return;
     }
 
-    container.innerHTML = fragments.map((f, idx) => `
+    container.innerHTML = state.fragments.map((f, idx) => `
       <div class="fragment-box" data-id="${f.id}">
         <div class="fragment-header">
-          <span><strong>Vak #${idx + 1}</strong> (${f.id})</span>
+          <span><strong>Vak #${idx + 1}</strong></span>
           <div style="display:flex; gap:0.3rem;">
             <button type="button" class="btn-sm" data-action="up" ${idx === 0 ? 'disabled' : ''}>&uarr;</button>
-            <button type="button" class="btn-sm" data-action="down" ${idx === fragments.length - 1 ? 'disabled' : ''}>&darr;</button>
+            <button type="button" class="btn-sm" data-action="down" ${idx === state.fragments.length - 1 ? 'disabled' : ''}>&darr;</button>
             <button type="button" class="btn-sm" data-action="delete" style="color:var(--meekrab);">&times;</button>
           </div>
         </div>
@@ -330,15 +620,14 @@
       </div>
     `).join("");
 
-    // Event listeners voor textarea en knoppen
     container.querySelectorAll(".fragment-box").forEach(box => {
       const id = box.dataset.id;
-      const textarea = box.querySelector("textarea");
-      
-      textarea.addEventListener("input", () => {
-        const item = fragments.find(x => x.id === id);
+      const ta = box.querySelector("textarea");
+      ta.addEventListener("input", () => {
+        const item = state.fragments.find(x => x.id === id);
         if (item) {
-          item.text = textarea.value;
+          item.text = ta.value;
+          saveState();
           updateCombined();
         }
       });
@@ -346,63 +635,54 @@
       box.querySelectorAll("button").forEach(btn => {
         btn.addEventListener("click", () => {
           const action = btn.dataset.action;
-          const index = fragments.findIndex(x => x.id === id);
+          const index = state.fragments.findIndex(x => x.id === id);
           if (index === -1) return;
 
           if (action === "up" && index > 0) {
-            const temp = fragments[index];
-            fragments[index] = fragments[index - 1];
-            fragments[index - 1] = temp;
-            renderFragments();
-            updateCombined();
-          } else if (action === "down" && index < fragments.length - 1) {
-            const temp = fragments[index];
-            fragments[index] = fragments[index + 1];
-            fragments[index + 1] = temp;
-            renderFragments();
-            updateCombined();
+            const tmp = state.fragments[index];
+            state.fragments[index] = state.fragments[index - 1];
+            state.fragments[index - 1] = tmp;
+          } else if (action === "down" && index < state.fragments.length - 1) {
+            const tmp = state.fragments[index];
+            state.fragments[index] = state.fragments[index + 1];
+            state.fragments[index + 1] = tmp;
           } else if (action === "delete") {
-            fragments.splice(index, 1);
-            renderFragments();
-            updateCombined();
-            showToast("Fragment verwijderd.");
+            state.fragments.splice(index, 1);
           }
+          saveState();
+          renderFragments();
+          updateCombined();
         });
       });
     });
   }
 
   document.getElementById("btnAddFragment").addEventListener("click", () => {
-    fragments.push({
-      id: "frag-" + Date.now().toString(36),
-      text: "Nieuw tekstfragment..."
-    });
+    state.fragments.push({ id: "frag-" + Date.now(), text: "Nieuw tekstfragment..." });
+    saveState();
     renderFragments();
     updateCombined();
-    showToast("Nieuw fragment toegevoegd.");
+    showToast("Vak toegevoegd.");
   });
 
   document.getElementById("btnClearAll").addEventListener("click", () => {
-    fragments = [];
+    state.fragments = [];
     document.getElementById("rawTextArea").value = "";
+    saveState();
     renderFragments();
     updateCombined();
-    showToast("Alle fragmenten gewist.");
+    showToast("Alles gewist.");
   });
 
   async function updateCombined() {
-    const combined = fragments.map(f => f.text).join("\n\n");
+    const combined = state.fragments.map(f => f.text).join("\n\n");
     document.getElementById("combinedOutput").value = combined;
     const hash = await sha256Hex(combined);
     document.getElementById("globalHashBar").textContent = "SHA-256: " + hash;
   }
 
-  document.getElementById("btnExportCombined").addEventListener("click", async () => {
+  document.getElementById("dlCombinedMd").addEventListener("click", () => {
     const combined = document.getElementById("combinedOutput").value;
-    if (!combined.trim()) {
-      showToast("Geen inhoud om te exporteren.");
-      return;
-    }
     const blob = new Blob([combined], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -410,10 +690,99 @@
     a.download = "gecombineerd-dossier.md";
     a.click();
     URL.revokeObjectURL(url);
-    showToast("Gecombineerd dossier succesvol gedownload als Markdown.");
+    showToast("Gedownload als Markdown.");
+  });
+
+  /* 2. BEELDEN & VISUELE INVOER */
+  function renderImages() {
+    const grid = document.getElementById("imageGrid");
+    grid.innerHTML = state.images.map(img => `
+      <div class="image-card">
+        <img src="${img.url}" alt="${img.titel}" onerror="this.src='https://via.placeholder.com/300x180?text=Geen+Afbeelding';">
+        <div class="image-card-body">
+          <strong>${img.titel}</strong>
+          <span class="badge badge-info">${img.categorie}</span>
+          <button type="button" class="btn-sm" data-del-img="${img.id}" style="color:var(--meekrab); margin-top:0.3rem;">Verwijderen</button>
+        </div>
+      </div>
+    `).join("");
+
+    grid.querySelectorAll("[data-del-img]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.images = state.images.filter(x => x.id !== btn.dataset.delImg);
+        saveState();
+        renderImages();
+        showToast("Afbeelding verwijderd.");
+      });
+    });
+  }
+
+  document.getElementById("formAddImage").addEventListener("submit", (e) => {
+    e.preventDefault();
+    state.images.push({
+      id: "img-" + Date.now(),
+      titel: document.getElementById("imgTitle").value.trim(),
+      url: document.getElementById("imgSourceUrl").value.trim(),
+      categorie: document.getElementById("imgCategory").value
+    });
+    saveState();
+    e.target.reset();
+    renderImages();
+    showToast("Afbeelding toegevoegd.");
+  });
+
+  /* 3. DOMEINEN & DOCUMENTEN */
+  function renderDomains() {
+    const grid = document.getElementById("domainGrid");
+    grid.innerHTML = state.domains.map(d => `
+      <div class="card" style="margin:0;">
+        <div class="card-header"><h2>${d.naam}</h2></div>
+        <div class="card-body">
+          <span class="badge badge-ok">${d.status}</span>
+          <p style="margin:0.5rem 0 0 0; font-size:0.85rem;">${d.omschrijving}</p>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  /* 4. EXPORTS */
+  document.getElementById("dlTtl").addEventListener("click", () => {
+    const ttl = `@prefix dcterms: <http://purl.org/dc/terms/>.\n<#bundle>\n  dcterms:title "Padmos Studio Bundel"@nl.\n`;
+    downloadFile("padmos-studio.ttl", ttl);
+    showToast("Gedownload: .ttl");
+  });
+
+  document.getElementById("dlAcl").addEventListener("click", () => {
+    const acl = `<#owner>\n  a acl:Authorization;\n  acl:mode acl:Read, acl:Write, acl:Control.\n`;
+    downloadFile(".acl", acl);
+    showToast("Gedownload: .acl");
+  });
+
+  document.getElementById("dlSha").addEventListener("click", async () => {
+    const combined = document.getElementById("combinedOutput").value;
+    const h = await sha256Hex(combined);
+    downloadFile("SHA256SUMS.txt", `${h}  gecombineerd-dossier.md\n`);
+    showToast("Gedownload: SHA256SUMS.txt");
+  });
+
+  function downloadFile(filename, content) {
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  /* INIT */
+  window.addEventListener("load", async () => {
+    renderFragments();
+    await updateCombined();
+    renderImages();
+    renderDomains();
   });
 })();
 </script>
-
 </body>
 </html>
