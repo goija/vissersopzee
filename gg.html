@@ -3,11 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
-  <title>Padmos Beheergroep — Touch Onderzoek &amp; WebRTC Scanner Studio</title>
+  <title>Padmos Beheergroep — Complete Onderzoek, Scanner &amp; Multi-Export Studio</title>
   <style>
-    /* =========================================================================
-       PADMOS BEHEERGROEP — TOUCH STUDIO & WEBRTC SCANNER (ZERO-CDN, WCAG AAA)
-       ========================================================================= */
     :root {
       --bg-page: #FAFAFA;
       --bg-card: #FFFFFF;
@@ -51,7 +48,6 @@
       outline-offset: 3px !important;
     }
 
-    /* HEADER */
     header {
       background: var(--bg-card);
       border-bottom: 4px solid var(--meekrab);
@@ -67,12 +63,11 @@
       display: flex; align-items: center; justify-content: center;
       font-weight: 900; font-size: 1.15rem; flex-shrink: 0;
     }
-    .brand h1 { margin: 0; font-size: 1.18rem; font-weight: 800; line-height: 1.2; }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
     .brand p { margin: 0; font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
 
     .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
 
-    /* TOUCH NAVIGATIE */
     nav.main-nav {
       background: var(--bg-subtle);
       border-bottom: 2px solid var(--border);
@@ -84,21 +79,20 @@
     .nav-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
     .nav-btn {
-      font-family: inherit; font-size: 0.9rem; font-weight: 700;
-      padding: 0.6rem 1.05rem; border-radius: var(--radius);
+      font-family: inherit; font-size: 0.88rem; font-weight: 700;
+      padding: 0.55rem 1rem; border-radius: var(--radius);
       border: 2px solid var(--border); background: #FFFFFF;
       color: var(--text-main); cursor: pointer; min-height: var(--touch-min);
     }
     .nav-btn:hover { border-color: var(--meekrab); color: var(--meekrab); }
     .nav-btn.active { background: var(--meekrab); border-color: var(--meekrab); color: #FFFFFF; }
 
-    /* KNOPPEN & FORMULIEREN (TOUCH-OPTIMALISATIE) */
     button, .btn {
-      font-family: inherit; font-size: 0.88rem; font-weight: 700;
-      padding: 0.55rem 0.95rem; border-radius: var(--radius);
+      font-family: inherit; font-size: 0.86rem; font-weight: 700;
+      padding: 0.5rem 0.9rem; border-radius: var(--radius);
       border: 2px solid var(--border-strong); background: #FFFFFF;
       color: var(--text-main); cursor: pointer; min-height: var(--touch-min);
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
       user-select: none;
     }
     button:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--meekrab); color: var(--meekrab); }
@@ -110,17 +104,17 @@
     .btn-ok:hover:not(:disabled) { background: #072B12; border-color: #072B12; color: #FFFFFF; }
     .btn-dark { background: #111315; border-color: #111315; color: #FFFFFF; }
     .btn-dark:hover:not(:disabled) { background: #2B3036; color: #FFFFFF; }
-    .btn-sm { font-size: 0.8rem; padding: 0.4rem 0.7rem; min-height: 44px; }
+    .btn-sm { font-size: 0.78rem; padding: 0.35rem 0.65rem; min-height: 44px; }
 
     label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 0.3rem; }
     input[type="file"], input[type="text"], input[type="search"], select, textarea {
-      width: 100%; font-family: inherit; font-size: 0.92rem; font-weight: 500;
-      padding: 0.6rem 0.75rem; border: 2px solid var(--border-strong);
+      width: 100%; font-family: inherit; font-size: 0.9rem; font-weight: 500;
+      padding: 0.55rem 0.75rem; border: 2px solid var(--border-strong);
       border-radius: var(--radius); background: #FFFFFF; color: var(--text-main);
       min-height: 48px;
     }
     input[type="range"] { width: 100%; height: 34px; accent-color: var(--meekrab); cursor: pointer; }
-    textarea { min-height: 115px; resize: vertical; }
+    textarea { min-height: 110px; resize: vertical; }
 
     .badge {
       display: inline-flex; align-items: center; padding: 0.22rem 0.65rem;
@@ -132,7 +126,6 @@
     .badge-warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
     .badge-info { background: var(--info-bg); border-color: var(--info); color: var(--info); }
 
-    /* MAIN CONTAINER */
     main { max-width: 1680px; margin: 0 auto; padding: 1.15rem; }
     .tab-section { display: none; }
     .tab-section.active { display: block; }
@@ -149,39 +142,24 @@
     .card-header h2 { margin: 0; font-size: 1.05rem; font-weight: 800; }
     .card-body { padding: 1.05rem; }
 
-    /* SCHAALBARE & BEELDVULLENDE VIEWPORTS */
     .viewport-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
     .expandable-panel.size-large .viewport-content {
       min-height: 75vh !important;
       max-height: none !important;
     }
-
     .expandable-panel.is-maximized {
-      position: fixed !important;
-      inset: 0 !important;
-      z-index: 200 !important;
-      margin: 0 !important;
-      border-radius: 0 !important;
-      border: none !important;
-      background: var(--bg-card) !important;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      position: fixed !important; inset: 0 !important; z-index: 200 !important;
+      margin: 0 !important; border-radius: 0 !important; border: none !important;
+      background: var(--bg-card) !important; display: flex; flex-direction: column; overflow: hidden;
     }
     .expandable-panel.is-maximized .card-body {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
+      flex: 1; overflow-y: auto; display: flex; flex-direction: column;
     }
     .expandable-panel.is-maximized .viewport-content {
-      flex: 1;
-      min-height: 0 !important;
-      max-height: none !important;
+      flex: 1; min-height: 0 !important; max-height: none !important;
     }
 
-    /* SPLIT LAYOUT */
     .split-layout {
       display: grid; grid-template-columns: 1fr; gap: 1.15rem; align-items: start;
     }
@@ -190,40 +168,31 @@
       .split-layout.scanner-grid { grid-template-columns: 1.35fr 0.65fr; }
     }
 
-    /* PROFESSIONELE WEBRTC SCANNER STAGE */
+    .upload-grid {
+      display: grid; grid-template-columns: 1fr; gap: 0.75rem;
+      padding: 0.85rem; background: var(--bg-subtle);
+      border: 2px solid var(--border-light); border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 680px) {
+      .upload-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .export-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+
+    /* WEBRTC SCANNER */
     .scanner-stage {
-      position: relative;
-      background: #111315;
-      border: 2px solid var(--border-strong);
-      border-radius: var(--radius);
-      min-height: 440px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      position: relative; background: #111315;
+      border: 2px solid var(--border-strong); border-radius: var(--radius);
+      min-height: 440px; display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-
-    .scanner-stage video,
-    .scanner-stage canvas#scanPreviewCanvas {
-      max-width: 100%;
-      max-height: 68vh;
-      display: block;
-      transition: transform 0.2s ease;
+    .scanner-stage video {
+      max-width: 100%; max-height: 68vh; display: block; transition: transform 0.2s ease;
     }
+    .scanner-placeholder { color: #E5E7EB; text-align: center; padding: 2rem; font-weight: 700; }
 
-    .scanner-placeholder {
-      color: #E5E7EB;
-      text-align: center;
-      padding: 2rem;
-      font-weight: 700;
-    }
-
-    /* UITLIJNRASTER OVERLAY (STANDAARD UIT) */
     .grid-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: none;
+      position: absolute; inset: 0; pointer-events: none; display: none;
       background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
@@ -234,23 +203,16 @@
     .grid-overlay.active { display: block; }
 
     .scan-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 0.85rem;
-      margin-top: 1rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.85rem; margin-top: 1rem;
     }
-
     .scan-card {
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      background: #FFFFFF;
-      overflow: hidden;
-      display: flex; flex-direction: column;
+      border: 2px solid var(--border); border-radius: var(--radius);
+      background: #FFFFFF; overflow: hidden; display: flex; flex-direction: column;
     }
     .scan-card img { width: 100%; height: 150px; object-fit: cover; background: var(--bg-subtle); }
     .scan-card-body { padding: 0.7rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.8rem; }
 
-    /* DOCUMENT VIEWER & FRAGMENTEN */
+    /* EDITOR & VIEWER */
     .doc-viewer {
       background: #FFFFFF; border: 2px solid var(--border);
       border-radius: var(--radius); padding: 1.25rem;
@@ -260,6 +222,7 @@
     .doc-viewer h2 { font-size: 1.25rem; color: var(--meekrab); margin-top: 1.2rem; }
     .doc-viewer figure { margin: 1rem 0; padding: 0.65rem; border: 2px solid var(--border-light); border-radius: var(--radius); text-align: center; }
     .doc-viewer figure img { max-width: 100%; max-height: 380px; }
+    .doc-viewer figcaption { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-top: 0.35rem; }
 
     .fragment-box {
       border: 2px solid var(--border); border-left: 6px solid var(--meekrab);
@@ -271,7 +234,7 @@
       font-size: 0.8rem; font-weight: 700; color: var(--text-muted);
     }
 
-    /* BUGTRACKER TABEL */
+    /* BUGTRACKER */
     .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { text-align: left; padding: 0.65rem; border-bottom: 2px solid var(--border-light); vertical-align: top; }
@@ -296,7 +259,10 @@
     #printOnlyRoot { display: none; }
     @media print {
       header, nav.main-nav, main, #toastBox { display: none !important; }
-      #printOnlyRoot { display: block !important; color: #000 !important; background: #FFF !important; }
+      #printOnlyRoot { display: block !important; color: #000 !important; background: #FFF !important; font-size: 11pt; line-height: 1.5; }
+      #printOnlyRoot h1 { font-size: 18pt; border-bottom: 2px solid #8B1515; }
+      #printOnlyRoot h2 { font-size: 14pt; color: #8B1515; }
+      #printOnlyRoot figure { page-break-inside: avoid; border: 1px solid #CCC; padding: 6pt; text-align: center; }
       #printOnlyRoot img { max-width: 100%; max-height: 12cm; }
     }
   </style>
@@ -307,8 +273,8 @@
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">PB</div>
     <div>
-      <h1>Padmos Beheergroep — Touch &amp; WebRTC Scanner Studio</h1>
-      <p>Beeldvullende Viewports &bull; WebRTC Scanner &bull; ICT Bugtracker &bull; IndexedDB</p>
+      <h1>Padmos Beheergroep — Complete Onderzoek Studio</h1>
+      <p>Document Editor &bull; Image Upload &bull; WebRTC Scanner &bull; Bugtracker &bull; Multi-Export</p>
     </div>
   </div>
   <div class="header-actions">
@@ -320,21 +286,67 @@
 
 <nav class="main-nav" role="navigation" aria-label="Hoofdmenu">
   <div class="nav-group" role="tablist">
-    <button type="button" class="nav-btn active" data-section="sec-scanner" role="tab">1. WebRTC Scanner</button>
-    <button type="button" class="nav-btn" data-section="sec-studio" role="tab">2. Document Editor &amp; Viewer</button>
+    <button type="button" class="nav-btn active" data-section="sec-studio" role="tab">1. Document Editor &amp; Viewer</button>
+    <button type="button" class="nav-btn" data-section="sec-scanner" role="tab">2. WebRTC Scanner (<span id="navScanCount">0</span>)</button>
     <button type="button" class="nav-btn" data-section="sec-bugs" role="tab">3. ICT Bugtracker (<span id="openBugCount">0</span>)</button>
-    <button type="button" class="nav-btn" data-section="sec-export" role="tab">4. Export &amp; Back-up</button>
+    <button type="button" class="nav-btn" data-section="sec-export" role="tab">4. Multi-Export &amp; Back-up</button>
   </div>
-  <button type="button" class="btn-ok btn-sm" id="btnPrintClean">Print / PDF (Inhoud)</button>
+  <button type="button" class="btn-ok btn-sm" id="btnPrintClean">PDF / Print (Inhoud)</button>
 </nav>
 
 <main role="main">
   <!-- =====================================================================
-       TAB 1: PROFESSIONELE WEBRTC DOCUMENT-SCANNER
+       TAB 1: DOCUMENT EDITOR (MET IMAGE UPLOAD) & LIVE VIEWER
        ===================================================================== -->
-  <section id="sec-scanner" class="tab-section active">
+  <section id="sec-studio" class="tab-section active">
+    <div class="split-layout">
+      <!-- EDITOR -->
+      <div class="card expandable-panel" id="panelEditor">
+        <div class="card-header">
+          <h2>Document Editor (<span id="fragCount">0</span> vakken)</h2>
+          <div class="viewport-controls">
+            <button type="button" class="btn-sm btn-ok" id="btnAddFrag">+ Vak</button>
+            <button type="button" class="btn-sm" data-size-toggle="panelEditor">Groter</button>
+            <button type="button" class="btn-sm btn-dark" data-max-toggle="panelEditor">Beeldvullend</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="upload-grid">
+            <div>
+              <label for="docFileInput">Tekstbestand inlezen (.txt, .md, .csv, .ttl)</label>
+              <input type="file" id="docFileInput" accept=".txt,.md,.csv,.ttl,.json" multiple>
+            </div>
+            <div>
+              <label for="editorImgInput">Afbeelding(en) uploaden in document</label>
+              <input type="file" id="editorImgInput" accept="image/*" multiple>
+            </div>
+          </div>
+          <div id="fragmentList" class="viewport-content" style="max-height:60vh; overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- LIVE VIEWER -->
+      <div class="card expandable-panel" id="panelViewer">
+        <div class="card-header">
+          <h2>Live Document Viewer</h2>
+          <div class="viewport-controls">
+            <button type="button" class="btn-sm" data-size-toggle="panelViewer">Groter</button>
+            <button type="button" class="btn-sm btn-dark" data-max-toggle="panelViewer">Beeldvullend</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="hash-bar" id="docHashBar" role="status">SHA-256: wordt berekend...</div>
+          <article id="liveDocViewer" class="doc-viewer viewport-content" tabindex="0"></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 2: PROFESSIONELE WEBRTC DOCUMENT-SCANNER
+       ===================================================================== -->
+  <section id="sec-scanner" class="tab-section">
     <div class="split-layout scanner-grid">
-      <!-- LINKER VIEWPORT: LIVE CAMERA / SCAN STAGE -->
       <div class="card expandable-panel" id="panelScanner">
         <div class="card-header">
           <h2>WebRTC Scanner Viewport</h2>
@@ -354,7 +366,6 @@
             <div class="grid-overlay" id="scannerGrid" aria-hidden="true"></div>
           </div>
 
-          <!-- TOUCH ACTIEBALK ONDER SCANNER -->
           <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.85rem;">
             <button type="button" class="btn-ok" id="btnStartCam" style="flex:1;">Start Camera</button>
             <button type="button" class="btn-dark" id="btnStopCam" disabled>Stop Camera</button>
@@ -363,7 +374,6 @@
         </div>
       </div>
 
-      <!-- RECHTER PANEEL: PROFESSIONELE SCANNER-INSTELLINGEN -->
       <div class="card">
         <div class="card-header">
           <h2>Scanner Instellingen</h2>
@@ -376,7 +386,6 @@
               <option value="">Standaard camera (achterzijde / webcam)</option>
             </select>
           </div>
-
           <div>
             <label for="scanFilter">Scanmodus / Kleurfilter</label>
             <select id="scanFilter">
@@ -386,36 +395,30 @@
               <option value="invert">Negatief / Invers</option>
             </select>
           </div>
-
           <div>
             <label for="scanBrightness">Helderheid: <span id="valBrightness">100%</span></label>
             <input type="range" id="scanBrightness" min="50" max="170" value="100">
           </div>
-
           <div>
             <label for="scanContrast">Contrast: <span id="valContrast">100%</span></label>
             <input type="range" id="scanContrast" min="60" max="220" value="100">
           </div>
-
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
             <button type="button" id="btnRotateScan">Roteer 90° (<span id="valRot">0°</span>)</button>
             <button type="button" id="btnToggleGrid">Raster: UIT</button>
           </div>
-
           <div>
             <label for="scanTitle">Titel voor volgende scan</label>
             <input type="text" id="scanTitle" placeholder="bijv. Archiefstuk Tholen pag. 1">
           </div>
-
           <label style="display:flex; align-items:center; gap:0.5rem; margin:0; cursor:pointer;">
             <input type="checkbox" id="chkAutoInsertScan" style="width:24px; height:24px;" checked>
-            Scan direct invoegen in actief document
+            Scan direct invoegen in document
           </label>
         </div>
       </div>
     </div>
 
-    <!-- OPGESLAGEN SCANS GALERIJ -->
     <div class="card">
       <div class="card-header">
         <h2>Gemaakte Scans (<span id="scanCount">0</span>)</h2>
@@ -428,54 +431,13 @@
   </section>
 
   <!-- =====================================================================
-       TAB 2: DOCUMENT EDITOR & LIVE VIEWER (MET BEELDVULLEND)
-       ===================================================================== -->
-  <section id="sec-studio" class="tab-section">
-    <div class="split-layout">
-      <!-- EDITOR VIEWPORT -->
-      <div class="card expandable-panel" id="panelEditor">
-        <div class="card-header">
-          <h2>Fragmenten Editor (<span id="fragCount">0</span>)</h2>
-          <div class="viewport-controls">
-            <button type="button" class="btn-sm btn-ok" id="btnAddFrag">+ Vak</button>
-            <button type="button" class="btn-sm" data-size-toggle="panelEditor">Groter</button>
-            <button type="button" class="btn-sm btn-dark" data-max-toggle="panelEditor">Beeldvullend</button>
-          </div>
-        </div>
-        <div class="card-body">
-          <div style="margin-bottom:0.85rem;">
-            <label for="docFileInput">Lokaal bestand inlezen (.md, .txt, .ttl)</label>
-            <input type="file" id="docFileInput" accept=".txt,.md,.ttl,.json,.csv" multiple>
-          </div>
-          <div id="fragmentList" class="viewport-content" style="max-height:62vh; overflow-y:auto;"></div>
-        </div>
-      </div>
-
-      <!-- LIVE DOCUMENT VIEWER VIEWPORT -->
-      <div class="card expandable-panel" id="panelViewer">
-        <div class="card-header">
-          <h2>Live Document Viewer</h2>
-          <div class="viewport-controls">
-            <button type="button" class="btn-sm" data-size-toggle="panelViewer">Groter</button>
-            <button type="button" class="btn-sm btn-dark" data-max-toggle="panelViewer">Beeldvullend</button>
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="hash-bar" id="docHashBar">SHA-256: wordt berekend...</div>
-          <article id="liveDocViewer" class="doc-viewer viewport-content" tabindex="0"></article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
        TAB 3: ICT & SYSTEEM BUGTRACKER
        ===================================================================== -->
   <section id="sec-bugs" class="tab-section">
     <div class="card">
       <div class="card-header">
         <h2>Nieuwe Bug / Melding Loggen</h2>
-        <span class="badge badge-warn">Vangt ook automatisch WebRTC &amp; JS fouten</span>
+        <span class="badge badge-warn">Automatische foutafvangst actief</span>
       </div>
       <div class="card-body">
         <form id="formAddBug" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:0.75rem;">
@@ -483,9 +445,9 @@
             <label for="bugCategory">Module</label>
             <select id="bugCategory">
               <option value="WebRTC Scanner">WebRTC Scanner</option>
-              <option value="Viewport / Touch">Viewport / Touch</option>
+              <option value="Document Editor">Document Editor</option>
+              <option value="Multi-Export">Multi-Export</option>
               <option value="Opslag / IndexedDB">Opslag / IndexedDB</option>
-              <option value="Export / Print">Export / Print</option>
               <option value="Overig">Overig</option>
             </select>
           </div>
@@ -499,7 +461,7 @@
           </div>
           <div style="grid-column: 1 / -1;">
             <label for="bugDesc">Omschrijving van het probleem</label>
-            <input type="text" id="bugDesc" placeholder="bijv. Camera scherpstelling of CORS-melding bij POD sync..." required>
+            <input type="text" id="bugDesc" placeholder="Beschrijf de fout of observatie..." required>
           </div>
           <div style="grid-column: 1 / -1;">
             <button type="submit" class="btn-primary">Bug Registreren</button>
@@ -542,24 +504,36 @@
   </section>
 
   <!-- =====================================================================
-       TAB 4: EXPORT & BACK-UP
+       TAB 4: MULTI-EXPORT (PDF, LIBREOFFICE, CSV, TXT, NOTEBOOK) & BACK-UP
        ===================================================================== -->
   <section id="sec-export" class="tab-section">
     <div class="card">
       <div class="card-header">
-        <h2>Export &amp; JSON Back-up</h2>
-        <span class="badge badge-ok">100% Lokaal</span>
-      </div>
-      <div class="card-body" style="display:grid; gap:1rem;">
-        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-          <button type="button" class="btn-primary" id="dlMd">Download Document (.md)</button>
-          <button type="button" class="btn-primary" id="dlHtml">Download HTML (.html)</button>
-          <button type="button" class="btn-ok" id="dlJson">Download Volledige Back-up (.json)</button>
-          <button type="button" class="btn-dark" id="dlSha">Download SHA256SUMS.txt</button>
+        <h2>Document Exporteren (Alle Formaten)</h2>
+        <div style="min-width:240px; flex:0.4;">
+          <input type="text" id="docFileName" value="onderzoek-dossier" aria-label="Bestandsnaam voor export" placeholder="Bestandsnaam...">
         </div>
-        <div>
-          <label for="importJson">Herstel JSON Back-up (.json)</label>
-          <input type="file" id="importJson" accept=".json">
+      </div>
+      <div class="card-body" style="display:grid; gap:1.15rem;">
+        <div class="export-bar">
+          <button type="button" class="btn-primary" id="dlPdf">PDF (Print)</button>
+          <button type="button" class="btn-ok" id="dlFodt">LibreOffice (.fodt)</button>
+          <button type="button" class="btn-dark" id="dlCsv">CSV (.csv)</button>
+          <button type="button" class="btn-dark" id="dlTxt">TXT / Raspberry Pi (.txt)</button>
+          <button type="button" class="btn-primary" id="dlIpynb">Jupyter Notebook (.ipynb)</button>
+          <button type="button" id="dlMd">Markdown (.md)</button>
+          <button type="button" id="dlHtml">HTML (.html)</button>
+          <button type="button" id="dlSha">SHA256SUMS.txt</button>
+        </div>
+
+        <hr style="border:0; border-top:2px solid var(--border-light); margin:0;">
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:flex-end;">
+          <button type="button" class="btn-ok" id="dlJson">Volledige JSON Back-up (.json)</button>
+          <div style="flex:1; min-width:240px;">
+            <label for="importJson">Herstel JSON Back-up (.json)</label>
+            <input type="file" id="importJson" accept=".json">
+          </div>
         </div>
       </div>
     </div>
@@ -573,11 +547,12 @@
 (() => {
   "use strict";
 
-  const DB_NAME = "PadmosScannerStudioDB";
+  const DB_NAME = "PadmosCompleteStudioDB_v1";
   const DB_STORE = "state";
   const DEFAULT_STATE = {
     fragments: [
-      { id: "f-1", text: "# Onderzoeksdossier & WebRTC Scans\nGebruik het tabblad **WebRTC Scanner** om archiefstukken direct in te scannen en toe te voegen aan dit document." }
+      { id: "f-1", text: "# Onderzoeksdossier — Document Studio" },
+      { id: "f-2", text: "## Werkwijze\nUpload direct afbeeldingen of tekstbestanden in de **Document Editor**, scan archiefstukken met de **WebRTC Scanner** en exporteer als **PDF**, **LibreOffice (.fodt)**, **CSV**, **TXT (Raspberry Pi)** of **Jupyter Notebook (.ipynb)**." }
     ],
     scans: [],
     bugs: [
@@ -615,8 +590,7 @@
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
     return new Promise((res) => {
-      const tx = db.transaction(DB_STORE, "readonly");
-      const req = tx.objectStore(DB_STORE).get("main");
+      const req = db.transaction(DB_STORE, "readonly").objectStore(DB_STORE).get("main");
       req.onsuccess = () => res(req.result && Array.isArray(req.result.fragments) ? req.result : JSON.parse(JSON.stringify(DEFAULT_STATE)));
       req.onerror = () => res(JSON.parse(JSON.stringify(DEFAULT_STATE)));
     });
@@ -624,15 +598,12 @@
 
   function saveState() {
     if (!db) return;
-    try {
-      db.transaction(DB_STORE, "readwrite").objectStore(DB_STORE).put(state, "main");
-    } catch (e) {
-      logBug("Opslag / IndexedDB", "Hoog", "Opslaan mislukt: " + e.message);
-    }
+    try { db.transaction(DB_STORE, "readwrite").objectStore(DB_STORE).put(state, "main"); }
+    catch (e) { logBug("Opslag / IndexedDB", "Hoog", "Opslaan mislukt: " + e.message); }
   }
 
   /* =========================================================================
-     2. HULPFUNCTIES & AUTOMATISCHE BUGTRACKER
+     2. HULPFUNCTIES & BUGTRACKER
      ========================================================================= */
   function showToast(msg) {
     const box = document.getElementById("toastBox");
@@ -647,6 +618,10 @@
     return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  function escXml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+
   async function sha256Hex(txt) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(txt || "")));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
@@ -657,21 +632,16 @@
     state.bugs.unshift({
       id: `BUG-${num}`,
       time: new Date().toISOString().slice(0, 16).replace("T", " "),
-      category,
-      severity,
-      desc,
-      status: "Open"
+      category, severity, desc, status: "Open"
     });
     saveState();
     renderBugs();
   }
 
-  window.addEventListener("error", (ev) => {
-    logBug("Overig", "Hoog", `Runtime fout: ${ev.message}`);
-  });
+  window.addEventListener("error", (ev) => logBug("Overig", "Hoog", `Runtime fout: ${ev.message}`));
 
   /* =========================================================================
-     3. TOUCH NAVIGATIE & BEELDVULLENDE VIEWPORTS
+     3. NAVIGATIE & BEELDVULLENDE VIEWPORTS
      ========================================================================= */
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -682,30 +652,22 @@
     });
   });
 
-  // App-breed fullscreen
   document.getElementById("btnAppFullscreen").addEventListener("click", () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
-    } else {
-      document.exitFullscreen?.().catch(() => {});
-    }
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
   });
 
-  // Viewport Groter / Normaal
   document.querySelectorAll("[data-size-toggle]").forEach(btn => {
     btn.addEventListener("click", () => {
       const panel = document.getElementById(btn.dataset.sizeToggle);
-      const isLarge = panel.classList.toggle("size-large");
-      btn.textContent = isLarge ? "Normaal" : "Groter";
+      btn.textContent = panel.classList.toggle("size-large") ? "Normaal" : "Groter";
     });
   });
 
-  // Viewport Beeldvullend (Overlay + ESC ondersteuning)
   document.querySelectorAll("[data-max-toggle]").forEach(btn => {
     btn.addEventListener("click", () => {
       const panel = document.getElementById(btn.dataset.maxToggle);
-      const isMax = panel.classList.toggle("is-maximized");
-      btn.textContent = isMax ? "Sluit Beeldvullend" : "Beeldvullend";
+      btn.textContent = panel.classList.toggle("is-maximized") ? "Sluit Beeldvullend" : "Beeldvullend";
     });
   });
 
@@ -720,203 +682,14 @@
   });
 
   /* =========================================================================
-     4. PROFESSIONELE WEBRTC SCANNER (START STANDAARD UIT)
-     ========================================================================= */
-  const videoEl = document.getElementById("webrtcVideo");
-  const placeholderEl = document.getElementById("scannerPlaceholder");
-  const camBadge = document.getElementById("camStateBadge");
-  const btnStartCam = document.getElementById("btnStartCam");
-  const btnStopCam = document.getElementById("btnStopCam");
-  const btnCapture = document.getElementById("btnCaptureScan");
-
-  function computeCssFilter() {
-    const mode = document.getElementById("scanFilter").value;
-    const br = document.getElementById("scanBrightness").value;
-    const ct = document.getElementById("scanContrast").value;
-    let f = `brightness(${br}%) contrast(${ct}%)`;
-    if (mode === "doc-bw") f += " grayscale(100%) contrast(175%)";
-    else if (mode === "grayscale") f += " grayscale(100%)";
-    else if (mode === "invert") f += " invert(100%)";
-    return f;
-  }
-
-  function applyVideoTransform() {
-    videoEl.style.filter = computeCssFilter();
-    videoEl.style.transform = `rotate(${rotationDeg}deg)`;
-  }
-
-  async function enumerateCameras() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
-    try {
-      const devices = await navigator.mediaDevices.enumerateDevices();
-      const cams = devices.filter(d => d.kind === "videoinput");
-      const sel = document.getElementById("cameraSelect");
-      const prev = sel.value;
-      sel.innerHTML = `<option value="">Standaard camera (achterzijde / webcam)</option>` +
-        cams.map((c, i) => `<option value="${escHtml(c.deviceId)}">${escHtml(c.label || `Camera ${i + 1}`)}</option>`).join("");
-      if (prev) sel.value = prev;
-    } catch (e) {}
-  }
-
-  async function startCamera() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      logBug("WebRTC Scanner", "Hoog", "getUserMedia wordt niet ondersteund of vereist HTTPS/localhost.");
-      showToast("WebRTC niet beschikbaar (gebruik HTTPS of localhost).");
-      return;
-    }
-    stopCamera();
-    const deviceId = document.getElementById("cameraSelect").value;
-    const constraints = {
-      video: deviceId
-        ? { deviceId: { exact: deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
-        : { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } },
-      audio: false
-    };
-    try {
-      mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
-      videoEl.srcObject = mediaStream;
-      videoEl.style.display = "block";
-      placeholderEl.style.display = "none";
-      applyVideoTransform();
-      camBadge.textContent = "Camera: AAN";
-      camBadge.className = "badge badge-ok";
-      btnStartCam.disabled = true;
-      btnStopCam.disabled = false;
-      btnCapture.disabled = false;
-      await enumerateCameras();
-      showToast("WebRTC camera actief.");
-    } catch (err) {
-      logBug("WebRTC Scanner", "Hoog", `Cameratoegang geweigerd of fout: ${err.name} - ${err.message}`);
-      showToast("Kon camera niet starten (gelogd in Bugtracker).");
-    }
-  }
-
-  function stopCamera() {
-    if (mediaStream) {
-      mediaStream.getTracks().forEach(t => t.stop());
-      mediaStream = null;
-    }
-    videoEl.srcObject = null;
-    videoEl.style.display = "none";
-    placeholderEl.style.display = "block";
-    camBadge.textContent = "Camera: UIT";
-    camBadge.className = "badge badge-info";
-    btnStartCam.disabled = false;
-    btnStopCam.disabled = true;
-    btnCapture.disabled = true;
-  }
-
-  btnStartCam.addEventListener("click", startCamera);
-  btnStopCam.addEventListener("click", () => { stopCamera(); showToast("Camera gestopt."); });
-  document.getElementById("cameraSelect").addEventListener("change", () => { if (mediaStream) startCamera(); });
-
-  document.getElementById("scanFilter").addEventListener("change", applyVideoTransform);
-  document.getElementById("scanBrightness").addEventListener("input", (e) => {
-    document.getElementById("valBrightness").textContent = e.target.value + "%";
-    applyVideoTransform();
-  });
-  document.getElementById("scanContrast").addEventListener("input", (e) => {
-    document.getElementById("valContrast").textContent = e.target.value + "%";
-    applyVideoTransform();
-  });
-
-  document.getElementById("btnRotateScan").addEventListener("click", () => {
-    rotationDeg = (rotationDeg + 90) % 360;
-    document.getElementById("valRot").textContent = rotationDeg + "°";
-    applyVideoTransform();
-  });
-
-  document.getElementById("btnToggleGrid").addEventListener("click", (e) => {
-    gridActive = !gridActive;
-    document.getElementById("scannerGrid").classList.toggle("active", gridActive);
-    e.target.textContent = gridActive ? "Raster: AAN" : "Raster: UIT";
-  });
-
-  btnCapture.addEventListener("click", () => {
-    if (!mediaStream || !videoEl.videoWidth) return;
-    const canvas = document.getElementById("scanCaptureCanvas");
-    const ctx = canvas.getContext("2d");
-    const vw = videoEl.videoWidth;
-    const vh = videoEl.videoHeight;
-    const swap = rotationDeg === 90 || rotationDeg === 270;
-    canvas.width = swap ? vh : vw;
-    canvas.height = swap ? vw : vh;
-
-    ctx.save();
-    ctx.filter = computeCssFilter();
-    ctx.translate(canvas.width / 2, canvas.height / 2);
-    ctx.rotate((rotationDeg * Math.PI) / 180);
-    ctx.drawImage(videoEl, -vw / 2, -vh / 2, vw, vh);
-    ctx.restore();
-
-    const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-    const titel = document.getElementById("scanTitle").value.trim() || `Scan ${new Date().toISOString().slice(11, 19)}`;
-    const scanObj = { id: "scan-" + Date.now(), titel, time: new Date().toISOString().slice(0, 16).replace("T", " "), url: dataUrl };
-    state.scans.unshift(scanObj);
-
-    if (document.getElementById("chkAutoInsertScan").checked) {
-      state.fragments.push({ id: "f-" + Date.now(), text: `![${titel}](${dataUrl})` });
-    }
-
-    document.getElementById("scanTitle").value = "";
-    saveState();
-    renderScans();
-    renderFragments();
-    updateViewer();
-    showToast(`Scan '${titel}' vastgelegd en opgeslagen.`);
-  });
-
-  function renderScans() {
-    const gal = document.getElementById("scanGallery");
-    document.getElementById("scanCount").textContent = state.scans.length;
-    if (state.scans.length === 0) {
-      gal.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center;">Nog geen scans gemaakt.</p>`;
-      return;
-    }
-    gal.innerHTML = state.scans.map(s => `
-      <div class="scan-card">
-        <img src="${s.url}" alt="${escHtml(s.titel)}">
-        <div class="scan-card-body">
-          <strong>${escHtml(s.titel)}</strong>
-          <span style="color:var(--text-muted);">${escHtml(s.time)}</span>
-          <div style="display:flex; gap:0.35rem; margin-top:0.25rem;">
-            <button type="button" class="btn-sm btn-primary" data-ins-scan="${escHtml(s.id)}">In Document</button>
-            <button type="button" class="btn-sm" data-dl-scan="${escHtml(s.id)}">JPG</button>
-            <button type="button" class="btn-sm" data-del-scan="${escHtml(s.id)}" style="color:var(--meekrab);">&times;</button>
-          </div>
-        </div>
-      </div>
-    `).join("");
-
-    gal.querySelectorAll("[data-ins-scan]").forEach(b => b.addEventListener("click", () => {
-      const s = state.scans.find(x => x.id === b.dataset.insScan);
-      if (!s) return;
-      state.fragments.push({ id: "f-" + Date.now(), text: `![${s.titel}](${s.url})` });
-      saveState(); renderFragments(); updateViewer();
-      showToast(`Scan '${s.titel}' ingevoegd.`);
-    }));
-
-    gal.querySelectorAll("[data-dl-scan]").forEach(b => b.addEventListener("click", () => {
-      const s = state.scans.find(x => x.id === b.dataset.dlScan);
-      if (!s) return;
-      const a = document.createElement("a");
-      a.href = s.url; a.download = `${s.titel.replace(/[^a-z0-9_-]/gi, "_")}.jpg`; a.click();
-    }));
-
-    gal.querySelectorAll("[data-del-scan]").forEach(b => b.addEventListener("click", () => {
-      state.scans = state.scans.filter(x => x.id !== b.dataset.delScan);
-      saveState(); renderScans();
-    }));
-  }
-
-  /* =========================================================================
-     5. DOCUMENT EDITOR & LIVE VIEWER
+     4. DOCUMENT EDITOR, IMAGE UPLOAD & LIVE VIEWER
      ========================================================================= */
   function renderMarkdown(md) {
     return String(md || "").replace(/\r\n/g, "\n").split("\n").map(line => {
       let s = escHtml(line);
       s = s.replace(/!\[([^\]]*)\]\((data:image\/[^)]+|https?:\/\/[^)]+)\)/g, '<figure><img src="$2" alt="$1"><figcaption>$1</figcaption></figure>');
       s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
       if (s.startsWith("### ")) return `<h3>${s.slice(4)}</h3>`;
       if (s.startsWith("## ")) return `<h2>${s.slice(3)}</h2>`;
       if (s.startsWith("# ")) return `<h1>${s.slice(2)}</h1>`;
@@ -929,14 +702,18 @@
   function renderFragments() {
     const list = document.getElementById("fragmentList");
     document.getElementById("fragCount").textContent = state.fragments.length;
+    if (state.fragments.length === 0) {
+      list.innerHTML = `<p style="color:var(--text-muted); text-align:center;">Nog geen tekstvakken.</p>`;
+      return;
+    }
     list.innerHTML = state.fragments.map((f, i) => `
       <div class="fragment-box" data-fid="${escHtml(f.id)}">
         <div class="fragment-header">
           <span><strong>Vak #${i + 1}</strong></span>
           <div style="display:flex; gap:0.3rem;">
-            <button type="button" class="btn-sm" data-act="up" ${i === 0 ? "disabled" : ""}>&uarr;</button>
-            <button type="button" class="btn-sm" data-act="down" ${i === state.fragments.length - 1 ? "disabled" : ""}>&darr;</button>
-            <button type="button" class="btn-sm" data-act="del" style="color:var(--meekrab);">&times;</button>
+            <button type="button" class="btn-sm" data-act="up" ${i === 0 ? "disabled" : ""} aria-label="Omhoog">&uarr;</button>
+            <button type="button" class="btn-sm" data-act="down" ${i === state.fragments.length - 1 ? "disabled" : ""} aria-label="Omlaag">&darr;</button>
+            <button type="button" class="btn-sm" data-act="del" style="color:var(--meekrab);" aria-label="Verwijder">&times;</button>
           </div>
         </div>
         <textarea class="frag-ta" rows="3">${escHtml(f.text)}</textarea>
@@ -975,7 +752,8 @@
   });
 
   document.getElementById("docFileInput").addEventListener("change", async (e) => {
-    for (const file of Array.from(e.target.files || [])) {
+    const files = Array.from(e.target.files || []);
+    for (const file of files) {
       const txt = await file.text();
       txt.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).forEach((p, idx) => {
         state.fragments.push({ id: `f-${Date.now()}-${idx}`, text: p });
@@ -983,25 +761,210 @@
     }
     e.target.value = "";
     saveState(); renderFragments(); updateViewer();
-    showToast("Bestand(en) ingelezen.");
+    showToast(`${files.length} tekstbestand(en) ingelezen.`);
+  });
+
+  document.getElementById("editorImgInput").addEventListener("change", async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const readDataUrl = (file) => new Promise((res) => {
+      const r = new FileReader();
+      r.onload = (ev) => res(ev.target.result);
+      r.readAsDataURL(file);
+    });
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      const dataUrl = await readDataUrl(f);
+      const titel = f.name.replace(/\.[^.]+$/, "");
+      state.fragments.push({ id: `f-img-${Date.now()}-${i}`, text: `![${titel}](${dataUrl})` });
+    }
+    e.target.value = "";
+    saveState(); renderFragments(); updateViewer();
+    showToast(`${files.length} afbeelding(en) geüpload en ingevoegd.`);
   });
 
   /* =========================================================================
-     6. ICT BUGTRACKER RENDER & EXPORT
+     5. WEBRTC SCANNER (START STANDAARD UIT)
+     ========================================================================= */
+  const videoEl = document.getElementById("webrtcVideo");
+  const placeholderEl = document.getElementById("scannerPlaceholder");
+  const camBadge = document.getElementById("camStateBadge");
+  const btnStartCam = document.getElementById("btnStartCam");
+  const btnStopCam = document.getElementById("btnStopCam");
+  const btnCapture = document.getElementById("btnCaptureScan");
+
+  function computeCssFilter() {
+    const mode = document.getElementById("scanFilter").value;
+    const br = document.getElementById("scanBrightness").value;
+    const ct = document.getElementById("scanContrast").value;
+    let f = `brightness(${br}%) contrast(${ct}%)`;
+    if (mode === "doc-bw") f += " grayscale(100%) contrast(175%)";
+    else if (mode === "grayscale") f += " grayscale(100%)";
+    else if (mode === "invert") f += " invert(100%)";
+    return f;
+  }
+
+  function applyVideoTransform() {
+    videoEl.style.filter = computeCssFilter();
+    videoEl.style.transform = `rotate(${rotationDeg}deg)`;
+  }
+
+  async function enumerateCameras() {
+    if (!navigator.mediaDevices?.enumerateDevices) return;
+    try {
+      const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+      const sel = document.getElementById("cameraSelect");
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">Standaard camera (achterzijde / webcam)</option>` +
+        cams.map((c, i) => `<option value="${escHtml(c.deviceId)}">${escHtml(c.label || `Camera ${i + 1}`)}</option>`).join("");
+      if (prev) sel.value = prev;
+    } catch (e) {}
+  }
+
+  async function startCamera() {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      logBug("WebRTC Scanner", "Hoog", "getUserMedia niet beschikbaar (vereist HTTPS of localhost).");
+      showToast("WebRTC vereist HTTPS of localhost.");
+      return;
+    }
+    stopCamera();
+    const deviceId = document.getElementById("cameraSelect").value;
+    const constraints = {
+      video: deviceId
+        ? { deviceId: { exact: deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+        : { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: false
+    };
+    try {
+      mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
+      videoEl.srcObject = mediaStream;
+      videoEl.style.display = "block";
+      placeholderEl.style.display = "none";
+      applyVideoTransform();
+      camBadge.textContent = "Camera: AAN";
+      camBadge.className = "badge badge-ok";
+      btnStartCam.disabled = true; btnStopCam.disabled = false; btnCapture.disabled = false;
+      await enumerateCameras();
+      showToast("WebRTC camera actief.");
+    } catch (err) {
+      logBug("WebRTC Scanner", "Hoog", `Camerafout: ${err.name} - ${err.message}`);
+      showToast("Camera niet gestart (gelogd in Bugtracker).");
+    }
+  }
+
+  function stopCamera() {
+    if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+    videoEl.srcObject = null;
+    videoEl.style.display = "none";
+    placeholderEl.style.display = "block";
+    camBadge.textContent = "Camera: UIT";
+    camBadge.className = "badge badge-info";
+    btnStartCam.disabled = false; btnStopCam.disabled = true; btnCapture.disabled = true;
+  }
+
+  btnStartCam.addEventListener("click", startCamera);
+  btnStopCam.addEventListener("click", () => { stopCamera(); showToast("Camera gestopt."); });
+  document.getElementById("cameraSelect").addEventListener("change", () => { if (mediaStream) startCamera(); });
+  document.getElementById("scanFilter").addEventListener("change", applyVideoTransform);
+  document.getElementById("scanBrightness").addEventListener("input", (e) => {
+    document.getElementById("valBrightness").textContent = e.target.value + "%"; applyVideoTransform();
+  });
+  document.getElementById("scanContrast").addEventListener("input", (e) => {
+    document.getElementById("valContrast").textContent = e.target.value + "%"; applyVideoTransform();
+  });
+  document.getElementById("btnRotateScan").addEventListener("click", () => {
+    rotationDeg = (rotationDeg + 90) % 360;
+    document.getElementById("valRot").textContent = rotationDeg + "°";
+    applyVideoTransform();
+  });
+  document.getElementById("btnToggleGrid").addEventListener("click", (e) => {
+    gridActive = !gridActive;
+    document.getElementById("scannerGrid").classList.toggle("active", gridActive);
+    e.target.textContent = gridActive ? "Raster: AAN" : "Raster: UIT";
+  });
+
+  btnCapture.addEventListener("click", () => {
+    if (!mediaStream || !videoEl.videoWidth) return;
+    const canvas = document.getElementById("scanCaptureCanvas");
+    const ctx = canvas.getContext("2d");
+    const vw = videoEl.videoWidth, vh = videoEl.videoHeight;
+    const swap = rotationDeg === 90 || rotationDeg === 270;
+    canvas.width = swap ? vh : vw; canvas.height = swap ? vw : vh;
+
+    ctx.save();
+    ctx.filter = computeCssFilter();
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate((rotationDeg * Math.PI) / 180);
+    ctx.drawImage(videoEl, -vw / 2, -vh / 2, vw, vh);
+    ctx.restore();
+
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+    const titel = document.getElementById("scanTitle").value.trim() || `Scan ${new Date().toISOString().slice(11, 19)}`;
+    state.scans.unshift({ id: "scan-" + Date.now(), titel, time: new Date().toISOString().slice(0, 16).replace("T", " "), url: dataUrl });
+
+    if (document.getElementById("chkAutoInsertScan").checked) {
+      state.fragments.push({ id: "f-" + Date.now(), text: `![${titel}](${dataUrl})` });
+    }
+    document.getElementById("scanTitle").value = "";
+    saveState(); renderScans(); renderFragments(); updateViewer();
+    showToast(`Scan '${titel}' opgeslagen.`);
+  });
+
+  function renderScans() {
+    const gal = document.getElementById("scanGallery");
+    document.getElementById("scanCount").textContent = state.scans.length;
+    document.getElementById("navScanCount").textContent = state.scans.length;
+    if (state.scans.length === 0) {
+      gal.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center;">Nog geen scans gemaakt.</p>`;
+      return;
+    }
+    gal.innerHTML = state.scans.map(s => `
+      <div class="scan-card">
+        <img src="${s.url}" alt="${escHtml(s.titel)}">
+        <div class="scan-card-body">
+          <strong>${escHtml(s.titel)}</strong>
+          <span style="color:var(--text-muted);">${escHtml(s.time)}</span>
+          <div style="display:flex; gap:0.35rem; margin-top:0.25rem;">
+            <button type="button" class="btn-sm btn-primary" data-ins-scan="${escHtml(s.id)}">In Document</button>
+            <button type="button" class="btn-sm" data-dl-scan="${escHtml(s.id)}">JPG</button>
+            <button type="button" class="btn-sm" data-del-scan="${escHtml(s.id)}" style="color:var(--meekrab);">&times;</button>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    gal.querySelectorAll("[data-ins-scan]").forEach(b => b.addEventListener("click", () => {
+      const s = state.scans.find(x => x.id === b.dataset.insScan);
+      if (!s) return;
+      state.fragments.push({ id: "f-" + Date.now(), text: `![${s.titel}](${s.url})` });
+      saveState(); renderFragments(); updateViewer();
+      showToast(`Scan '${s.titel}' ingevoegd.`);
+    }));
+    gal.querySelectorAll("[data-dl-scan]").forEach(b => b.addEventListener("click", () => {
+      const s = state.scans.find(x => x.id === b.dataset.dlScan);
+      if (!s) return;
+      const a = document.createElement("a");
+      a.href = s.url; a.download = `${s.titel.replace(/[^a-z0-9_-]/gi, "_")}.jpg`; a.click();
+    }));
+    gal.querySelectorAll("[data-del-scan]").forEach(b => b.addEventListener("click", () => {
+      state.scans = state.scans.filter(x => x.id !== b.dataset.delScan);
+      saveState(); renderScans();
+    }));
+  }
+
+  /* =========================================================================
+     6. BUGTRACKER
      ========================================================================= */
   function renderBugs() {
     const filter = document.getElementById("bugFilter").value;
-    const openCount = state.bugs.filter(b => b.status === "Open").length;
-    document.getElementById("openBugCount").textContent = openCount;
+    document.getElementById("openBugCount").textContent = state.bugs.filter(b => b.status === "Open").length;
     document.getElementById("totalBugCount").textContent = state.bugs.length;
-
     const rows = state.bugs.filter(b => filter === "ALLE" || b.status === filter);
     const tbody = document.getElementById("bugTableBody");
     if (rows.length === 0) {
       tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Geen meldingen gevonden.</td></tr>`;
       return;
     }
-
     tbody.innerHTML = rows.map(b => `
       <tr>
         <td><strong>${escHtml(b.id)}</strong></td>
@@ -1023,7 +986,6 @@
       const b = state.bugs.find(x => x.id === btn.dataset.toggleBug);
       if (b) { b.status = b.status === "Open" ? "Opgelost" : "Open"; saveState(); renderBugs(); }
     }));
-
     tbody.querySelectorAll("[data-del-bug]").forEach(btn => btn.addEventListener("click", () => {
       state.bugs = state.bugs.filter(x => x.id !== btn.dataset.delBug);
       saveState(); renderBugs();
@@ -1031,38 +993,101 @@
   }
 
   document.getElementById("bugFilter").addEventListener("change", renderBugs);
-
   document.getElementById("formAddBug").addEventListener("submit", (e) => {
     e.preventDefault();
-    logBug(
-      document.getElementById("bugCategory").value,
-      document.getElementById("bugSeverity").value,
-      document.getElementById("bugDesc").value.trim()
-    );
+    logBug(document.getElementById("bugCategory").value, document.getElementById("bugSeverity").value, document.getElementById("bugDesc").value.trim());
     document.getElementById("bugDesc").value = "";
     showToast("Melding opgeslagen in Bugtracker.");
   });
 
   document.getElementById("btnExportBugs").addEventListener("click", () => {
     const md = "# ICT Bugtracker Log\n\n" + state.bugs.map(b => `- **${b.id}** [${b.status}] (${b.time} | ${b.category} | ${b.severity}): ${b.desc}`).join("\n");
-    dlFile("bugtracker-log.md", md, "text/markdown;charset=utf-8");
+    downloadFile("bugtracker-log.md", md, "text/markdown;charset=utf-8");
   });
 
   /* =========================================================================
-     7. EXPORT, BACK-UP & PRINT
+     7. MULTI-EXPORT (PDF, FODT, CSV, TXT, IPYNB, MD, HTML, SHA256, JSON)
      ========================================================================= */
-  function dlFile(name, content, type = "text/plain;charset=utf-8") {
-    const url = URL.createObjectURL(new Blob([content], { type }));
-    const a = document.createElement("a"); a.href = url; a.download = name; a.click();
+  function getBaseName() {
+    return (document.getElementById("docFileName").value.trim() || "onderzoek-dossier").replace(/[^a-z0-9_-]/gi, "_");
+  }
+
+  function downloadFile(filename, content, mimeType = "text/plain;charset=utf-8") {
+    const url = URL.createObjectURL(new Blob([content], { type: mimeType }));
+    const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
     URL.revokeObjectURL(url);
   }
 
-  document.getElementById("dlMd").addEventListener("click", () => dlFile("onderzoek-dossier.md", state.fragments.map(f => f.text).join("\n\n"), "text/markdown;charset=utf-8"));
-  document.getElementById("dlHtml").addEventListener("click", () => dlFile("onderzoek-dossier.html", `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"></head><body>${document.getElementById("printOnlyRoot").innerHTML}</body></html>`, "text/html;charset=utf-8"));
-  document.getElementById("dlJson").addEventListener("click", () => dlFile("padmos-scanner-studio-backup.json", JSON.stringify(state, null, 2), "application/json;charset=utf-8"));
+  function stripDataUrls(txt) {
+    return String(txt || "").replace(/!\[([^\]]*)\]\(data:image\/[^)]+\)/g, "[Afbeelding: $1]");
+  }
+
+  document.getElementById("btnPrintClean").addEventListener("click", () => window.print());
+  document.getElementById("dlPdf").addEventListener("click", () => window.print());
+
+  document.getElementById("dlTxt").addEventListener("click", () => {
+    const plain = state.fragments.map(f => stripDataUrls(f.text)).join("\n\n").replace(/\r\n/g, "\n") + "\n";
+    downloadFile(`${getBaseName()}.txt`, plain, "text/plain;charset=utf-8");
+    showToast("Gedownload als .txt (Unix LF voor Raspberry Pi & tekstbewerkers).");
+  });
+
+  document.getElementById("dlCsv").addEventListener("click", () => {
+    const csvCell = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+    const rows = ["vak_nr,type,inhoud"];
+    state.fragments.forEach((f, idx) => {
+      const isImg = f.text.trim().startsWith("![");
+      rows.push([idx + 1, isImg ? "afbeelding" : "tekst", csvCell(stripDataUrls(f.text).replace(/\r?\n/g, " "))].join(","));
+    });
+    downloadFile(`${getBaseName()}.csv`, rows.join("\n") + "\n", "text/csv;charset=utf-8");
+    showToast("Gedownload als .csv.");
+  });
+
+  document.getElementById("dlFodt").addEventListener("click", () => {
+    let bodyXml = "";
+    state.fragments.forEach(f => {
+      stripDataUrls(f.text).replace(/\r\n/g, "\n").split("\n").forEach(line => {
+        const t = line.trim();
+        if (!t) return;
+        if (t.startsWith("# ")) bodyXml += `   <text:h text:outline-level="1">${escXml(t.slice(2))}</text:h>\n`;
+        else if (t.startsWith("## ")) bodyXml += `   <text:h text:outline-level="2">${escXml(t.slice(3))}</text:h>\n`;
+        else if (t.startsWith("### ")) bodyXml += `   <text:h text:outline-level="3">${escXml(t.slice(4))}</text:h>\n`;
+        else bodyXml += `   <text:p>${escXml(line)}</text:p>\n`;
+      });
+    });
+    const fodt = `<?xml version="1.0" encoding="UTF-8"?>\n<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.3" office:mimetype="application/vnd.oasis.opendocument.text">\n <office:body>\n  <office:text>\n${bodyXml}  </office:text>\n </office:body>\n</office:document>\n`;
+    downloadFile(`${getBaseName()}.fodt`, fodt, "application/vnd.oasis.opendocument.text;charset=utf-8");
+    showToast("Gedownload als LibreOffice bestand (.fodt).");
+  });
+
+  document.getElementById("dlIpynb").addEventListener("click", () => {
+    const nb = {
+      nbformat: 4, nbformat_minor: 5,
+      metadata: { kernelspec: { display_name: "Python 3", language: "python", name: "python3" }, language_info: { name: "python" } },
+      cells: state.fragments.map((f, idx) => ({
+        cell_type: "markdown", id: `cell-${idx + 1}`, metadata: {},
+        source: f.text.replace(/\r\n/g, "\n").split("\n").map((l, i, arr) => i < arr.length - 1 ? l + "\n" : l)
+      }))
+    };
+    downloadFile(`${getBaseName()}.ipynb`, JSON.stringify(nb, null, 2), "application/x-ipynb+json;charset=utf-8");
+    showToast("Gedownload als Jupyter Notebook (.ipynb).");
+  });
+
+  document.getElementById("dlMd").addEventListener("click", () => {
+    downloadFile(`${getBaseName()}.md`, state.fragments.map(f => f.text).join("\n\n") + "\n", "text/markdown;charset=utf-8");
+  });
+
+  document.getElementById("dlHtml").addEventListener("click", () => {
+    downloadFile(`${getBaseName()}.html`, `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><title>${escHtml(getBaseName())}</title></head><body style="font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.6;">${document.getElementById("printOnlyRoot").innerHTML}</body></html>`, "text/html;charset=utf-8");
+  });
+
   document.getElementById("dlSha").addEventListener("click", async () => {
     const h = await sha256Hex(state.fragments.map(f => f.text).join("\n\n"));
-    dlFile("SHA256SUMS.txt", `${h}  onderzoek-dossier.md\n`);
+    downloadFile("SHA256SUMS.txt", `${h}  ${getBaseName()}.md\n`);
+  });
+
+  document.getElementById("dlJson").addEventListener("click", () => {
+    downloadFile("padmos-complete-studio-backup.json", JSON.stringify(state, null, 2), "application/json;charset=utf-8");
+    showToast("Volledige JSON back-up gedownload.");
   });
 
   document.getElementById("importJson").addEventListener("change", (e) => {
@@ -1077,12 +1102,10 @@
           saveState(); renderScans(); renderFragments(); renderBugs(); updateViewer();
           showToast("Back-up succesvol hersteld.");
         }
-      } catch (err) { logBug("Export / Print", "Normaal", "Ongeldig JSON back-upbestand."); }
+      } catch (err) { logBug("Multi-Export", "Normaal", "Ongeldig JSON back-upbestand."); }
     };
     r.readAsText(file, "UTF-8");
   });
-
-  document.getElementById("btnPrintClean").addEventListener("click", () => window.print());
 
   /* INIT */
   window.addEventListener("load", async () => {
