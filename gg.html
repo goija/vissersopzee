@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Padmos Beheergroep — Robuuste Onderzoeksstudio &amp; W3C POD Structuur</title>
+  <title>Padmos Beheergroep — Onderzoeksstudio &amp; ZIP Export</title>
+  <!-- JSZip bibliotheek voor het inpakken van de mappenstructuur -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
       --bg-page: #FFFFFF;
@@ -186,19 +188,19 @@
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">PB</div>
     <div>
-      <h1>Padmos Beheergroep — Onderzoeksstudio &amp; W3C POD</h1>
-      <p>Live Viewport &bull; Workbench &bull; W3C Pod-Structuur &bull; JSON Back-up</p>
+      <h1>Padmos Beheergroep — Onderzoeksstudio &amp; ZIP Export</h1>
+      <p>Live Viewport &bull; Workbench &bull; W3C POD ZIP-archief &bull; JSON Back-up</p>
     </div>
   </div>
   <div>
-    <span class="badge badge-ok">WCAG AAA / POD Geïmporteerd</span>
+    <span class="badge badge-ok">WCAG AAA / ZIP &amp; POD Geïntegreerd</span>
   </div>
 </header>
 
 <nav class="main-nav" role="navigation" aria-label="Hoofdmenu">
   <button type="button" class="nav-btn active" data-section="sec-viewport">1. Live Viewport &amp; Lezer</button>
   <button type="button" class="nav-btn" data-section="sec-workbench">2. Fragmenten Workbench</button>
-  <button type="button" class="nav-btn" data-section="sec-convert">3. Converteren &amp; Back-up</button>
+  <button type="button" class="nav-btn" data-section="sec-convert">3. Export, ZIP &amp; Back-up</button>
   <button type="button" class="nav-btn" data-section="sec-beelden">4. Online Opslag &amp; Beelden</button>
 </nav>
 
@@ -207,7 +209,7 @@
   <section id="sec-viewport" class="tab-section active" aria-labelledby="heading-viewport">
     <div class="card">
       <div class="card-header">
-        <h2 id="heading-viewport">Live Viewport — Volledige Document Lezer &amp; W3C POD Integratie</h2>
+        <h2 id="heading-viewport">Live Viewport — Volledige Document Lezer &amp; Zichtbare Beelden</h2>
         <span class="badge badge-meekrab">Automatische Opslag</span>
       </div>
       <div class="card-body">
@@ -241,18 +243,19 @@
     </div>
   </section>
 
-  <!-- TAB 3: CONVERTEREN & BACK-UP -->
+  <!-- TAB 3: EXPORT, ZIP & BACK-UP -->
   <section id="sec-convert" class="tab-section" aria-labelledby="heading-convert">
     <div class="card">
       <div class="card-header">
-        <h2 id="heading-convert">Multi-Format Export &amp; JSON Back-up / Import</h2>
-        <span class="badge badge-meekrab">Veilig Beheer</span>
+        <h2 id="heading-convert">Multi-Format Export, W3C POD ZIP-archief &amp; Back-up</h2>
+        <span class="badge badge-meekrab">Volledig Beheer</span>
       </div>
       <div class="card-body">
         <p style="color:var(--text-muted); font-size:0.95rem; margin-top:0;">
-          Exporteer uw documenten, of maak een volledige JSON-back-up inclusief al uw afbeeldingen en fragmenten, of herstel een eerdere back-up.
+          Download de complete W3C POD mappenstructuur als gecomprimeerd ZIP-archief, of exporteer uw documenten naar Markdown, HTML, Word (.doc) en JSON.
         </p>
         <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem; margin-bottom:1.5rem;">
+          <button type="button" class="btn-primary" id="dlZipPod" style="background:#0D4A1F; border-color:#0D4A1F;">Download W3C POD Mappenstructuur (.zip)</button>
           <button type="button" class="btn-primary" id="dlMarkdown">Download als Markdown (.md)</button>
           <button type="button" class="btn-primary" id="dlHtml">Download als HTML</button>
           <button type="button" class="btn-dark" id="dlDocx">Download als Word (.doc)</button>
@@ -310,14 +313,12 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "padmos_pod_studio_v13";
+  const STORAGE_KEY = "padmos_pod_zip_studio_v14";
 
-  // Geïmporteerde W3C POD structuur geïntegreerd in de standaard onderzoeksdata
   const DEFAULT_DATA = {
     fragments: [
       { id: "frag-1", text: "# Druk op vissers door liggelden: De discussie in Bergen op Zoom (1896-1907)" },
-      { id: "frag-2", text: "## Inleiding\nDe discussie tussen 1896 en 1907 staat niet op zichzelf, maar maakt deel uit van een bredere historische lijn waarin lokale heffingen en havenrechten een zware wissel trokken op de Nederlandse visserij." },
-      { id: "frag-3", text: "## W3C Solid POD Structuur & Ontologieën\n- `pod-root/vis/schema.ttl`: Visserij, vaartuigen, percelen en tonnage (BRT).\n- `pod-root/milieu/observaties.ttl`: Water, stikstof, Natura 2000 en emissies.\n- `pod-root/bodem/klic-meldingen.ttl`: Kadaster KLIC (IMKL) en BRO-bodemprofielen.\n- `pod-root/rechtspraak/uitspraken.ttl`: ECLI-zaaknummers en gepseudonimiseerde uitspraken.\n- `pod-root/beleid/pseudonimisering/validatie.shacl.ttl`: SHACL-regels tegen PII-lekken." }
+      { id: "frag-2", text: "## Inleiding\nDe discussie tussen 1896 en 1907 staat niet op zichzelf, maar maakt deel uit van een bredere historische lijn waarin lokale heffingen en havenrechten een zware wissel trokken op de Nederlandse visserij." }
     ],
     images: []
   };
@@ -376,7 +377,7 @@
       renderFragments();
       updateLiveViewport();
       renderImages();
-      showToast("Alle opgeslagen data is gewist en hersteld naar standaard POD-structuur.");
+      showToast("Alle opgeslagen data is gewist en hersteld naar standaard.");
     }
   });
 
@@ -426,6 +427,97 @@
       }
     };
     reader.readAsText(file, "UTF-8");
+  });
+
+  /* JSZIPPED POD EXPORT */
+  document.getElementById("dlZipPod").addEventListener("click", async () => {
+    if (typeof JSZip === 'undefined') {
+      showToast("Fout: JSZip bibliotheek kon niet worden geladen.");
+      return;
+    }
+
+    const zip = new JSZip();
+    const root = zip.folder("pod-root");
+
+    // Root ACL
+    root.file(".acl", "# Root Web Access Control\n@prefix acl: <http://www.w3.org/ns/auth/acl#>.\n<#owner>\n  a acl:Authorization;\n  acl:mode acl:Read, acl:Write, acl:Control.\n");
+
+    // Profile
+    const profile = root.folder("profile");
+    profile.file("card.ttl", "@prefix foaf: <http://xmlns.com/foaf/0.1/>.\n<#me> a foaf:Person.\n");
+    profile.file(".acl", "@prefix acl: <http://www.w3.org/ns/auth/acl#>.\n<#public>\n  a acl:Authorization;\n  acl:mode acl:Read.\n");
+
+    // Settings
+    const settings = root.folder("settings");
+    settings.file("publicTypeIndex.ttl", "# Public Type Index\n");
+    settings.file("privateTypeIndex.ttl", "# Private Type Index\n");
+
+    // Milieu
+    const milieu = root.folder("milieu");
+    milieu.file("schema.ttl", "# W3C SOSA/SSN Milieu ontologie\n");
+    milieu.file("observaties.ttl", "# Water, stikstof, Natura 2000 metingen\n");
+    milieu.file(".acl", "");
+
+    // Vis
+    const vis = root.folder("vis");
+    vis.file("schema.ttl", "# Visserij, vaartuigen, tonnage/BRT ontologie\n");
+    vis.file("dossiers.ttl", "# Gekoppelde vangst- en perceelrecords\n");
+    vis.file(".acl", "");
+
+    // Bodem
+    const bodem = root.folder("bodem");
+    bodem.file("schema.ttl", "# Kadaster KLIC / BRO ontologie\n");
+    bodem.file("klic-meldingen.ttl", "# Graafmeldingen en kabels/leidingen\n");
+    bodem.file(".acl", "");
+
+    // Rechtspraak
+    const rechtspraak = root.folder("rechtspraak");
+    rechtspraak.file("schema.ttl", "# ELI / ECLI ontologie\n");
+    rechtspraak.file("uitspraken.ttl", "# Gepseudonimiseerde uitspraken\n");
+    rechtspraak.file(".acl", "");
+
+    // Nieuws
+    const nieuws = root.folder("nieuws");
+    nieuws.file("schema.ttl", "# schema:NewsArticle + PROV-O\n");
+    nieuws.file("berichten.ttl", "# Gearchiveerde nieuwsberichten\n");
+    nieuws.file(".acl", "");
+
+    // Beleid
+    const beleid = root.folder("beleid").folder("pseudonimisering");
+    beleid.file("richtlijn.ttl", "# Anonimiseringsrichtlijn Rechtspraak + AVG\n");
+    beleid.file("validatie.shacl.ttl", "# SHACL regels tegen PII lekken\n");
+    beleid.file(".acl", "");
+
+    // Private Vault
+    const priv = root.folder("private").folder("pseudonym-vault");
+    priv.file("mapping.ttl", "# Lokale koppeltabel (strikt afgeschermd)\n");
+    priv.file(".acl", "# Geen publieke toegang\n");
+
+    // Gebruiker's actieve onderzoeksfragmenten en beelden
+    const userDocs = root.folder(" workbench-export");
+    const rawCombined = state.fragments.map(f => f.text).join("\n\n");
+    userDocs.file("onderzoek-dossier.md", rawCombined);
+
+    if (state.images.length > 0) {
+      const imgFolder = root.folder(" ingevoerde-beelden");
+      state.images.forEach((img, idx) => {
+        if (img.url.startsWith("data:image")) {
+          const base64Data = img.url.split(",")[1];
+          const ext = img.url.substring(img.url.indexOf("/") + 1, img.url.indexOf(";"));
+          imgFolder.file(`afbeelding_${idx + 1}_${img.titel.replace(/[^a-z0-9]/gi, '_')}.${ext}`, base64Data, {base64: true});
+        }
+      });
+    }
+
+    showToast("ZIP-archief wordt gegenereerd...");
+    const content = await zip.generateAsync({ type: "blob" });
+    const url = URL.createObjectURL(content);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "padmos-pod-mappenstructuur.zip";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("W3C POD mappenstructuur succesvol gedownload als ZIP!");
   });
 
   /* FRAGMENTEN WORKBENCH */
