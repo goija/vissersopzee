@@ -3,29 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Padmos Beheergroep — Onderzoeksstudio &amp; ZIP Export</title>
-  <!-- JSZip bibliotheek voor het inpakken van de mappenstructuur -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <title>Padmos Beheergroep — Document Onderzoek Studio (WCAG AAA, Zero-CDN)</title>
   <style>
+    /* =========================================================================
+       PADMOS BEHEERGROEP — DOCUMENT ONDERZOEK STUDIO (100% LOKAAL, ZERO-CDN)
+       WCAG AAA: Contrast > 7:1, 19px basislettertype, duidelijke focusringen
+       ========================================================================= */
     :root {
-      --bg-page: #FFFFFF;
+      --bg-page: #FAFAFA;
       --bg-card: #FFFFFF;
       --bg-subtle: #F0F2F5;
       --meekrab: #8B1515;
       --meekrab-dark: #5C0E0E;
+      --meekrab-soft: #FDF2F2;
       --text-main: #111315;
       --text-muted: #3D444D;
       --border: #59616A;
+      --border-light: #CBD5E1;
       --border-strong: #111315;
       --ok: #0D4A1F;
       --ok-bg: #D1FAE5;
+      --warn: #78350F;
+      --warn-bg: #FEF3C7;
+      --info: #1E3A8A;
+      --info-bg: #DBEAFE;
       --radius: 8px;
       --base-font: 19px;
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       font-size: var(--base-font);
@@ -35,150 +43,263 @@
       line-height: 1.65;
     }
 
-    body { margin: 0; padding: 0; overflow-x: hidden; }
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
 
-    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
       outline: 3px solid var(--text-main) !important;
       outline-offset: 3px !important;
     }
 
+    /* HEADER */
     header {
       background: var(--bg-card);
       border-bottom: 4px solid var(--meekrab);
-      padding: 1rem 1.25rem;
+      padding: 0.9rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
       position: sticky;
       top: 0;
       z-index: 50;
     }
 
-    .brand { display: flex; align-items: center; gap: 0.9rem; }
+    .brand { display: flex; align-items: center; gap: 0.85rem; }
     .brand-mark {
       width: 48px; height: 48px; border-radius: var(--radius);
       background: var(--meekrab); color: #FFFFFF;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 1.15rem; flex-shrink: 0;
+      font-weight: 900; font-size: 1.1rem; flex-shrink: 0;
     }
-    .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 800; color: var(--text-main); }
-    .brand p { margin: 0; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+    .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
+    .brand p { margin: 0; font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
 
+    .header-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+    }
+
+    /* NAVIGATIE */
     nav.main-nav {
       background: var(--bg-subtle);
       border-bottom: 2px solid var(--border);
-      padding: 0.75rem 1.25rem;
-      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      display: flex; flex-wrap: wrap; gap: 0.45rem;
+      align-items: center;
+      justify-content: space-between;
     }
 
+    .nav-group { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
     .nav-btn {
-      font-family: inherit; font-size: 0.92rem; font-weight: 700;
-      padding: 0.6rem 1rem; border-radius: var(--radius);
+      font-family: inherit; font-size: 0.88rem; font-weight: 700;
+      padding: 0.55rem 0.95rem; border-radius: var(--radius);
       border: 2px solid var(--border); background: #FFFFFF;
-      color: var(--text-main); cursor: pointer; min-height: 48px;
+      color: var(--text-main); cursor: pointer; min-height: 46px;
     }
     .nav-btn:hover { border-color: var(--meekrab); color: var(--meekrab); }
     .nav-btn.active { background: var(--meekrab); border-color: var(--meekrab); color: #FFFFFF; }
 
-    main { max-width: 1480px; margin: 0 auto; padding: 1.25rem; }
+    /* MAIN LAYOUT */
+    main { max-width: 1600px; margin: 0 auto; padding: 1.25rem; }
     .tab-section { display: none; }
     .tab-section.active { display: block; }
 
     .card {
-      background: var(--bg-card); border: 2px solid var(--border);
-      border-radius: var(--radius); margin-bottom: 1.25rem; overflow: hidden;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1.25rem;
+      overflow: hidden;
     }
+
     .card-header {
-      padding: 1rem 1.25rem; background: var(--bg-subtle);
+      padding: 0.85rem 1.15rem;
+      background: var(--bg-subtle);
       border-bottom: 2px solid var(--border);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
     }
-    .card-header h2 { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--text-main); }
-    .card-body { padding: 1.25rem; }
 
+    .card-header h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+    .card-body { padding: 1.15rem; }
+
+    /* KNOPPEN & FORMULIEREN */
     button, .btn {
-      font-family: inherit; font-size: 0.92rem; font-weight: 700;
-      padding: 0.6rem 1rem; border-radius: var(--radius);
+      font-family: inherit; font-size: 0.88rem; font-weight: 700;
+      padding: 0.55rem 0.95rem; border-radius: var(--radius);
       border: 2px solid var(--border-strong); background: #FFFFFF;
-      color: var(--text-main); cursor: pointer; min-height: 48px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      color: var(--text-main); cursor: pointer; min-height: 46px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
     }
-    button:hover { background: var(--bg-subtle); border-color: var(--meekrab); color: var(--meekrab); }
+    button:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--meekrab); color: var(--meekrab); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--meekrab); border-color: var(--meekrab); color: #FFFFFF; }
-    .btn-primary:hover { background: var(--meekrab-dark); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: var(--meekrab-dark); border-color: var(--meekrab-dark); color: #FFFFFF; }
     .btn-ok { background: var(--ok); border-color: var(--ok); color: #FFFFFF; }
-    .btn-ok:hover { background: #072B12; color: #FFFFFF; }
+    .btn-ok:hover:not(:disabled) { background: #072B12; border-color: #072B12; color: #FFFFFF; }
     .btn-dark { background: #111315; border-color: #111315; color: #FFFFFF; }
-    .btn-dark:hover { background: #2B3036; color: #FFFFFF; }
-    .btn-sm { font-size: 0.82rem; padding: 0.4rem 0.75rem; min-height: 40px; }
+    .btn-dark:hover:not(:disabled) { background: #2B3036; color: #FFFFFF; }
+    .btn-sm { font-size: 0.78rem; padding: 0.35rem 0.65rem; min-height: 38px; }
 
-    label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-main); }
-    input[type="file"], input[type="text"], input[type="url"], input[type="password"], textarea, select {
-      width: 100%; font-family: inherit; font-size: 0.95rem; font-weight: 600;
-      padding: 0.65rem 0.85rem; border: 2px solid var(--border-strong);
+    label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 0.3rem; }
+    input[type="file"], input[type="text"], input[type="search"], input[type="url"], select, textarea {
+      width: 100%; font-family: inherit; font-size: 0.9rem; font-weight: 500;
+      padding: 0.55rem 0.75rem; border: 2px solid var(--border-strong);
       border-radius: var(--radius); background: #FFFFFF; color: var(--text-main);
     }
-    textarea { min-height: 130px; resize: vertical; }
+    textarea { min-height: 110px; resize: vertical; }
 
     .badge {
-      display: inline-flex; align-items: center; padding: 0.25rem 0.75rem;
-      border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+      display: inline-flex; align-items: center; padding: 0.2rem 0.65rem;
+      border-radius: 999px; font-size: 0.76rem; font-weight: 800;
       border: 2px solid var(--border); background: var(--bg-subtle); color: var(--text-main);
     }
     .badge-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
-    .badge-meekrab { background: #FDE8E8; border-color: var(--meekrab); color: var(--meekrab); }
+    .badge-meekrab { background: var(--meekrab-soft); border-color: var(--meekrab); color: var(--meekrab); }
+    .badge-info { background: var(--info-bg); border-color: var(--info); color: var(--info); }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
-    @media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    /* SPLIT-VIEW STUDIO */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (min-width: 1050px) {
+      .split-layout { grid-template-columns: 1fr 1fr; }
+    }
+
+    .sticky-pane {
+      position: sticky;
+      top: 90px;
+    }
+
+    /* FRAGMENTEN WORKBENCH */
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+      padding: 0.75rem; background: var(--bg-subtle);
+      border: 2px solid var(--border-light); border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
 
     .fragment-box {
-      border: 2px solid var(--border); border-left: 6px solid var(--meekrab);
-      border-radius: var(--radius); background: #FFFFFF; padding: 1rem;
-      margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.6rem;
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--meekrab);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      padding: 0.9rem;
+      margin-bottom: 0.9rem;
+      display: flex; flex-direction: column; gap: 0.55rem;
     }
+
     .fragment-header {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.82rem; font-weight: 700; color: var(--text-muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; font-weight: 700; color: var(--text-muted);
     }
+
+    .fragment-meta {
+      display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
+    }
+
+    .fragment-meta select {
+      width: auto; padding: 0.25rem 0.5rem; font-size: 0.78rem; min-height: 36px;
+    }
+
+    /* RENDERED DOCUMENT VIEWER */
+    .doc-viewer {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      min-height: 520px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .doc-viewer h1 { font-size: 1.6rem; border-bottom: 3px solid var(--meekrab); padding-bottom: 0.35rem; margin-top: 0; }
+    .doc-viewer h2 { font-size: 1.3rem; color: var(--meekrab); margin-top: 1.4rem; }
+    .doc-viewer h3 { font-size: 1.1rem; margin-top: 1.1rem; }
+    .doc-viewer p { margin: 0.65rem 0; }
+    .doc-viewer blockquote {
+      margin: 0.9rem 0; padding: 0.6rem 1rem;
+      border-left: 5px solid var(--meekrab);
+      background: var(--bg-subtle); font-style: italic;
+    }
+    .doc-viewer pre {
+      background: #111315; color: #F9FAFB; padding: 0.9rem;
+      border-radius: var(--radius); overflow-x: auto; font-family: var(--font-mono); font-size: 0.82rem;
+    }
+    .doc-viewer code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      background: var(--bg-subtle); padding: 0.1rem 0.35rem; border-radius: 4px;
+    }
+    .doc-viewer pre code { background: transparent; padding: 0; }
+    .doc-viewer hr { border: 0; border-top: 2px solid var(--border-light); margin: 1.25rem 0; }
+    .doc-viewer figure {
+      margin: 1rem 0; padding: 0.75rem;
+      border: 2px solid var(--border-light); border-radius: var(--radius);
+      background: var(--bg-page); text-align: center;
+    }
+    .doc-viewer figure img { max-width: 100%; max-height: 420px; border-radius: 4px; }
+    .doc-viewer figcaption { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin-top: 0.45rem; }
+
     .hash-bar {
       background: #111315; color: #FDE68A; font-family: var(--font-mono);
-      font-size: 0.82rem; padding: 0.75rem 1rem; border-radius: var(--radius);
+      font-size: 0.78rem; padding: 0.65rem 0.9rem; border-radius: var(--radius);
       word-break: break-all; margin: 0.75rem 0; font-weight: 700;
     }
 
+    /* BEELDEN GRID */
     .image-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 1rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem;
     }
     .image-card {
       border: 2px solid var(--border); border-radius: var(--radius);
       background: #FFFFFF; overflow: hidden; display: flex; flex-direction: column;
     }
-    .image-card img { width: 100%; height: 160px; object-fit: cover; background: var(--bg-subtle); }
-    .image-card-body { padding: 0.85rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.88rem; font-weight: 600; }
+    .image-card img { width: 100%; height: 170px; object-fit: cover; background: var(--bg-subtle); }
+    .image-card-body { padding: 0.85rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.85rem; }
 
-    .viewport-img {
-      max-width: 100%; max-height: 380px; border-radius: var(--radius);
-      margin: 1rem 0; border: 2px solid var(--border);
+    /* INLINE BEVESTIGING & TOAST */
+    .inline-confirm {
+      display: none; padding: 0.85rem; background: #FEE2E2;
+      border: 2px solid var(--meekrab); border-radius: var(--radius);
+      margin-bottom: 1rem; font-size: 0.88rem; font-weight: 700; color: var(--meekrab-dark);
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
     }
+    .inline-confirm.visible { display: flex; }
 
     #toastBox {
       position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 100;
-      display: flex; flex-direction: column; gap: 0.75rem;
+      display: flex; flex-direction: column; gap: 0.6rem; max-width: 92vw;
     }
     .toast {
       background: #111315; color: #FFFFFF; border-left: 6px solid var(--meekrab);
-      padding: 1rem 1.25rem; border-radius: var(--radius); font-size: 0.92rem;
-      font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      padding: 0.85rem 1.15rem; border-radius: var(--radius); font-size: 0.88rem;
+      font-weight: 700; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
     }
 
+    /* PRINT-ONLY CONTAINER (STANDAARD VERBORGEN OP SCHERM) */
+    #printOnlyRoot { display: none; }
+
     @media print {
-      header, nav.main-nav, .card-header button, button, .btn, form, input, select, .nav-btn {
-        display: none !important;
+      header, nav.main-nav, main, #toastBox { display: none !important; }
+      #printOnlyRoot {
+        display: block !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+        line-height: 1.5 !important;
+        padding: 0 !important;
       }
-      .card { border: none !important; margin: 0 !important; box-shadow: none !important; }
-      body { background: #FFFFFF !important; color: #000000 !important; }
+      #printOnlyRoot h1 { font-size: 18pt; border-bottom: 2px solid #8B1515; padding-bottom: 4pt; }
+      #printOnlyRoot h2 { font-size: 14pt; color: #8B1515; page-break-after: avoid; }
+      #printOnlyRoot figure { page-break-inside: avoid; border: 1px solid #CCC; padding: 6pt; text-align: center; }
+      #printOnlyRoot img { max-width: 100%; max-height: 12cm; }
     }
   </style>
 </head>
@@ -188,221 +309,915 @@
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">PB</div>
     <div>
-      <h1>Padmos Beheergroep — Onderzoeksstudio &amp; ZIP Export</h1>
-      <p>Live Viewport &bull; Workbench &bull; W3C POD ZIP-archief &bull; JSON Back-up</p>
+      <h1>Padmos Beheergroep — Document Onderzoek Studio</h1>
+      <p>Split-View Editor &bull; Meerdere Viewers &bull; IndexedDB Kluis &bull; Zero-CDN ZIP</p>
     </div>
   </div>
-  <div>
-    <span class="badge badge-ok">WCAG AAA / ZIP &amp; POD Geïntegreerd</span>
+  <div class="header-controls">
+    <span class="badge badge-ok" id="storageBadge">IndexedDB Actief</span>
+    <span class="badge badge-meekrab">WCAG AAA</span>
+    <div style="display:flex; gap:0.25rem;" role="group" aria-label="Lettergrootte">
+      <button type="button" class="btn-sm" id="fontDec" aria-label="Kleiner lettertype">A-</button>
+      <button type="button" class="btn-sm" id="fontReset">19px</button>
+      <button type="button" class="btn-sm" id="fontInc" aria-label="Groter lettertype">A+</button>
+    </div>
   </div>
 </header>
 
 <nav class="main-nav" role="navigation" aria-label="Hoofdmenu">
-  <button type="button" class="nav-btn active" data-section="sec-viewport">1. Live Viewport &amp; Lezer</button>
-  <button type="button" class="nav-btn" data-section="sec-workbench">2. Fragmenten Workbench</button>
-  <button type="button" class="nav-btn" data-section="sec-convert">3. Export, ZIP &amp; Back-up</button>
-  <button type="button" class="nav-btn" data-section="sec-beelden">4. Online Opslag &amp; Beelden</button>
+  <div class="nav-group" role="tablist">
+    <button type="button" class="nav-btn active" data-section="sec-studio" role="tab" aria-selected="true">1. Split-View Studio (Editor + Viewer)</button>
+    <button type="button" class="nav-btn" data-section="sec-reader" role="tab" aria-selected="false">2. Volledige Document-Viewer</button>
+    <button type="button" class="nav-btn" data-section="sec-beelden" role="tab" aria-selected="false">3. Beelden &amp; Scans (<span id="navImgCount">0</span>)</button>
+    <button type="button" class="nav-btn" data-section="sec-source" role="tab" aria-selected="false">4. Bron, RDF/Turtle &amp; POD</button>
+    <button type="button" class="nav-btn" data-section="sec-export" role="tab" aria-selected="false">5. Export, ZIP &amp; Back-up</button>
+  </div>
+  <button type="button" class="btn-ok btn-sm" id="btnQuickPrint">Print / PDF (Alleen Inhoud)</button>
 </nav>
 
 <main role="main">
-  <!-- TAB 1: LIVE VIEWPORT & LEZER -->
-  <section id="sec-viewport" class="tab-section active" aria-labelledby="heading-viewport">
-    <div class="card">
-      <div class="card-header">
-        <h2 id="heading-viewport">Live Viewport — Volledige Document Lezer &amp; Zichtbare Beelden</h2>
-        <span class="badge badge-meekrab">Automatische Opslag</span>
-      </div>
-      <div class="card-body">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.75rem;">
-          <div>
-            <label for="fileInput">Laad lokaal bestand in:</label>
-            <input type="file" id="fileInput" accept=".txt,.md,.ttl,.json,.csv">
+  <!-- INLINE BEVESTIGING VOOR WISSEN -->
+  <div class="inline-confirm" id="clearConfirmBox" role="alert">
+    <span>Weet u zeker dat u alle opgeslagen fragmenten en afbeeldingen uit de lokale database wilt wissen?</span>
+    <div style="display:flex; gap:0.5rem;">
+      <button type="button" class="btn-primary btn-sm" id="btnConfirmClear">Ja, wis alles</button>
+      <button type="button" class="btn-sm" id="btnCancelClear">Annuleren</button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TAB 1: SPLIT-VIEW STUDIO (EDITOR LINKS + LIVE VIEWER RECHTS)
+       ===================================================================== -->
+  <section id="sec-studio" class="tab-section active" aria-labelledby="h-studio">
+    <div class="split-layout">
+      <!-- LINKERKOLOM: BESTAND INLEZEN + FRAGMENTEN EDITOR -->
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h2 id="h-studio">Bestanden Inlezen &amp; Pseudonimiseren</h2>
+            <span class="badge badge-info">.md, .txt, .ttl, .json, .csv</span>
           </div>
-          <button type="button" class="btn-dark" id="btnClearStorage">Wis Alle Opgeslagen Data</button>
+          <div class="card-body">
+            <div style="display:grid; grid-template-columns: 1fr; gap:0.75rem;">
+              <div>
+                <label for="fileInput">Lokaal bestand inlezen (wordt opgesplitst in bewerkbare vakken)</label>
+                <input type="file" id="fileInput" accept=".txt,.md,.ttl,.json,.csv" multiple>
+              </div>
+              <div style="display:grid; grid-template-columns: 2fr 1fr; gap:0.5rem; align-items:end;">
+                <div>
+                  <label for="redactTerms">Extra termen om zwart te lakken (kommagescheiden)</label>
+                  <input type="text" id="redactTerms" placeholder="bijv. naam, adres, woonplaats">
+                </div>
+                <button type="button" class="btn-dark" id="btnRedactAll">Zwart lakken</button>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="hash-bar" id="globalHashBar" role="status">SHA-256: Nog niet berekend</div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Fragmenten Workbench (<span id="fragmentCount">0</span>)</h2>
+            <button type="button" class="btn-ok btn-sm" id="btnAddFragment">+ Nieuw Vak</button>
+          </div>
+          <div class="card-body">
+            <div class="toolbar">
+              <input type="search" id="fragSearch" placeholder="Zoek in fragmenten..." style="flex:1; min-width:180px;" aria-label="Zoek in fragmenten">
+              <select id="fragTypeFilter" style="width:auto;" aria-label="Filter op categorie">
+                <option value="ALLE">Alle categorieën</option>
+                <option value="Hoofdstuk">Hoofdstuk</option>
+                <option value="Analyse">Analyse</option>
+                <option value="Broncitaat">Broncitaat</option>
+                <option value="Archiefstuk">Archiefstuk</option>
+                <option value="Afbeelding">Afbeelding</option>
+              </select>
+            </div>
+            <div id="fragmentContainer"></div>
+          </div>
+        </div>
+      </div>
 
-        <div id="liveViewport" style="background:var(--bg-subtle); border:2px solid var(--border); border-radius:var(--radius); padding:1.5rem; min-height:480px; max-height:700px; overflow-y:auto;" tabindex="0" aria-label="Leesvenster inhoud">
-          [Laden live invoer...]
+      <!-- RECHTERKOLOM: LIVE VIEWER -->
+      <div class="sticky-pane">
+        <div class="card">
+          <div class="card-header">
+            <h2>Live Document Viewer</h2>
+            <span class="badge badge-ok" id="wordCountBadge">0 woorden</span>
+          </div>
+          <div class="card-body">
+            <div class="hash-bar" id="globalHashBar" role="status">SHA-256: wordt berekend...</div>
+            <article id="splitViewer" class="doc-viewer" tabindex="0" aria-label="Live voorbeeld van het samengevoegde document"></article>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: FRAGMENTEN WORKBENCH -->
-  <section id="sec-workbench" class="tab-section" aria-labelledby="heading-workbench">
+  <!-- =====================================================================
+       TAB 2: VOLLEDIGE DOCUMENT-VIEWER (LEESMODUS)
+       ===================================================================== -->
+  <section id="sec-reader" class="tab-section" aria-labelledby="h-reader">
     <div class="card">
       <div class="card-header">
-        <h2 id="heading-workbench">Fragmenten Workbench &amp; Editor (<span id="fragmentCount">0</span>)</h2>
-        <button type="button" class="btn-sm btn-ok" id="btnAddFragment">+ Nieuw Tekstvak</button>
+        <h2 id="h-reader">Volledige Document-Viewer (Leesmodus)</h2>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn-primary btn-sm" id="btnReaderMd">Download .md</button>
+          <button type="button" class="btn-ok btn-sm" id="btnReaderPrint">Print / PDF</button>
+        </div>
       </div>
-      <div class="card-body" id="fragmentContainer" style="max-height: 700px; overflow-y: auto;">
-        <p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Geen fragmenten in workbench.</p>
+      <div class="card-body">
+        <article id="fullViewer" class="doc-viewer" style="max-height:none; max-width:920px; margin:0 auto;" tabindex="0"></article>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: EXPORT, ZIP & BACK-UP -->
-  <section id="sec-convert" class="tab-section" aria-labelledby="heading-convert">
+  <!-- =====================================================================
+       TAB 3: BEELDEN & SCANS (INDEXEDDB KLUIS)
+       ===================================================================== -->
+  <section id="sec-beelden" class="tab-section" aria-labelledby="h-beelden">
     <div class="card">
       <div class="card-header">
-        <h2 id="heading-convert">Multi-Format Export, W3C POD ZIP-archief &amp; Back-up</h2>
-        <span class="badge badge-meekrab">Volledig Beheer</span>
+        <h2>Beelden &amp; Archiefscans (Permanente IndexedDB Opslag)</h2>
+        <span class="badge badge-ok">Blijft bewaard na herladen</span>
       </div>
       <div class="card-body">
-        <p style="color:var(--text-muted); font-size:0.95rem; margin-top:0;">
-          Download de complete W3C POD mappenstructuur als gecomprimeerd ZIP-archief, of exporteer uw documenten naar Markdown, HTML, Word (.doc) en JSON.
-        </p>
-        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem; margin-bottom:1.5rem;">
-          <button type="button" class="btn-primary" id="dlZipPod" style="background:#0D4A1F; border-color:#0D4A1F;">Download W3C POD Mappenstructuur (.zip)</button>
-          <button type="button" class="btn-primary" id="dlMarkdown">Download als Markdown (.md)</button>
-          <button type="button" class="btn-primary" id="dlHtml">Download als HTML</button>
-          <button type="button" class="btn-dark" id="dlDocx">Download als Word (.doc)</button>
-          <button type="button" class="btn-ok" id="dlPdfPrint">Print / Opslaan als PDF</button>
-          <button type="button" class="btn-dark" id="dlShaSums">Download SHA256SUMS.txt</button>
-        </div>
-
-        <hr style="border:0; border-top:2px solid var(--border); margin:1.5rem 0;">
-
-        <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end;">
+        <form id="formAddImage" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:0.85rem; margin-bottom:1.25rem;">
           <div>
-            <button type="button" class="btn-ok" id="dlJsonBackup">Exporteer Volledige JSON Back-up</button>
-          </div>
-          <div style="flex:1; min-width:280px;">
-            <label for="importJsonFile">Importeer JSON Back-upbestand:</label>
-            <input type="file" id="importJsonFile" accept=".json">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 4: ONLINE OPSLAG & AFBEELDINGEN -->
-  <section id="sec-beelden" class="tab-section" aria-labelledby="heading-beelden">
-    <div class="card">
-      <div class="card-header">
-        <h2 id="heading-beelden">Online Opslag — Afbeeldingen &amp; Scans</h2>
-        <span class="badge badge-ok">Permanente Opslag</span>
-      </div>
-      <div class="card-body">
-        <form id="formAddImage" style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
-          <div>
-            <label for="imgTitle">Titel / Omschrijving</label>
-            <input type="text" id="imgTitle" placeholder="bijv. Historische Kaart Molenplaat" required>
+            <label for="imgTitle">Titel / Alt-tekst (WCAG AAA)</label>
+            <input type="text" id="imgTitle" placeholder="bijv. Kadastrale kaart Molenplaat 1896" required>
           </div>
           <div>
-            <label for="imgFile">Selecteer lokaal afbeeldingsbestand</label>
+            <label for="imgSource">Bronvermelding (optioneel)</label>
+            <input type="text" id="imgSource" placeholder="bijv. Zeeuws Archief, inv. nr. ...">
+          </div>
+          <div>
+            <label for="imgFile">Afbeeldingsbestand (JPG, PNG, WebP)</label>
             <input type="file" id="imgFile" accept="image/*" required>
           </div>
           <div style="grid-column: 1 / -1;">
-            <button type="submit" class="btn-primary">Upload &amp; Opslaan in Permanente Opslag</button>
+            <button type="submit" class="btn-primary">Opslaan in Lokale Kluis</button>
           </div>
         </form>
 
-        <h3 style="margin:1rem 0 0.5rem 0; font-size:1.1rem;">Opgeslagen Afbeeldingen (<span id="imageCount">0</span>)</h3>
+        <h3 style="margin:0.5rem 0;">Opgeslagen Beelden (<span id="imageCount">0</span>)</h3>
         <div class="image-grid" id="imageGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 4: BRONCODE, RDF/TURTLE & W3C SOLID POD STRUCTUUR
+       ===================================================================== -->
+  <section id="sec-source" class="tab-section" aria-labelledby="h-source">
+    <div class="split-layout">
+      <div class="card">
+        <div class="card-header">
+          <h2 id="h-source">Ruwe Markdown &amp; RDF/Turtle Viewer</h2>
+          <select id="sourceMode" style="width:auto;" aria-label="Kies bronformaat">
+            <option value="md">Ruwe Markdown (.md)</option>
+            <option value="ttl">W3C RDF / Turtle (.ttl)</option>
+            <option value="tree">pod-root/ Boomstructuur</option>
+          </select>
+        </div>
+        <div class="card-body">
+          <textarea id="sourceViewer" readonly style="min-height:460px; font-family:var(--font-mono); font-size:0.82rem;"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>W3C Solid POD Synchronisatie (PUT)</h2>
+          <span class="badge badge-info">Optioneel</span>
+        </div>
+        <div class="card-body">
+          <div style="display:grid; gap:0.85rem;">
+            <div>
+              <label for="podUri">POD Doel-URL (.ttl)</label>
+              <input type="url" id="podUri" value="https://pod.dezeekrant.nl/public/westerschelde-pipe/onderzoek-dossier.ttl">
+            </div>
+            <div>
+              <label for="podToken">Optionele Bearer / DPoP Access Token</label>
+              <input type="text" id="podToken" placeholder="Leeg laten bij openbare container">
+            </div>
+            <button type="button" class="btn-primary" id="btnSolidPut">Synchroniseer RDF/Turtle naar POD (PUT)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 5: EXPORT, ZERO-CDN ZIP & JSON BACK-UP
+       ===================================================================== -->
+  <section id="sec-export" class="tab-section" aria-labelledby="h-export">
+    <div class="card">
+      <div class="card-header">
+        <h2 id="h-export">Multi-Format Export &amp; Zero-CDN W3C POD ZIP</h2>
+        <span class="badge badge-ok">100% Offline in Browser</span>
+      </div>
+      <div class="card-body">
+        <p style="margin-top:0; color:var(--text-muted);">
+          Alle bestanden en de complete <code>pod-root/</code> ZIP-structuur worden volledig lokaal in uw browser gegenereerd zonder externe servers of CDN's.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin:1.25rem 0;">
+          <button type="button" class="btn-ok" id="dlZipPod">Download W3C POD Mappenstructuur (.zip)</button>
+          <button type="button" class="btn-primary" id="dlMarkdown">Download Markdown (.md)</button>
+          <button type="button" class="btn-primary" id="dlHtml">Download HTML (.html)</button>
+          <button type="button" class="btn-dark" id="dlDocx">Download Word (.doc)</button>
+          <button type="button" class="btn-dark" id="dlTtl">Download RDF/Turtle (.ttl)</button>
+          <button type="button" class="btn-dark" id="dlShaSums">Download SHA256SUMS.txt</button>
+        </div>
+
+        <hr style="border:0; border-top:2px solid var(--border-light); margin:1.5rem 0;">
+
+        <h3 style="margin-top:0;">JSON Back-up &amp; Herstel</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:1rem; align-items:flex-end;">
+          <button type="button" class="btn-ok" id="dlJsonBackup">Exporteer Volledige JSON Back-up</button>
+          <div style="flex:1; min-width:260px;">
+            <label for="importJsonFile">Importeer JSON Back-up (.json)</label>
+            <input type="file" id="importJsonFile" accept=".json">
+          </div>
+          <button type="button" class="btn-dark" id="btnRequestClear">Wis Lokale Database</button>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
+<!-- PRINT-ONLY ROOT (BEVAT UITSLUITEND DE SCHONE DOCUMENTINHOUD) -->
+<div id="printOnlyRoot" aria-hidden="true"></div>
 <div id="toastBox" aria-live="polite" aria-atomic="true"></div>
 
 <script>
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "padmos_pod_zip_studio_v14";
+  const DB_NAME = "PadmosOnderzoekStudioDB";
+  const DB_STORE = "studioState";
+  const LS_FALLBACK_KEY = "padmos_studio_fallback_v1";
 
-  const DEFAULT_DATA = {
+  const DEFAULT_STATE = {
     fragments: [
-      { id: "frag-1", text: "# Druk op vissers door liggelden: De discussie in Bergen op Zoom (1896-1907)" },
-      { id: "frag-2", text: "## Inleiding\nDe discussie tussen 1896 en 1907 staat niet op zichzelf, maar maakt deel uit van een bredere historische lijn waarin lokale heffingen en havenrechten een zware wissel trokken op de Nederlandse visserij." }
+      {
+        id: "frag-1",
+        type: "Hoofdstuk",
+        text: "# Druk op vissers door liggelden: Bergen op Zoom (1896–1907)"
+      },
+      {
+        id: "frag-2",
+        type: "Analyse",
+        text: "## Historische context\nDe discussie in Bergen op Zoom tussen 1896 en 1907 staat niet op zichzelf, maar maakt deel uit van een bredere historische lijn waarin lokale heffingen en havenrechten een zware wissel trokken op de Nederlandse visserij."
+      },
+      {
+        id: "frag-3",
+        type: "Archiefstuk",
+        text: "## W3C Solid POD Koppeling\n- `vis/dossiers.ttl`: Vaartuigen, percelen en tonnage (BRT/GT)\n- `bodem/klic-meldingen.ttl`: KLIC/IMKL en BRO-bodemprofielen\n- `rechtspraak/uitspraken.ttl`: ECLI-zaaknummers (gepseudonimiseerd)"
+      }
     ],
     images: []
   };
 
-  let state = loadState();
+  let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  let currentFontSize = 19;
+  let dbInstance = null;
 
-  function loadState() {
+  /* =========================================================================
+     1. INDEXEDDB PERMANENTE OPSLAG (MET LOCALSTORAGE FALLBACK)
+     ========================================================================= */
+  function openDB() {
+    return new Promise((resolve) => {
+      if (!window.indexedDB) { resolve(null); return; }
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(DB_STORE)) {
+          db.createObjectStore(DB_STORE);
+        }
+      };
+      req.onsuccess = (e) => resolve(e.target.result);
+      req.onerror = () => resolve(null);
+    });
+  }
+
+  async function loadState() {
+    dbInstance = await openDB();
+    if (dbInstance) {
+      return new Promise((resolve) => {
+        const tx = dbInstance.transaction(DB_STORE, "readonly");
+        const req = tx.objectStore(DB_STORE).get("main");
+        req.onsuccess = () => {
+          if (req.result && Array.isArray(req.result.fragments)) {
+            resolve(req.result);
+          } else {
+            resolve(JSON.parse(JSON.stringify(DEFAULT_STATE)));
+          }
+        };
+        req.onerror = () => resolve(JSON.parse(JSON.stringify(DEFAULT_STATE)));
+      });
+    }
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.fragments)) return parsed;
-      }
-    } catch(e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      const raw = localStorage.getItem(LS_FALLBACK_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
   }
 
   function saveState() {
+    if (dbInstance) {
+      try {
+        const tx = dbInstance.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).put(state, "main");
+        return;
+      } catch (e) {}
+    }
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch(e) {}
+      localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(state));
+    } catch (e) {
+      showToast("Opslaglimiet bereikt. Gebruik JSON Back-up om data veilig te stellen.");
+    }
   }
 
+  /* =========================================================================
+     2. HULPFUNCTIES, CRYPTO (SHA-256) & MARKDOWN PARSER
+     ========================================================================= */
   function showToast(msg) {
     const box = document.getElementById("toastBox");
     const el = document.createElement("div");
     el.className = "toast";
     el.textContent = msg;
     box.appendChild(el);
-    setTimeout(() => el.remove(), 4000);
+    setTimeout(() => el.remove(), 3800);
+  }
+
+  function escHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   async function sha256Hex(text) {
     const data = new TextEncoder().encode(String(text || ""));
-    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-    return Array.from(new Uint8Array(hashBuffer))
-      .map(b => b.toString(16).padStart(2, "0"))
-      .join("");
+    const buf = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
   }
 
-  /* NAVIGATIE */
-  document.querySelectorAll(".nav-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(btn.dataset.section).classList.add("active");
+  function renderMarkdownToHtml(md) {
+    const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+    let html = "";
+    let inList = false;
+    let inCode = false;
+
+    const inlineFormat = (txt) => {
+      let s = escHtml(txt);
+      // Afbeeldingen: ![alt](src)
+      s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
+        const safeSrc = src.startsWith("data:image/") || src.startsWith("https://") || src.startsWith("http://") ? src : "";
+        if (!safeSrc) return "";
+        return `<figure><img src="${safeSrc}" alt="${alt}"><figcaption>${alt || "Afbeelding"}</figcaption></figure>`;
+      });
+      // Links: [tekst](url)
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      // Inline code, vet, cursief
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      return s;
+    };
+
+    for (const line of lines) {
+      if (line.trim().startsWith("```")) {
+        if (inList) { html += "</ul>"; inList = false; }
+        html += inCode ? "</code></pre>" : "<pre><code>";
+        inCode = !inCode;
+        continue;
+      }
+      if (inCode) { html += escHtml(line) + "\n"; continue; }
+
+      const trimmed = line.trim();
+      if (!trimmed) {
+        if (inList) { html += "</ul>"; inList = false; }
+        continue;
+      }
+      if (/^---+$/.test(trimmed)) {
+        if (inList) { html += "</ul>"; inList = false; }
+        html += "<hr>";
+        continue;
+      }
+      if (trimmed.startsWith("### ")) {
+        if (inList) { html += "</ul>"; inList = false; }
+        html += `<h3>${inlineFormat(trimmed.slice(4))}</h3>`;
+        continue;
+      }
+      if (trimmed.startsWith("## ")) {
+        if (inList) { html += "</ul>"; inList = false; }
+        html += `<h2>${inlineFormat(trimmed.slice(3))}</h2>`;
+        continue;
+      }
+      if (trimmed.startsWith("# ")) {
+        if (inList) { html += "</ul>"; inList = false; }
+        html += `<h1>${inlineFormat(trimmed.slice(2))}</h1>`;
+        continue;
+      }
+      if (trimmed.startsWith("> ")) {
+        if (inList) { html += "</ul>"; inList = false; }
+        html += `<blockquote>${inlineFormat(trimmed.slice(2))}</blockquote>`;
+        continue;
+      }
+      if (/^[-*]\s+/.test(trimmed)) {
+        if (!inList) { html += "<ul>"; inList = true; }
+        html += `<li>${inlineFormat(trimmed.replace(/^[-*]\s+/, ""))}</li>`;
+        continue;
+      }
+      if (inList) { html += "</ul>"; inList = false; }
+      html += `<p>${inlineFormat(line)}</p>`;
+    }
+    if (inList) html += "</ul>";
+    if (inCode) html += "</code></pre>";
+    return html;
+  }
+
+  /* =========================================================================
+     3. ZERO-CDN PURE JAVASCRIPT ZIP BUILDER (STORE + CRC-32)
+     ========================================================================= */
+  const crcTable = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function buildZipBlob(files) {
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    for (const f of files) {
+      const nameBytes = enc.encode(f.path);
+      const dataBytes = f.bytes instanceof Uint8Array ? f.bytes : enc.encode(String(f.content || ""));
+      const crc = crc32(dataBytes);
+      const size = dataBytes.length;
+
+      // Local file header (30 bytes + name)
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true);
+      lh.setUint16(4, 20, true);
+      lh.setUint16(6, 0x0800, true); // UTF-8
+      lh.setUint16(8, 0, true);      // Store
+      lh.setUint32(14, crc, true);
+      lh.setUint32(18, size, true);
+      lh.setUint32(22, size, true);
+      lh.setUint16(26, nameBytes.length, true);
+      localParts.push(new Uint8Array(lh.buffer), nameBytes, dataBytes);
+
+      // Central directory header (46 bytes + name)
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true);
+      ch.setUint16(4, 20, true);
+      ch.setUint16(6, 20, true);
+      ch.setUint16(8, 0x0800, true);
+      ch.setUint16(10, 0, true);
+      ch.setUint32(16, crc, true);
+      ch.setUint32(20, size, true);
+      ch.setUint32(24, size, true);
+      ch.setUint16(28, nameBytes.length, true);
+      ch.setUint32(42, offset, true);
+      centralParts.push(new Uint8Array(ch.buffer), nameBytes);
+
+      offset += 30 + nameBytes.length + size;
+    }
+
+    const centralSize = centralParts.reduce((a, b) => a + b.length, 0);
+    const eocd = new DataView(new ArrayBuffer(22));
+    eocd.setUint32(0, 0x06054b50, true);
+    eocd.setUint16(8, files.length, true);
+    eocd.setUint16(10, files.length, true);
+    eocd.setUint32(12, centralSize, true);
+    eocd.setUint32(16, offset, true);
+
+    return new Blob([...localParts, ...centralParts, new Uint8Array(eocd.buffer)], { type: "application/zip" });
+  }
+
+  function dataUrlToUint8Array(dataUrl) {
+    const b64 = dataUrl.split(",")[1] || "";
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+
+  /* =========================================================================
+     4. NAVIGATIE & LETTERGROOTTE
+     ========================================================================= */
+  function switchTab(id) {
+    document.querySelectorAll(".nav-btn").forEach(b => {
+      const active = b.dataset.section === id;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
     });
+    document.querySelectorAll(".tab-section").forEach(s => {
+      s.classList.toggle("active", s.id === id);
+    });
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.section));
   });
 
-  /* WIS LOKALE OPSLAG */
-  document.getElementById("btnClearStorage").addEventListener("click", () => {
-    if (confirm("Weet u zeker dat u alle opgeslagen data wilt wissen?")) {
-      localStorage.removeItem(STORAGE_KEY);
-      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      renderFragments();
-      updateLiveViewport();
+  function applyFont() {
+    document.documentElement.style.setProperty("--base-font", currentFontSize + "px");
+    document.getElementById("fontReset").textContent = currentFontSize + "px";
+  }
+  document.getElementById("fontDec").addEventListener("click", () => { currentFontSize = Math.max(15, currentFontSize - 1); applyFont(); });
+  document.getElementById("fontReset").addEventListener("click", () => { currentFontSize = 19; applyFont(); });
+  document.getElementById("fontInc").addEventListener("click", () => { currentFontSize = Math.min(24, currentFontSize + 1); applyFont(); });
+
+  /* =========================================================================
+     5. WORKBENCH, PSEUDONIMISERING & VIEWERS
+     ========================================================================= */
+  function getCombinedMarkdown() {
+    return state.fragments.map(f => f.text).join("\n\n");
+  }
+
+  function buildTurtle(rawMd, hash) {
+    const now = new Date().toISOString();
+    const esc = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, " ");
+    return `@prefix dcterms: [http://purl.org/dc/terms/](http://purl.org/dc/terms/).\n@prefix prov: [http://www.w3.org/ns/prov#](http://www.w3.org/ns/prov#).\n@prefix xsd: [http://www.w3.org/2001/XMLSchema#](http://www.w3.org/2001/XMLSchema#).\n\n<#onderzoek-dossier>\n  a prov:Entity;\n  dcterms:title "Padmos Beheergroep — Onderzoeksdossier"@nl;\n  dcterms:modified "${now}"^^xsd:dateTime;\n  dcterms:identifier "sha256:${hash}";\n  dcterms:abstract "${esc(rawMd.slice(0, 800))}"@nl.\n`;
+  }
+
+  const POD_TREE = `pod-root/
+├── .acl
+├── profile/
+│   ├── card.ttl
+│   └── .acl
+├── settings/
+│   ├── publicTypeIndex.ttl
+│   └── privateTypeIndex.ttl
+├── milieu/ (schema.ttl, observaties.ttl, .acl)
+├── vis/ (schema.ttl, dossiers.ttl, .acl)
+├── bodem/ (schema.ttl, klic-meldingen.ttl, .acl)
+├── rechtspraak/ (schema.ttl, uitspraken.ttl, .acl)
+├── nieuws/ (schema.ttl, berichten.ttl, .acl)
+├── beleid/pseudonimisering/ (richtlijn.ttl, validatie.shacl.ttl, .acl)
+├── private/pseudonym-vault/ (mapping.ttl, .acl)
+├── workbench-export/onderzoek-dossier.md
+├── workbench-export/SHA256SUMS.txt
+└── ingevoerde-beelden/`;
+
+  async function updateAllViewers() {
+    const rawMd = getCombinedMarkdown();
+    const rendered = renderMarkdownToHtml(rawMd);
+    const hash = await sha256Hex(rawMd);
+    const words = rawMd.trim() ? rawMd.trim().split(/\s+/).length : 0;
+
+    document.getElementById("splitViewer").innerHTML = rendered || "<p><em>Nog geen inhoud.</em></p>";
+    document.getElementById("fullViewer").innerHTML = rendered || "<p><em>Nog geen inhoud.</em></p>";
+    document.getElementById("printOnlyRoot").innerHTML = rendered;
+    document.getElementById("globalHashBar").textContent = "SHA-256: " + hash;
+    document.getElementById("wordCountBadge").textContent = `${words} woorden`;
+
+    const mode = document.getElementById("sourceMode").value;
+    const sv = document.getElementById("sourceViewer");
+    if (mode === "md") sv.value = rawMd;
+    else if (mode === "ttl") sv.value = buildTurtle(rawMd, hash);
+    else sv.value = POD_TREE;
+  }
+
+  document.getElementById("sourceMode").addEventListener("change", updateAllViewers);
+
+  function renderFragments() {
+    const container = document.getElementById("fragmentContainer");
+    const q = document.getElementById("fragSearch").value.trim().toLowerCase();
+    const typeFilter = document.getElementById("fragTypeFilter").value;
+    document.getElementById("fragmentCount").textContent = state.fragments.length;
+
+    const visible = state.fragments.filter(f => {
+      const mType = typeFilter === "ALLE" || (f.type || "Analyse") === typeFilter;
+      const mQ = !q || f.text.toLowerCase().includes(q);
+      return mType && mQ;
+    });
+
+    if (visible.length === 0) {
+      container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:1.5rem 0;">Geen fragmenten gevonden.</p>`;
+      return;
+    }
+
+    container.innerHTML = visible.map((f) => {
+      const realIdx = state.fragments.findIndex(x => x.id === f.id);
+      const fType = f.type || "Analyse";
+      return `
+        <div class="fragment-box" data-id="${escHtml(f.id)}">
+          <div class="fragment-header">
+            <div class="fragment-meta">
+              <span><strong>Vak #${realIdx + 1}</strong></span>
+              <select class="frag-type" aria-label="Categorie vak ${realIdx + 1}">
+                ${["Hoofdstuk", "Analyse", "Broncitaat", "Archiefstuk", "Afbeelding"].map(opt =>
+                  `<option value="${opt}" ${opt === fType ? "selected" : ""}>${opt}</option>`
+                ).join("")}
+              </select>
+            </div>
+            <div style="display:flex; gap:0.3rem;">
+              <button type="button" class="btn-sm" data-action="up" ${realIdx === 0 ? "disabled" : ""} aria-label="Omhoog">&uarr;</button>
+              <button type="button" class="btn-sm" data-action="down" ${realIdx === state.fragments.length - 1 ? "disabled" : ""} aria-label="Omlaag">&darr;</button>
+              <button type="button" class="btn-sm" data-action="dup" aria-label="Dupliceer">Kopie</button>
+              <button type="button" class="btn-sm" data-action="del" style="color:var(--meekrab);" aria-label="Verwijder">&times;</button>
+            </div>
+          </div>
+          <textarea class="frag-text" rows="4" aria-label="Inhoud vak ${realIdx + 1}">${escHtml(f.text)}</textarea>
+        </div>
+      `;
+    }).join("");
+
+    container.querySelectorAll(".fragment-box").forEach(box => {
+      const id = box.dataset.id;
+      const ta = box.querySelector(".frag-text");
+      const sel = box.querySelector(".frag-type");
+
+      ta.addEventListener("input", () => {
+        const item = state.fragments.find(x => x.id === id);
+        if (item) { item.text = ta.value; saveState(); updateAllViewers(); }
+      });
+
+      sel.addEventListener("change", () => {
+        const item = state.fragments.find(x => x.id === id);
+        if (item) { item.type = sel.value; saveState(); }
+      });
+
+      box.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = state.fragments.findIndex(x => x.id === id);
+          if (idx === -1) return;
+          const act = btn.dataset.action;
+          if (act === "up" && idx > 0) {
+            [state.fragments[idx - 1], state.fragments[idx]] = [state.fragments[idx], state.fragments[idx - 1]];
+          } else if (act === "down" && idx < state.fragments.length - 1) {
+            [state.fragments[idx + 1], state.fragments[idx]] = [state.fragments[idx], state.fragments[idx + 1]];
+          } else if (act === "dup") {
+            state.fragments.splice(idx + 1, 0, { id: "frag-" + Date.now(), type: state.fragments[idx].type, text: state.fragments[idx].text });
+          } else if (act === "del") {
+            state.fragments.splice(idx, 1);
+          }
+          saveState();
+          renderFragments();
+          updateAllViewers();
+        });
+      });
+    });
+  }
+
+  document.getElementById("fragSearch").addEventListener("input", renderFragments);
+  document.getElementById("fragTypeFilter").addEventListener("change", renderFragments);
+
+  document.getElementById("btnAddFragment").addEventListener("click", () => {
+    state.fragments.push({ id: "frag-" + Date.now(), type: "Analyse", text: "## Nieuw fragment\n" });
+    saveState();
+    renderFragments();
+    updateAllViewers();
+    showToast("Nieuw tekstvak toegevoegd.");
+  });
+
+  // Meerdere bestanden inlezen
+  document.getElementById("fileInput").addEventListener("change", async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    let added = 0;
+    for (const file of files) {
+      const text = await file.text();
+      const parts = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+      parts.forEach((p, i) => {
+        state.fragments.push({
+          id: `frag-${Date.now()}-${added}-${i}`,
+          type: p.startsWith("#") ? "Hoofdstuk" : "Archiefstuk",
+          text: p
+        });
+        added++;
+      });
+    }
+    e.target.value = "";
+    saveState();
+    renderFragments();
+    updateAllViewers();
+    showToast(`${files.length} bestand(en) ingelezen (${added} fragmenten toegevoegd).`);
+  });
+
+  // Zwart lakken / Pseudonimiseren
+  document.getElementById("btnRedactAll").addEventListener("click", () => {
+    const extra = document.getElementById("redactTerms").value
+      .split(",").map(s => s.trim()).filter(Boolean);
+
+    state.fragments.forEach(f => {
+      let t = f.text;
+      t = t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[EMAIL_VERWIJDERD]");
+      t = t.replace(/(\+31|06|0[1-9][0-9])[\s-]?[0-9]{7,8}/g, "[TEL_VERWIJDERD]");
+      t = t.replace(/\b[1-9][0-9]{3}\s?[A-Za-z]{2}\b/g, "[POSTCODE_VERWIJDERD]");
+      extra.forEach(term => {
+        const re = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+        t = t.replace(re, "[GEPSEUDONIMISEERD]");
+      });
+      f.text = t;
+    });
+    saveState();
+    renderFragments();
+    updateAllViewers();
+    showToast("Alle fragmenten gepseudonimiseerd en zwart gelakt.");
+  });
+
+  /* =========================================================================
+     6. BEELDEN & SCANS (INDEXEDDB)
+     ========================================================================= */
+  function renderImages() {
+    const grid = document.getElementById("imageGrid");
+    document.getElementById("imageCount").textContent = state.images.length;
+    document.getElementById("navImgCount").textContent = state.images.length;
+
+    if (state.images.length === 0) {
+      grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center;">Nog geen beelden opgeslagen.</p>`;
+      return;
+    }
+
+    grid.innerHTML = state.images.map(img => `
+      <div class="image-card">
+        <img src="${img.url}" alt="${escHtml(img.titel)}">
+        <div class="image-card-body">
+          <strong>${escHtml(img.titel)}</strong>
+          ${img.bron ? `<span style="color:var(--text-muted); font-size:0.78rem;">Bron: ${escHtml(img.bron)}</span>` : ""}
+          <div style="display:flex; gap:0.4rem; margin-top:0.35rem;">
+            <button type="button" class="btn-sm btn-primary" data-insert-img="${escHtml(img.id)}">Voeg in Document</button>
+            <button type="button" class="btn-sm" data-del-img="${escHtml(img.id)}" style="color:var(--meekrab);" aria-label="Verwijder">&times;</button>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    grid.querySelectorAll("[data-insert-img]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const img = state.images.find(x => x.id === btn.dataset.insertImg);
+        if (!img) return;
+        const caption = img.bron ? `${img.titel} (Bron: ${img.bron})` : img.titel;
+        state.fragments.push({
+          id: "frag-" + Date.now(),
+          type: "Afbeelding",
+          text: `![${caption}](${img.url})`
+        });
+        saveState();
+        renderFragments();
+        updateAllViewers();
+        switchTab("sec-studio");
+        showToast(`Afbeelding '${img.titel}' ingevoegd in het document.`);
+      });
+    });
+
+    grid.querySelectorAll("[data-del-img]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.images = state.images.filter(x => x.id !== btn.dataset.delImg);
+        saveState();
+        renderImages();
+        showToast("Afbeelding verwijderd uit kluis.");
+      });
+    });
+  }
+
+  document.getElementById("formAddImage").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const titel = document.getElementById("imgTitle").value.trim();
+    const bron = document.getElementById("imgSource").value.trim();
+    const file = document.getElementById("imgFile").files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      state.images.push({ id: "img-" + Date.now(), titel, bron, url: ev.target.result });
+      saveState();
       renderImages();
-      showToast("Alle opgeslagen data is gewist en hersteld naar standaard.");
+      e.target.reset();
+      showToast("Afbeelding permanent opgeslagen in IndexedDB.");
+    };
+    reader.readAsDataURL(file);
+  });
+
+  /* =========================================================================
+     7. EXPORT, ZERO-CDN ZIP, SOLID PUT & BACK-UP
+     ========================================================================= */
+  function downloadBlob(filename, blob) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function downloadText(filename, text, type = "text/plain;charset=utf-8") {
+    downloadBlob(filename, new Blob([text], { type }));
+  }
+
+  document.getElementById("dlMarkdown").addEventListener("click", () => {
+    downloadText("onderzoek-dossier.md", getCombinedMarkdown(), "text/markdown;charset=utf-8");
+    showToast("Gedownload: onderzoek-dossier.md");
+  });
+  document.getElementById("btnReaderMd").addEventListener("click", () => document.getElementById("dlMarkdown").click());
+
+  document.getElementById("dlHtml").addEventListener("click", () => {
+    const html = `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><title>Padmos Onderzoeksdossier</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1.25rem;line-height:1.65;color:#111315;}h1{border-bottom:3px solid #8B1515;}h2{color:#8B1515;}figure{border:1px solid #CBD5E1;padding:0.75rem;text-align:center;}img{max-width:100%;}</style></head><body>${document.getElementById("printOnlyRoot").innerHTML}</body></html>`;
+    downloadText("onderzoek-dossier.html", html, "text/html;charset=utf-8");
+    showToast("Gedownload: onderzoek-dossier.html");
+  });
+
+  document.getElementById("dlDocx").addEventListener("click", () => {
+    const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='[http://www.w3.org/TR/REC-html40](http://www.w3.org/TR/REC-html40)'><head><meta charset='utf-8'><title>Padmos Onderzoeksdossier</title></head><body>${document.getElementById("printOnlyRoot").innerHTML}</body></html>`;
+    downloadText("onderzoek-dossier.doc", doc, "application/msword;charset=utf-8");
+    showToast("Gedownload: onderzoek-dossier.doc");
+  });
+
+  document.getElementById("dlTtl").addEventListener("click", async () => {
+    const md = getCombinedMarkdown();
+    const h = await sha256Hex(md);
+    downloadText("onderzoek-dossier.ttl", buildTurtle(md, h), "text/turtle;charset=utf-8");
+    showToast("Gedownload: onderzoek-dossier.ttl");
+  });
+
+  document.getElementById("dlShaSums").addEventListener("click", async () => {
+    const md = getCombinedMarkdown();
+    const h = await sha256Hex(md);
+    downloadText("SHA256SUMS.txt", `${h}  onderzoek-dossier.md\n`);
+    showToast("Gedownload: SHA256SUMS.txt");
+  });
+
+  // Zero-CDN ZIP-export van volledige pod-root/ structuur
+  document.getElementById("dlZipPod").addEventListener("click", async () => {
+    const md = getCombinedMarkdown();
+    const hash = await sha256Hex(md);
+    const ttl = buildTurtle(md, hash);
+
+    const files = [
+      { path: "pod-root/.acl", content: "@prefix acl: [http://www.w3.org/ns/auth/acl#](http://www.w3.org/ns/auth/acl#).\n<#owner> a acl:Authorization; acl:mode acl:Read, acl:Write, acl:Control.\n" },
+      { path: "pod-root/profile/card.ttl", content: "@prefix foaf: [http://xmlns.com/foaf/0.1/](http://xmlns.com/foaf/0.1/).\n<#me> a foaf:Person.\n" },
+      { path: "pod-root/profile/.acl", content: "@prefix acl: [http://www.w3.org/ns/auth/acl#](http://www.w3.org/ns/auth/acl#).\n<#public> a acl:Authorization; acl:mode acl:Read.\n" },
+      { path: "pod-root/settings/publicTypeIndex.ttl", content: "# Public Type Index\n" },
+      { path: "pod-root/settings/privateTypeIndex.ttl", content: "# Private Type Index\n" },
+      { path: "pod-root/milieu/schema.ttl", content: "# W3C SOSA/SSN Milieu-ontologie\n" },
+      { path: "pod-root/milieu/observaties.ttl", content: "# Water, stikstof, Natura 2000\n" },
+      { path: "pod-root/vis/schema.ttl", content: "# Visserij, vaartuigen, percelen, tonnage/BRT\n" },
+      { path: "pod-root/vis/dossiers.ttl", content: ttl },
+      { path: "pod-root/bodem/schema.ttl", content: "# Kadaster KLIC (IMKL), BRO, GeoSPARQL\n" },
+      { path: "pod-root/bodem/klic-meldingen.ttl", content: "# KLIC-meldingen\n" },
+      { path: "pod-root/rechtspraak/schema.ttl", content: "# ELI / ECLI ontologie\n" },
+      { path: "pod-root/rechtspraak/uitspraken.ttl", content: "# Gepseudonimiseerde uitspraken\n" },
+      { path: "pod-root/nieuws/schema.ttl", content: "# schema:NewsArticle + PROV-O\n" },
+      { path: "pod-root/nieuws/berichten.ttl", content: "# Gearchiveerde berichten\n" },
+      { path: "pod-root/beleid/pseudonimisering/richtlijn.ttl", content: "# Anonimiseringsrichtlijn Rechtspraak + AVG\n" },
+      { path: "pod-root/beleid/pseudonimisering/validatie.shacl.ttl", content: "# SHACL-validatieregels\n" },
+      { path: "pod-root/private/pseudonym-vault/mapping.ttl", content: "# Lokale koppeltabel (strikt afgeschermd)\n" },
+      { path: "pod-root/workbench-export/onderzoek-dossier.md", content: md },
+      { path: "pod-root/workbench-export/SHA256SUMS.txt", content: `${hash}  onderzoek-dossier.md\n` }
+    ];
+
+    state.images.forEach((img, i) => {
+      if (img.url.startsWith("data:image/")) {
+        const ext = img.url.slice(11, img.url.indexOf(";")) || "png";
+        const safeName = img.titel.replace(/[^a-z0-9_-]/gi, "_").slice(0, 40);
+        files.push({
+          path: `pod-root/ingevoerde-beelden/${i + 1}_${safeName}.${ext}`,
+          bytes: dataUrlToUint8Array(img.url)
+        });
+      }
+    });
+
+    const blob = buildZipBlob(files);
+    downloadBlob("padmos-pod-mappenstructuur.zip", blob);
+    showToast("W3C POD mappenstructuur (.zip) lokaal gegenereerd en gedownload.");
+  });
+
+  // Solid PUT
+  document.getElementById("btnSolidPut").addEventListener("click", async () => {
+    const url = document.getElementById("podUri").value.trim();
+    const token = document.getElementById("podToken").value.trim();
+    const md = getCombinedMarkdown();
+    const ttl = buildTurtle(md, await sha256Hex(md));
+    const headers = { "Content-Type": "text/turtle" };
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+    try {
+      const res = await fetch(url, { method: "PUT", headers, body: ttl });
+      showToast(res.ok ? `POD synchronisatie geslaagd (${res.status}).` : `POD gaf HTTP ${res.status}.`);
+    } catch (e) {
+      showToast("POD PUT geblokkeerd (CORS of offline).");
     }
   });
 
-  /* FILE UPLOAD */
-  document.getElementById("fileInput").addEventListener("change", (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const text = String(ev.target.result || "");
-      const parts = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-      state.fragments = parts.map((p, i) => ({ id: "frag-" + Date.now() + "-" + i, text: p }));
-      saveState();
-      renderFragments();
-      updateLiveViewport();
-      showToast(`Bestand '${file.name}' ingelezen en permanent opgeslagen.`);
-    };
-    reader.readAsText(file, "UTF-8");
-  });
-
-  /* JSON BACK-UP EXPORT & IMPORT */
+  // JSON Back-up & Import
   document.getElementById("dlJsonBackup").addEventListener("click", () => {
-    const jsonStr = JSON.stringify(state, null, 2);
-    downloadFile("padmos-onderzoek-pod-backup.json", jsonStr, "application/json;charset=utf-8");
-    showToast("Volledige JSON back-up gedownload.");
+    downloadText("padmos-studio-backup.json", JSON.stringify(state, null, 2), "application/json;charset=utf-8");
+    showToast("JSON back-up gedownload.");
   });
 
   document.getElementById("importJsonFile").addEventListener("change", (e) => {
@@ -413,328 +1228,52 @@
       try {
         const parsed = JSON.parse(String(ev.target.result || ""));
         if (parsed && Array.isArray(parsed.fragments)) {
-          state = parsed;
+          state = { fragments: parsed.fragments, images: Array.isArray(parsed.images) ? parsed.images : [] };
           saveState();
           renderFragments();
-          updateLiveViewport();
           renderImages();
-          showToast(`Back-up '${file.name}' succesvol geïmporteerd!`);
+          updateAllViewers();
+          showToast(`Back-up '${file.name}' hersteld.`);
         } else {
-          showToast("Fout: Ongeldig back-upformaat.");
+          showToast("Ongeldig JSON back-upformaat.");
         }
       } catch (err) {
-        showToast("Fout bij het lezen van het JSON-bestand.");
+        showToast("Fout bij het inlezen van het JSON-bestand.");
       }
     };
     reader.readAsText(file, "UTF-8");
   });
 
-  /* JSZIPPED POD EXPORT */
-  document.getElementById("dlZipPod").addEventListener("click", async () => {
-    if (typeof JSZip === 'undefined') {
-      showToast("Fout: JSZip bibliotheek kon niet worden geladen.");
-      return;
-    }
+  // Printen (alleen schone inhoud)
+  const triggerPrint = () => { window.print(); };
+  document.getElementById("btnQuickPrint").addEventListener("click", triggerPrint);
+  document.getElementById("btnReaderPrint").addEventListener("click", triggerPrint);
 
-    const zip = new JSZip();
-    const root = zip.folder("pod-root");
-
-    // Root ACL
-    root.file(".acl", "# Root Web Access Control\n@prefix acl: <http://www.w3.org/ns/auth/acl#>.\n<#owner>\n  a acl:Authorization;\n  acl:mode acl:Read, acl:Write, acl:Control.\n");
-
-    // Profile
-    const profile = root.folder("profile");
-    profile.file("card.ttl", "@prefix foaf: <http://xmlns.com/foaf/0.1/>.\n<#me> a foaf:Person.\n");
-    profile.file(".acl", "@prefix acl: <http://www.w3.org/ns/auth/acl#>.\n<#public>\n  a acl:Authorization;\n  acl:mode acl:Read.\n");
-
-    // Settings
-    const settings = root.folder("settings");
-    settings.file("publicTypeIndex.ttl", "# Public Type Index\n");
-    settings.file("privateTypeIndex.ttl", "# Private Type Index\n");
-
-    // Milieu
-    const milieu = root.folder("milieu");
-    milieu.file("schema.ttl", "# W3C SOSA/SSN Milieu ontologie\n");
-    milieu.file("observaties.ttl", "# Water, stikstof, Natura 2000 metingen\n");
-    milieu.file(".acl", "");
-
-    // Vis
-    const vis = root.folder("vis");
-    vis.file("schema.ttl", "# Visserij, vaartuigen, tonnage/BRT ontologie\n");
-    vis.file("dossiers.ttl", "# Gekoppelde vangst- en perceelrecords\n");
-    vis.file(".acl", "");
-
-    // Bodem
-    const bodem = root.folder("bodem");
-    bodem.file("schema.ttl", "# Kadaster KLIC / BRO ontologie\n");
-    bodem.file("klic-meldingen.ttl", "# Graafmeldingen en kabels/leidingen\n");
-    bodem.file(".acl", "");
-
-    // Rechtspraak
-    const rechtspraak = root.folder("rechtspraak");
-    rechtspraak.file("schema.ttl", "# ELI / ECLI ontologie\n");
-    rechtspraak.file("uitspraken.ttl", "# Gepseudonimiseerde uitspraken\n");
-    rechtspraak.file(".acl", "");
-
-    // Nieuws
-    const nieuws = root.folder("nieuws");
-    nieuws.file("schema.ttl", "# schema:NewsArticle + PROV-O\n");
-    nieuws.file("berichten.ttl", "# Gearchiveerde nieuwsberichten\n");
-    nieuws.file(".acl", "");
-
-    // Beleid
-    const beleid = root.folder("beleid").folder("pseudonimisering");
-    beleid.file("richtlijn.ttl", "# Anonimiseringsrichtlijn Rechtspraak + AVG\n");
-    beleid.file("validatie.shacl.ttl", "# SHACL regels tegen PII lekken\n");
-    beleid.file(".acl", "");
-
-    // Private Vault
-    const priv = root.folder("private").folder("pseudonym-vault");
-    priv.file("mapping.ttl", "# Lokale koppeltabel (strikt afgeschermd)\n");
-    priv.file(".acl", "# Geen publieke toegang\n");
-
-    // Gebruiker's actieve onderzoeksfragmenten en beelden
-    const userDocs = root.folder(" workbench-export");
-    const rawCombined = state.fragments.map(f => f.text).join("\n\n");
-    userDocs.file("onderzoek-dossier.md", rawCombined);
-
-    if (state.images.length > 0) {
-      const imgFolder = root.folder(" ingevoerde-beelden");
-      state.images.forEach((img, idx) => {
-        if (img.url.startsWith("data:image")) {
-          const base64Data = img.url.split(",")[1];
-          const ext = img.url.substring(img.url.indexOf("/") + 1, img.url.indexOf(";"));
-          imgFolder.file(`afbeelding_${idx + 1}_${img.titel.replace(/[^a-z0-9]/gi, '_')}.${ext}`, base64Data, {base64: true});
-        }
-      });
-    }
-
-    showToast("ZIP-archief wordt gegenereerd...");
-    const content = await zip.generateAsync({ type: "blob" });
-    const url = URL.createObjectURL(content);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "padmos-pod-mappenstructuur.zip";
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast("W3C POD mappenstructuur succesvol gedownload als ZIP!");
+  // Inline bevestiging wissen (zonder confirm())
+  const clearBox = document.getElementById("clearConfirmBox");
+  document.getElementById("btnRequestClear").addEventListener("click", () => {
+    clearBox.classList.add("visible");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
-
-  /* FRAGMENTEN WORKBENCH */
-  function renderFragments() {
-    const container = document.getElementById("fragmentContainer");
-    document.getElementById("fragmentCount").textContent = state.fragments.length;
-
-    if (state.fragments.length === 0) {
-      container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Geen fragmenten in workbench.</p>`;
-      return;
-    }
-
-    container.innerHTML = state.fragments.map((f, idx) => `
-      <div class="fragment-box" data-id="${f.id}">
-        <div class="fragment-header">
-          <span><strong>Tekstvak #${idx + 1}</strong></span>
-          <div style="display:flex; gap:0.4rem;">
-            <button type="button" class="btn-sm" data-action="up" ${idx === 0 ? 'disabled' : ''} aria-label="Verplaats omhoog">&uarr;</button>
-            <button type="button" class="btn-sm" data-action="down" ${idx === state.fragments.length - 1 ? 'disabled' : ''} aria-label="Verplaats omlaag">&darr;</button>
-            <button type="button" class="btn-sm" data-action="delete" style="color:var(--meekrab);" aria-label="Verwijder vak">&times;</button>
-          </div>
-        </div>
-        <textarea class="fragment-input" rows="3" aria-label="Tekstvak ${idx + 1}">${f.text}</textarea>
-      </div>
-    `).join("");
-
-    container.querySelectorAll(".fragment-box").forEach(box => {
-      const id = box.dataset.id;
-      const ta = box.querySelector("textarea");
-      ta.addEventListener("input", () => {
-        const item = state.fragments.find(x => x.id === id);
-        if (item) {
-          item.text = ta.value;
-          saveState();
-          updateLiveViewport();
-        }
-      });
-
-      box.querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const action = btn.dataset.action;
-          const index = state.fragments.findIndex(x => x.id === id);
-          if (index === -1) return;
-
-          if (action === "up" && index > 0) {
-            const tmp = state.fragments[index];
-            state.fragments[index] = state.fragments[index - 1];
-            state.fragments[index - 1] = tmp;
-          } else if (action === "down" && index < state.fragments.length - 1) {
-            const tmp = state.fragments[index];
-            state.fragments[index] = state.fragments[index + 1];
-            state.fragments[index + 1] = tmp;
-          } else if (action === "delete") {
-            state.fragments.splice(index, 1);
-          }
-          saveState();
-          renderFragments();
-          updateLiveViewport();
-        });
-      });
-    });
-  }
-
-  document.getElementById("btnAddFragment").addEventListener("click", () => {
-    state.fragments.push({ id: "frag-" + Date.now(), text: "Nieuw onderzoeksfragment..." });
+  document.getElementById("btnCancelClear").addEventListener("click", () => clearBox.classList.remove("visible"));
+  document.getElementById("btnConfirmClear").addEventListener("click", () => {
+    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
     saveState();
+    clearBox.classList.remove("visible");
     renderFragments();
-    updateLiveViewport();
-    showToast("Nieuw tekstvak toegevoegd en opgeslagen.");
-  });
-
-  async function updateLiveViewport() {
-    const viewport = document.getElementById("liveViewport");
-    let htmlContent = "";
-    state.fragments.forEach((f) => {
-      htmlContent += `<div style="margin-bottom: 1.25rem;"><p style="white-space: pre-wrap; margin:0;">${escapeHtml(f.text)}</p></div>`;
-    });
-
-    if (state.images.length > 0) {
-      htmlContent += `<hr style="margin: 2rem 0; border:0; border-top:2px solid var(--border);"><h3>Ingevoerde Beelden &amp; Scans:</h3><div style="display:flex; flex-wrap:wrap; gap:1.25rem;">`;
-      state.images.forEach(img => {
-        htmlContent += `<div style="text-align:center;"><img src="${img.url}" alt="${escapeHtml(img.titel)}" class="viewport-img"><br><small style="color:var(--text-muted); font-weight:700;">${escapeHtml(img.titel)}</small></div>`;
-      });
-      htmlContent += `</div>`;
-    }
-
-    viewport.innerHTML = htmlContent;
-
-    const rawCombined = state.fragments.map(f => f.text).join("\n\n") + "\n\n" + state.images.map(img => `![${img.titel}](${img.url})`).join("\n");
-    const hash = await sha256Hex(rawCombined);
-    document.getElementById("globalHashBar").textContent = "SHA-256: " + hash;
-  }
-
-  function escapeHtml(text) {
-    return String(text || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-
-  /* DOWNLOADERS */
-  function downloadFile(filename, content, type = "text/plain;charset=utf-8") {
-    const blob = new Blob([content], { type });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  document.getElementById("dlMarkdown").addEventListener("click", () => {
-    const rawCombined = state.fragments.map(f => f.text).join("\n\n") + "\n\n" + state.images.map(img => `![${img.titel}](${img.url})`).join("\n");
-    downloadFile("onderzoek-dossier.md", rawCombined, "text/markdown;charset=utf-8");
-    showToast("Gedownload als Markdown (.md).");
-  });
-
-  document.getElementById("dlHtml").addEventListener("click", () => {
-    const htmlFull = `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><title>Padmos Onderzoeksdossier</title></head><body style="font-family:sans-serif; padding:2rem; line-height:1.6; color:#111315;">${document.getElementById("liveViewport").innerHTML}</body></html>`;
-    downloadFile("onderzoek-dossier.html", htmlFull, "text/html;charset=utf-8");
-    showToast("Gedownload als HTML-document.");
-  });
-
-  document.getElementById("dlDocx").addEventListener("click", () => {
-    const docContent = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Document</title></head><body style="color:#111315;">${document.getElementById("liveViewport").innerHTML}</body></html>`;
-    downloadFile("onderzoek-dossier.doc", docContent, "application/msword;charset=utf-8");
-    showToast("Gedownload als Word (.doc).");
-  });
-
-  document.getElementById("dlPdfPrint").addEventListener("click", () => {
-    window.print();
-    showToast("Printdialoog geopend — kies 'Opslaan als PDF'.");
-  });
-
-  document.getElementById("dlShaSums").addEventListener("click", async () => {
-    const rawCombined = state.fragments.map(f => f.text).join("\n\n");
-    const h = await sha256Hex(rawCombined);
-    downloadFile("SHA256SUMS.txt", `${h}  onderzoek-dossier.md\n`, "text/plain;charset=utf-8");
-    showToast("SHA256SUMS.txt gedownload.");
-  });
-
-  /* ONLINE OPSLAG & AFBEELDINGEN */
-  function renderImages() {
-    const grid = document.getElementById("imageGrid");
-    document.getElementById("imageCount").textContent = state.images.length;
-
-    if (state.images.length === 0) {
-      grid.innerHTML = `<p style="color:var(--text-muted); grid-column: 1/-1; text-align:center;">Geen afbeeldingen in online opslag.</p>`;
-      return;
-    }
-
-    grid.innerHTML = state.images.map(img => `
-      <div class="image-card">
-        <img src="${img.url}" alt="${escapeHtml(img.titel)}">
-        <div class="image-card-body">
-          <strong>${escapeHtml(img.titel)}</strong>
-          <div style="display:flex; gap:0.5rem; margin-top:0.4rem;">
-            <button type="button" class="btn-sm" data-insert-frag="${img.id}">Voeg toe in Workbench</button>
-            <button type="button" class="btn-sm" data-del-img="${img.id}" style="color:var(--meekrab);" aria-label="Verwijder afbeelding">&times;</button>
-          </div>
-        </div>
-      </div>
-    `).join("");
-
-    grid.querySelectorAll("[data-insert-frag]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const img = state.images.find(x => x.id === btn.dataset.insertFrag);
-        if (img) {
-          state.fragments.push({
-            id: "frag-" + Date.now(),
-            text: `![${img.titel}](${img.url})`
-          });
-          saveState();
-          renderFragments();
-          updateLiveViewport();
-          showToast(`Afbeelding '${img.titel}' toegevoegd in workbench!`);
-          document.querySelector('[data-section="sec-viewport"]').click();
-        }
-      });
-    });
-
-    grid.querySelectorAll("[data-del-img]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.images = state.images.filter(x => x.id !== btn.dataset.delImg);
-        saveState();
-        renderImages();
-        updateLiveViewport();
-        showToast("Afbeelding verwijderd.");
-      });
-    });
-  }
-
-  document.getElementById("formAddImage").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const title = document.getElementById("imgTitle").value.trim();
-    const fileInputImg = document.getElementById("imgFile");
-    const file = fileInputImg.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      state.images.push({
-        id: "img-" + Date.now(),
-        titel: title,
-        url: ev.target.result
-      });
-      saveState();
-      renderImages();
-      updateLiveViewport();
-      e.target.reset();
-      showToast("Afbeelding permanent opgeslagen en direct zichtbaar in Live Viewport.");
-    };
-    reader.readAsDataURL(file);
+    renderImages();
+    updateAllViewers();
+    showToast("Lokale database gewist en hersteld naar standaard.");
   });
 
   /* INIT */
   window.addEventListener("load", async () => {
+    applyFont();
+    state = await loadState();
+    if (!dbInstance) document.getElementById("storageBadge").textContent = "localStorage Actief";
     renderFragments();
-    await updateLiveViewport();
     renderImages();
+    await updateAllViewers();
   });
 })();
 </script>
