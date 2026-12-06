@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Padmos Beheergroep — Robuuste Onderzoeksstudio &amp; Back-up</title>
+  <title>Padmos Beheergroep — Robuuste Onderzoeksstudio &amp; W3C POD Structuur</title>
   <style>
     :root {
       --bg-page: #FFFFFF;
@@ -186,12 +186,12 @@
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">PB</div>
     <div>
-      <h1>Padmos Beheergroep — Onderzoeksstudio &amp; Back-up</h1>
-      <p>Live Viewport &bull; Workbench &bull; JSON Back-up/Import &bull; Multi-Format Export</p>
+      <h1>Padmos Beheergroep — Onderzoeksstudio &amp; W3C POD</h1>
+      <p>Live Viewport &bull; Workbench &bull; W3C Pod-Structuur &bull; JSON Back-up</p>
     </div>
   </div>
   <div>
-    <span class="badge badge-ok">WCAG AAA / JSON Back-up</span>
+    <span class="badge badge-ok">WCAG AAA / POD Geïmporteerd</span>
   </div>
 </header>
 
@@ -207,7 +207,7 @@
   <section id="sec-viewport" class="tab-section active" aria-labelledby="heading-viewport">
     <div class="card">
       <div class="card-header">
-        <h2 id="heading-viewport">Live Viewport — Volledige Document Lezer &amp; Zichtbare Beelden</h2>
+        <h2 id="heading-viewport">Live Viewport — Volledige Document Lezer &amp; W3C POD Integratie</h2>
         <span class="badge badge-meekrab">Automatische Opslag</span>
       </div>
       <div class="card-body">
@@ -310,12 +310,14 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "padmos_robuust_backup_studio_v12";
+  const STORAGE_KEY = "padmos_pod_studio_v13";
 
+  // Geïmporteerde W3C POD structuur geïntegreerd in de standaard onderzoeksdata
   const DEFAULT_DATA = {
     fragments: [
       { id: "frag-1", text: "# Druk op vissers door liggelden: De discussie in Bergen op Zoom (1896-1907)" },
-      { id: "frag-2", text: "## Inleiding\nOnderzoek naar de economische lasten en de juridische implicaties voor de visserijvloot in de regio." }
+      { id: "frag-2", text: "## Inleiding\nDe discussie tussen 1896 en 1907 staat niet op zichzelf, maar maakt deel uit van een bredere historische lijn waarin lokale heffingen en havenrechten een zware wissel trokken op de Nederlandse visserij." },
+      { id: "frag-3", text: "## W3C Solid POD Structuur & Ontologieën\n- `pod-root/vis/schema.ttl`: Visserij, vaartuigen, percelen en tonnage (BRT).\n- `pod-root/milieu/observaties.ttl`: Water, stikstof, Natura 2000 en emissies.\n- `pod-root/bodem/klic-meldingen.ttl`: Kadaster KLIC (IMKL) en BRO-bodemprofielen.\n- `pod-root/rechtspraak/uitspraken.ttl`: ECLI-zaaknummers en gepseudonimiseerde uitspraken.\n- `pod-root/beleid/pseudonimisering/validatie.shacl.ttl`: SHACL-regels tegen PII-lekken." }
     ],
     images: []
   };
@@ -374,7 +376,7 @@
       renderFragments();
       updateLiveViewport();
       renderImages();
-      showToast("Alle opgeslagen data is gewist en hersteld naar standaard.");
+      showToast("Alle opgeslagen data is gewist en hersteld naar standaard POD-structuur.");
     }
   });
 
@@ -398,7 +400,7 @@
   /* JSON BACK-UP EXPORT & IMPORT */
   document.getElementById("dlJsonBackup").addEventListener("click", () => {
     const jsonStr = JSON.stringify(state, null, 2);
-    downloadFile("padmos-onderzoek-backup.json", jsonStr, "application/json;charset=utf-8");
+    downloadFile("padmos-onderzoek-pod-backup.json", jsonStr, "application/json;charset=utf-8");
     showToast("Volledige JSON back-up gedownload.");
   });
 
