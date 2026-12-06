@@ -2,9 +2,12 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Padmos Beheergroep — Document Onderzoek Studio (Mappen, Dossiers &amp; Beelden)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>Padmos Beheergroep — Touch Onderzoek &amp; WebRTC Scanner Studio</title>
   <style>
+    /* =========================================================================
+       PADMOS BEHEERGROEP — TOUCH STUDIO & WEBRTC SCANNER (ZERO-CDN, WCAG AAA)
+       ========================================================================= */
     :root {
       --bg-page: #FAFAFA;
       --bg-card: #FFFFFF;
@@ -19,10 +22,13 @@
       --border-strong: #111315;
       --ok: #0D4A1F;
       --ok-bg: #D1FAE5;
+      --warn: #78350F;
+      --warn-bg: #FEF3C7;
       --info: #1E3A8A;
       --info-bg: #DBEAFE;
-      --radius: 8px;
+      --radius: 10px;
       --base-font: 19px;
+      --touch-min: 50px;
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -34,7 +40,8 @@
       background: var(--bg-page);
       color: var(--text-main);
       font-family: var(--font-sans);
-      line-height: 1.65;
+      line-height: 1.6;
+      touch-action: manipulation;
     }
 
     body { margin: 0; padding: 0; overflow-x: hidden; }
@@ -44,140 +51,58 @@
       outline-offset: 3px !important;
     }
 
+    /* HEADER */
     header {
       background: var(--bg-card);
       border-bottom: 4px solid var(--meekrab);
-      padding: 0.85rem 1.25rem;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem;
-      position: sticky; top: 0; z-index: 50;
+      padding: 0.85rem 1.15rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+      position: sticky; top: 0; z-index: 60;
     }
 
-    .brand { display: flex; align-items: center; gap: 0.85rem; }
+    .brand { display: flex; align-items: center; gap: 0.8rem; }
     .brand-mark {
-      width: 48px; height: 48px; border-radius: var(--radius);
+      width: 50px; height: 50px; border-radius: var(--radius);
       background: var(--meekrab); color: #FFFFFF;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 1.1rem; flex-shrink: 0;
+      font-weight: 900; font-size: 1.15rem; flex-shrink: 0;
     }
-    .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
-    .brand p { margin: 0; font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+    .brand h1 { margin: 0; font-size: 1.18rem; font-weight: 800; line-height: 1.2; }
+    .brand p { margin: 0; font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
 
-    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
 
+    /* TOUCH NAVIGATIE */
     nav.main-nav {
       background: var(--bg-subtle);
       border-bottom: 2px solid var(--border);
-      padding: 0.6rem 1.25rem;
-      display: flex; flex-wrap: wrap; gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
       align-items: center; justify-content: space-between;
     }
 
-    .nav-group { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .nav-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
     .nav-btn {
-      font-family: inherit; font-size: 0.88rem; font-weight: 700;
-      padding: 0.5rem 0.9rem; border-radius: var(--radius);
+      font-family: inherit; font-size: 0.9rem; font-weight: 700;
+      padding: 0.6rem 1.05rem; border-radius: var(--radius);
       border: 2px solid var(--border); background: #FFFFFF;
-      color: var(--text-main); cursor: pointer; min-height: 46px;
+      color: var(--text-main); cursor: pointer; min-height: var(--touch-min);
     }
     .nav-btn:hover { border-color: var(--meekrab); color: var(--meekrab); }
     .nav-btn.active { background: var(--meekrab); border-color: var(--meekrab); color: #FFFFFF; }
 
-    /* HOOFDLAYOUT MET MAPPEN-ZIJBAR */
-    .app-shell {
-      max-width: 1720px;
-      margin: 0 auto;
-      padding: 1.15rem;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.15rem;
-      align-items: start;
-    }
-    @media (min-width: 1120px) {
-      .app-shell { grid-template-columns: 330px 1fr; }
-    }
-
-    aside.sidebar {
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .sidebar-header {
-      padding: 0.8rem 1rem;
-      background: var(--bg-subtle);
-      border-bottom: 2px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
-    }
-    .sidebar-header h2 { margin: 0; font-size: 1rem; font-weight: 800; }
-
-    .sidebar-body { padding: 0.85rem; }
-
-    .folder-block {
-      border: 2px solid var(--border-light);
-      border-radius: var(--radius);
-      margin-bottom: 0.75rem;
-      background: var(--bg-page);
-      overflow: hidden;
-    }
-
-    .folder-head {
-      padding: 0.55rem 0.7rem;
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border-light);
-      display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;
-      font-size: 0.86rem; font-weight: 800;
-    }
-
-    .folder-docs { list-style: none; margin: 0; padding: 0.35rem; }
-
-    .doc-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.35rem;
-      padding: 0.35rem 0.5rem;
-      border-radius: 6px;
-      margin-bottom: 0.25rem;
-    }
-    .doc-row.active {
-      background: var(--meekrab-soft);
-      border: 2px solid var(--meekrab);
-    }
-
-    .doc-select-btn {
-      flex: 1; text-align: left; justify-content: flex-start;
-      border: none; background: transparent; padding: 0.2rem 0.3rem;
-      min-height: 36px; font-size: 0.84rem; font-weight: 700;
-      color: var(--text-main);
-    }
-    .doc-select-btn:hover { background: transparent; color: var(--meekrab); }
-
-    .tab-section { display: none; }
-    .tab-section.active { display: block; }
-
-    .card {
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 1.15rem;
-      overflow: hidden;
-    }
-    .card-header {
-      padding: 0.85rem 1.1rem;
-      background: var(--bg-subtle);
-      border-bottom: 2px solid var(--border);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
-    }
-    .card-header h2 { margin: 0; font-size: 1.05rem; font-weight: 800; }
-    .card-body { padding: 1.1rem; }
-
+    /* KNOPPEN & FORMULIEREN (TOUCH-OPTIMALISATIE) */
     button, .btn {
-      font-family: inherit; font-size: 0.86rem; font-weight: 700;
-      padding: 0.5rem 0.9rem; border-radius: var(--radius);
+      font-family: inherit; font-size: 0.88rem; font-weight: 700;
+      padding: 0.55rem 0.95rem; border-radius: var(--radius);
       border: 2px solid var(--border-strong); background: #FFFFFF;
-      color: var(--text-main); cursor: pointer; min-height: 44px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      color: var(--text-main); cursor: pointer; min-height: var(--touch-min);
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      user-select: none;
     }
     button:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--meekrab); color: var(--meekrab); }
+    button:active:not(:disabled) { transform: scale(0.98); }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--meekrab); border-color: var(--meekrab); color: #FFFFFF; }
     .btn-primary:hover:not(:disabled) { background: var(--meekrab-dark); border-color: var(--meekrab-dark); color: #FFFFFF; }
@@ -185,113 +110,193 @@
     .btn-ok:hover:not(:disabled) { background: #072B12; border-color: #072B12; color: #FFFFFF; }
     .btn-dark { background: #111315; border-color: #111315; color: #FFFFFF; }
     .btn-dark:hover:not(:disabled) { background: #2B3036; color: #FFFFFF; }
-    .btn-sm { font-size: 0.76rem; padding: 0.3rem 0.55rem; min-height: 36px; }
-    .btn-danger { border-color: var(--meekrab); color: var(--meekrab); background: #FFFFFF; }
-    .btn-danger:hover:not(:disabled) { background: var(--meekrab); color: #FFFFFF; }
+    .btn-sm { font-size: 0.8rem; padding: 0.4rem 0.7rem; min-height: 44px; }
 
-    label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.25rem; }
-    input[type="file"], input[type="text"], input[type="search"], input[type="url"], select, textarea {
-      width: 100%; font-family: inherit; font-size: 0.88rem; font-weight: 500;
-      padding: 0.5rem 0.7rem; border: 2px solid var(--border-strong);
+    label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 0.3rem; }
+    input[type="file"], input[type="text"], input[type="search"], select, textarea {
+      width: 100%; font-family: inherit; font-size: 0.92rem; font-weight: 500;
+      padding: 0.6rem 0.75rem; border: 2px solid var(--border-strong);
       border-radius: var(--radius); background: #FFFFFF; color: var(--text-main);
+      min-height: 48px;
     }
-    textarea { min-height: 105px; resize: vertical; }
+    input[type="range"] { width: 100%; height: 34px; accent-color: var(--meekrab); cursor: pointer; }
+    textarea { min-height: 115px; resize: vertical; }
 
     .badge {
-      display: inline-flex; align-items: center; padding: 0.18rem 0.6rem;
-      border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+      display: inline-flex; align-items: center; padding: 0.22rem 0.65rem;
+      border-radius: 999px; font-size: 0.76rem; font-weight: 800;
       border: 2px solid var(--border); background: var(--bg-subtle); color: var(--text-main);
     }
     .badge-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
     .badge-meekrab { background: var(--meekrab-soft); border-color: var(--meekrab); color: var(--meekrab); }
+    .badge-warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
     .badge-info { background: var(--info-bg); border-color: var(--info); color: var(--info); }
 
+    /* MAIN CONTAINER */
+    main { max-width: 1680px; margin: 0 auto; padding: 1.15rem; }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    .card {
+      background: var(--bg-card); border: 2px solid var(--border);
+      border-radius: var(--radius); margin-bottom: 1.15rem; overflow: hidden;
+    }
+    .card-header {
+      padding: 0.8rem 1.05rem; background: var(--bg-subtle);
+      border-bottom: 2px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
+    }
+    .card-header h2 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+    .card-body { padding: 1.05rem; }
+
+    /* SCHAALBARE & BEELDVULLENDE VIEWPORTS */
+    .viewport-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .expandable-panel.size-large .viewport-content {
+      min-height: 75vh !important;
+      max-height: none !important;
+    }
+
+    .expandable-panel.is-maximized {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 200 !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      background: var(--bg-card) !important;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .expandable-panel.is-maximized .card-body {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .expandable-panel.is-maximized .viewport-content {
+      flex: 1;
+      min-height: 0 !important;
+      max-height: none !important;
+    }
+
+    /* SPLIT LAYOUT */
     .split-layout {
       display: grid; grid-template-columns: 1fr; gap: 1.15rem; align-items: start;
     }
-    @media (min-width: 980px) {
+    @media (min-width: 1020px) {
       .split-layout { grid-template-columns: 1fr 1fr; }
+      .split-layout.scanner-grid { grid-template-columns: 1.35fr 0.65fr; }
     }
 
-    .fragment-box {
+    /* PROFESSIONELE WEBRTC SCANNER STAGE */
+    .scanner-stage {
+      position: relative;
+      background: #111315;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .scanner-stage video,
+    .scanner-stage canvas#scanPreviewCanvas {
+      max-width: 100%;
+      max-height: 68vh;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .scanner-placeholder {
+      color: #E5E7EB;
+      text-align: center;
+      padding: 2rem;
+      font-weight: 700;
+    }
+
+    /* UITLIJNRASTER OVERLAY (STANDAARD UIT) */
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+      background-size: 33.33% 33.33%;
+      border: 3px dashed rgba(253, 230, 138, 0.8);
+      margin: 5%;
+    }
+    .grid-overlay.active { display: block; }
+
+    .scan-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .scan-card {
       border: 2px solid var(--border);
-      border-left: 6px solid var(--meekrab);
       border-radius: var(--radius);
       background: #FFFFFF;
-      padding: 0.85rem;
-      margin-bottom: 0.85rem;
-      display: flex; flex-direction: column; gap: 0.5rem;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .scan-card img { width: 100%; height: 150px; object-fit: cover; background: var(--bg-subtle); }
+    .scan-card-body { padding: 0.7rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.8rem; }
+
+    /* DOCUMENT VIEWER & FRAGMENTEN */
+    .doc-viewer {
+      background: #FFFFFF; border: 2px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem;
+      min-height: 420px; max-height: 68vh; overflow-y: auto;
+    }
+    .doc-viewer h1 { font-size: 1.5rem; border-bottom: 3px solid var(--meekrab); padding-bottom: 0.3rem; margin-top: 0; }
+    .doc-viewer h2 { font-size: 1.25rem; color: var(--meekrab); margin-top: 1.2rem; }
+    .doc-viewer figure { margin: 1rem 0; padding: 0.65rem; border: 2px solid var(--border-light); border-radius: var(--radius); text-align: center; }
+    .doc-viewer figure img { max-width: 100%; max-height: 380px; }
+
+    .fragment-box {
+      border: 2px solid var(--border); border-left: 6px solid var(--meekrab);
+      border-radius: var(--radius); background: #FFFFFF; padding: 0.85rem;
+      margin-bottom: 0.85rem; display: flex; flex-direction: column; gap: 0.5rem;
     }
     .fragment-header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem;
-      font-size: 0.78rem; font-weight: 700; color: var(--text-muted);
+      font-size: 0.8rem; font-weight: 700; color: var(--text-muted);
     }
 
-    .doc-viewer {
-      background: #FFFFFF;
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem;
-      min-height: 480px;
-      max-height: 74vh;
-      overflow-y: auto;
-    }
-    .doc-viewer h1 { font-size: 1.55rem; border-bottom: 3px solid var(--meekrab); padding-bottom: 0.3rem; margin-top: 0; }
-    .doc-viewer h2 { font-size: 1.25rem; color: var(--meekrab); margin-top: 1.3rem; }
-    .doc-viewer h3 { font-size: 1.05rem; margin-top: 1rem; }
-    .doc-viewer blockquote { margin: 0.8rem 0; padding: 0.55rem 0.9rem; border-left: 5px solid var(--meekrab); background: var(--bg-subtle); }
-    .doc-viewer pre { background: #111315; color: #F9FAFB; padding: 0.85rem; border-radius: var(--radius); overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem; }
-    .doc-viewer code { font-family: var(--font-mono); font-size: 0.85em; background: var(--bg-subtle); padding: 0.1rem 0.3rem; border-radius: 4px; }
-    .doc-viewer pre code { background: transparent; padding: 0; }
-    .doc-viewer figure { margin: 1rem 0; padding: 0.7rem; border: 2px solid var(--border-light); border-radius: var(--radius); background: var(--bg-page); text-align: center; }
-    .doc-viewer figure img { max-width: 100%; max-height: 400px; border-radius: 4px; }
-    .doc-viewer figcaption { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-top: 0.4rem; }
+    /* BUGTRACKER TABEL */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 0.65rem; border-bottom: 2px solid var(--border-light); vertical-align: top; }
+    th { background: var(--bg-subtle); font-weight: 800; }
 
     .hash-bar {
       background: #111315; color: #FDE68A; font-family: var(--font-mono);
-      font-size: 0.76rem; padding: 0.6rem 0.85rem; border-radius: var(--radius);
+      font-size: 0.78rem; padding: 0.65rem 0.85rem; border-radius: var(--radius);
       word-break: break-all; margin: 0.65rem 0; font-weight: 700;
     }
 
-    .image-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.9rem; margin-top: 1rem;
-    }
-    .image-card {
-      border: 2px solid var(--border); border-radius: var(--radius);
-      background: #FFFFFF; overflow: hidden; display: flex; flex-direction: column;
-    }
-    .image-card img { width: 100%; height: 155px; object-fit: cover; background: var(--bg-subtle); }
-    .image-card-body { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.82rem; }
-
-    .inline-confirm {
-      display: none; padding: 0.8rem; background: #FEE2E2;
-      border: 2px solid var(--meekrab); border-radius: var(--radius);
-      margin-bottom: 1rem; font-size: 0.86rem; font-weight: 700; color: var(--meekrab-dark);
-      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
-    }
-    .inline-confirm.visible { display: flex; }
-
     #toastBox {
-      position: fixed; bottom: 1.15rem; right: 1.15rem; z-index: 100;
+      position: fixed; bottom: 1.15rem; right: 1.15rem; z-index: 300;
       display: flex; flex-direction: column; gap: 0.5rem; max-width: 92vw;
     }
     .toast {
       background: #111315; color: #FFFFFF; border-left: 6px solid var(--meekrab);
-      padding: 0.8rem 1.1rem; border-radius: var(--radius); font-size: 0.86rem;
-      font-weight: 700; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      padding: 0.85rem 1.1rem; border-radius: var(--radius); font-size: 0.88rem;
+      font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
     }
 
     #printOnlyRoot { display: none; }
-
     @media print {
-      header, nav.main-nav, .app-shell, #toastBox { display: none !important; }
-      #printOnlyRoot {
-        display: block !important; background: #FFFFFF !important; color: #000000 !important;
-        font-size: 11pt !important; line-height: 1.5 !important;
-      }
-      #printOnlyRoot h1 { font-size: 18pt; border-bottom: 2px solid #8B1515; padding-bottom: 4pt; }
-      #printOnlyRoot h2 { font-size: 14pt; color: #8B1515; page-break-after: avoid; }
-      #printOnlyRoot figure { page-break-inside: avoid; border: 1px solid #CCC; padding: 6pt; text-align: center; }
+      header, nav.main-nav, main, #toastBox { display: none !important; }
+      #printOnlyRoot { display: block !important; color: #000 !important; background: #FFF !important; }
       #printOnlyRoot img { max-width: 100%; max-height: 12cm; }
     }
   </style>
@@ -302,320 +307,332 @@
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">PB</div>
     <div>
-      <h1>Padmos Beheergroep — Document Onderzoek Studio</h1>
-      <p>Mappen &amp; Dossiers &bull; Meerdere Beelden &bull; Split-View Editor &bull; Zero-CDN ZIP</p>
+      <h1>Padmos Beheergroep — Touch &amp; WebRTC Scanner Studio</h1>
+      <p>Beeldvullende Viewports &bull; WebRTC Scanner &bull; ICT Bugtracker &bull; IndexedDB</p>
     </div>
   </div>
-  <div class="header-controls">
-    <span class="badge badge-ok" id="storageBadge">IndexedDB Actief</span>
-    <span class="badge badge-meekrab">WCAG AAA</span>
-    <div style="display:flex; gap:0.25rem;" role="group" aria-label="Lettergrootte">
-      <button type="button" class="btn-sm" id="fontDec">A-</button>
-      <button type="button" class="btn-sm" id="fontReset">19px</button>
-      <button type="button" class="btn-sm" id="fontInc">A+</button>
-    </div>
+  <div class="header-actions">
+    <span class="badge badge-ok" id="dbStatusBadge">IndexedDB Actief</span>
+    <span class="badge badge-meekrab">Touch / WCAG AAA</span>
+    <button type="button" class="btn-sm" id="btnAppFullscreen">App Beeldvullend</button>
   </div>
 </header>
 
 <nav class="main-nav" role="navigation" aria-label="Hoofdmenu">
   <div class="nav-group" role="tablist">
-    <button type="button" class="nav-btn active" data-section="sec-studio" role="tab">1. Editor &amp; Live Viewer</button>
-    <button type="button" class="nav-btn" data-section="sec-reader" role="tab">2. Volledige Viewer</button>
-    <button type="button" class="nav-btn" data-section="sec-beelden" role="tab">3. Beelden &amp; Scans (<span id="navImgCount">0</span>)</button>
-    <button type="button" class="nav-btn" data-section="sec-export" role="tab">4. Export, ZIP &amp; Back-up</button>
+    <button type="button" class="nav-btn active" data-section="sec-scanner" role="tab">1. WebRTC Scanner</button>
+    <button type="button" class="nav-btn" data-section="sec-studio" role="tab">2. Document Editor &amp; Viewer</button>
+    <button type="button" class="nav-btn" data-section="sec-bugs" role="tab">3. ICT Bugtracker (<span id="openBugCount">0</span>)</button>
+    <button type="button" class="nav-btn" data-section="sec-export" role="tab">4. Export &amp; Back-up</button>
   </div>
-  <button type="button" class="btn-ok btn-sm" id="btnQuickPrint">Print / PDF (Actief Dossier)</button>
+  <button type="button" class="btn-ok btn-sm" id="btnPrintClean">Print / PDF (Inhoud)</button>
 </nav>
 
-<div class="app-shell">
+<main role="main">
   <!-- =====================================================================
-       ZIJBAR: MAPPEN- & DOSSIERSTRUCTUUR (AANMAKEN & VERWIJDEREN)
+       TAB 1: PROFESSIONELE WEBRTC DOCUMENT-SCANNER
        ===================================================================== -->
-  <aside class="sidebar" aria-label="Mappen en Dossiers">
-    <div class="sidebar-header">
-      <h2>Mappen &amp; Dossiers</h2>
-      <span class="badge badge-info" id="totalDocsBadge">0</span>
-    </div>
-    <div class="sidebar-body">
-      <!-- NIEUWE MAP AANMAKEN -->
-      <form id="formAddFolder" style="display:flex; gap:0.4rem; margin-bottom:0.85rem;">
-        <input type="text" id="newFolderName" placeholder="Nieuwe map (bijv. archief-tholen)" required aria-label="Naam nieuwe map">
-        <button type="submit" class="btn-primary btn-sm" style="flex-shrink:0;">+ Map</button>
-      </form>
+  <section id="sec-scanner" class="tab-section active">
+    <div class="split-layout scanner-grid">
+      <!-- LINKER VIEWPORT: LIVE CAMERA / SCAN STAGE -->
+      <div class="card expandable-panel" id="panelScanner">
+        <div class="card-header">
+          <h2>WebRTC Scanner Viewport</h2>
+          <div class="viewport-controls">
+            <button type="button" class="btn-sm" data-size-toggle="panelScanner">Groter</button>
+            <button type="button" class="btn-sm btn-dark" data-max-toggle="panelScanner">Beeldvullend</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="scanner-stage viewport-content" id="scannerStage">
+            <div class="scanner-placeholder" id="scannerPlaceholder">
+              Camera staat standaard UIT.<br>
+              Klik op 'Start Camera' om de WebRTC-scanner te activeren.
+            </div>
+            <video id="webrtcVideo" autoplay playsinline muted style="display:none;"></video>
+            <canvas id="scanCaptureCanvas" style="display:none;"></canvas>
+            <div class="grid-overlay" id="scannerGrid" aria-hidden="true"></div>
+          </div>
 
-      <!-- NIEUW DOSSIER AANMAKEN -->
-      <form id="formAddDossier" style="display:grid; gap:0.45rem; padding:0.65rem; background:var(--bg-subtle); border-radius:var(--radius); margin-bottom:0.9rem;">
-        <label for="newDossierFolder" style="margin:0;">Nieuw dossier in map:</label>
-        <select id="newDossierFolder"></select>
-        <input type="text" id="newDossierTitle" placeholder="Titel van nieuw document/dossier" required>
-        <button type="submit" class="btn-ok btn-sm">+ Nieuw Dossier</button>
-      </form>
+          <!-- TOUCH ACTIEBALK ONDER SCANNER -->
+          <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.85rem;">
+            <button type="button" class="btn-ok" id="btnStartCam" style="flex:1;">Start Camera</button>
+            <button type="button" class="btn-dark" id="btnStopCam" disabled>Stop Camera</button>
+            <button type="button" class="btn-primary" id="btnCaptureScan" disabled style="flex:1.2;">Scan Vastleggen</button>
+          </div>
+        </div>
+      </div>
 
-      <!-- MAPPENBOOM -->
-      <div id="folderTree"></div>
-    </div>
-  </aside>
+      <!-- RECHTER PANEEL: PROFESSIONELE SCANNER-INSTELLINGEN -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Scanner Instellingen</h2>
+          <span class="badge badge-info" id="camStateBadge">Camera: UIT</span>
+        </div>
+        <div class="card-body" style="display:grid; gap:0.85rem;">
+          <div>
+            <label for="cameraSelect">Videobron / Camera (ook USB overhead)</label>
+            <select id="cameraSelect">
+              <option value="">Standaard camera (achterzijde / webcam)</option>
+            </select>
+          </div>
 
-  <!-- =====================================================================
-       HOOFDGEBIED
-       ===================================================================== -->
-  <main role="main">
-    <!-- INLINE BEVESTIGING (VERWIJDEREN MAP / DOCUMENT / DATABASE) -->
-    <div class="inline-confirm" id="confirmBox" role="alert">
-      <span id="confirmMsg">Bevestig actie</span>
-      <div style="display:flex; gap:0.45rem;">
-        <button type="button" class="btn-primary btn-sm" id="btnConfirmYes">Ja, verwijderen</button>
-        <button type="button" class="btn-sm" id="btnConfirmNo">Annuleren</button>
+          <div>
+            <label for="scanFilter">Scanmodus / Kleurfilter</label>
+            <select id="scanFilter">
+              <option value="none">Origineel (Kleur)</option>
+              <option value="doc-bw">Document Hoog-Contrast (Zwart-Wit)</option>
+              <option value="grayscale">Grijswaarden (Archief)</option>
+              <option value="invert">Negatief / Invers</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="scanBrightness">Helderheid: <span id="valBrightness">100%</span></label>
+            <input type="range" id="scanBrightness" min="50" max="170" value="100">
+          </div>
+
+          <div>
+            <label for="scanContrast">Contrast: <span id="valContrast">100%</span></label>
+            <input type="range" id="scanContrast" min="60" max="220" value="100">
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
+            <button type="button" id="btnRotateScan">Roteer 90° (<span id="valRot">0°</span>)</button>
+            <button type="button" id="btnToggleGrid">Raster: UIT</button>
+          </div>
+
+          <div>
+            <label for="scanTitle">Titel voor volgende scan</label>
+            <input type="text" id="scanTitle" placeholder="bijv. Archiefstuk Tholen pag. 1">
+          </div>
+
+          <label style="display:flex; align-items:center; gap:0.5rem; margin:0; cursor:pointer;">
+            <input type="checkbox" id="chkAutoInsertScan" style="width:24px; height:24px;" checked>
+            Scan direct invoegen in actief document
+          </label>
+        </div>
       </div>
     </div>
 
-    <!-- ACTIEF DOSSIER KOPBALK -->
+    <!-- OPGESLAGEN SCANS GALERIJ -->
     <div class="card">
-      <div class="card-body" style="padding:0.75rem 1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
-        <div style="flex:1; min-width:240px;">
-          <label for="activeDocTitle" style="margin-bottom:0.2rem;">Actief dossier (<span id="activeFolderLabel">—</span>):</label>
-          <input type="text" id="activeDocTitle" aria-label="Titel actief dossier">
+      <div class="card-header">
+        <h2>Gemaakte Scans (<span id="scanCount">0</span>)</h2>
+        <span class="badge badge-ok">Opgeslagen in IndexedDB</span>
+      </div>
+      <div class="card-body">
+        <div class="scan-gallery" id="scanGallery"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 2: DOCUMENT EDITOR & LIVE VIEWER (MET BEELDVULLEND)
+       ===================================================================== -->
+  <section id="sec-studio" class="tab-section">
+    <div class="split-layout">
+      <!-- EDITOR VIEWPORT -->
+      <div class="card expandable-panel" id="panelEditor">
+        <div class="card-header">
+          <h2>Fragmenten Editor (<span id="fragCount">0</span>)</h2>
+          <div class="viewport-controls">
+            <button type="button" class="btn-sm btn-ok" id="btnAddFrag">+ Vak</button>
+            <button type="button" class="btn-sm" data-size-toggle="panelEditor">Groter</button>
+            <button type="button" class="btn-sm btn-dark" data-max-toggle="panelEditor">Beeldvullend</button>
+          </div>
         </div>
-        <div style="display:flex; gap:0.45rem; align-items:flex-end;">
-          <button type="button" class="btn-danger btn-sm" id="btnDeleteActiveDoc">Verwijder dit document</button>
+        <div class="card-body">
+          <div style="margin-bottom:0.85rem;">
+            <label for="docFileInput">Lokaal bestand inlezen (.md, .txt, .ttl)</label>
+            <input type="file" id="docFileInput" accept=".txt,.md,.ttl,.json,.csv" multiple>
+          </div>
+          <div id="fragmentList" class="viewport-content" style="max-height:62vh; overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- LIVE DOCUMENT VIEWER VIEWPORT -->
+      <div class="card expandable-panel" id="panelViewer">
+        <div class="card-header">
+          <h2>Live Document Viewer</h2>
+          <div class="viewport-controls">
+            <button type="button" class="btn-sm" data-size-toggle="panelViewer">Groter</button>
+            <button type="button" class="btn-sm btn-dark" data-max-toggle="panelViewer">Beeldvullend</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="hash-bar" id="docHashBar">SHA-256: wordt berekend...</div>
+          <article id="liveDocViewer" class="doc-viewer viewport-content" tabindex="0"></article>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- TAB 1: SPLIT-VIEW EDITOR & LIVE VIEWER -->
-    <section id="sec-studio" class="tab-section active">
-      <div class="split-layout">
+  <!-- =====================================================================
+       TAB 3: ICT & SYSTEEM BUGTRACKER
+       ===================================================================== -->
+  <section id="sec-bugs" class="tab-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>Nieuwe Bug / Melding Loggen</h2>
+        <span class="badge badge-warn">Vangt ook automatisch WebRTC &amp; JS fouten</span>
+      </div>
+      <div class="card-body">
+        <form id="formAddBug" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:0.75rem;">
+          <div>
+            <label for="bugCategory">Module</label>
+            <select id="bugCategory">
+              <option value="WebRTC Scanner">WebRTC Scanner</option>
+              <option value="Viewport / Touch">Viewport / Touch</option>
+              <option value="Opslag / IndexedDB">Opslag / IndexedDB</option>
+              <option value="Export / Print">Export / Print</option>
+              <option value="Overig">Overig</option>
+            </select>
+          </div>
+          <div>
+            <label for="bugSeverity">Prioriteit</label>
+            <select id="bugSeverity">
+              <option value="Hoog">Hoog</option>
+              <option value="Normaal" selected>Normaal</option>
+              <option value="Laag">Laag</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label for="bugDesc">Omschrijving van het probleem</label>
+            <input type="text" id="bugDesc" placeholder="bijv. Camera scherpstelling of CORS-melding bij POD sync..." required>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" class="btn-primary">Bug Registreren</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Bugtracker Log (<span id="totalBugCount">0</span>)</h2>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <select id="bugFilter" style="width:auto; min-height:44px;">
+            <option value="ALLE">Alle statussen</option>
+            <option value="Open">Alleen Open</option>
+            <option value="Opgelost">Opgelost</option>
+          </select>
+          <button type="button" class="btn-sm btn-dark" id="btnExportBugs">Exporteer Bugs (.md)</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tijdstip</th>
+                <th>Module</th>
+                <th>Prioriteit</th>
+                <th>Omschrijving</th>
+                <th>Status</th>
+                <th>Actie</th>
+              </tr>
+            </thead>
+            <tbody id="bugTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 4: EXPORT & BACK-UP
+       ===================================================================== -->
+  <section id="sec-export" class="tab-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>Export &amp; JSON Back-up</h2>
+        <span class="badge badge-ok">100% Lokaal</span>
+      </div>
+      <div class="card-body" style="display:grid; gap:1rem;">
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+          <button type="button" class="btn-primary" id="dlMd">Download Document (.md)</button>
+          <button type="button" class="btn-primary" id="dlHtml">Download HTML (.html)</button>
+          <button type="button" class="btn-ok" id="dlJson">Download Volledige Back-up (.json)</button>
+          <button type="button" class="btn-dark" id="dlSha">Download SHA256SUMS.txt</button>
+        </div>
         <div>
-          <div class="card">
-            <div class="card-header">
-              <h2>Bestanden Inlezen &amp; Zwart-lakken</h2>
-              <span class="badge badge-info">.md, .txt, .ttl, .csv</span>
-            </div>
-            <div class="card-body" style="display:grid; gap:0.65rem;">
-              <div>
-                <label for="fileInput">Bestand(en) toevoegen aan actief dossier</label>
-                <input type="file" id="fileInput" accept=".txt,.md,.ttl,.json,.csv" multiple>
-              </div>
-              <div style="display:grid; grid-template-columns: 2fr 1fr; gap:0.45rem; align-items:end;">
-                <div>
-                  <label for="redactTerms">Termen zwart lakken (kommagescheiden)</label>
-                  <input type="text" id="redactTerms" placeholder="bijv. naam, adres">
-                </div>
-                <button type="button" class="btn-dark btn-sm" id="btnRedactDoc">Zwart lakken</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <h2>Fragmenten (<span id="fragmentCount">0</span>)</h2>
-              <button type="button" class="btn-ok btn-sm" id="btnAddFragment">+ Nieuw Vak</button>
-            </div>
-            <div class="card-body" id="fragmentContainer"></div>
-          </div>
-        </div>
-
-        <div>
-          <div class="card">
-            <div class="card-header">
-              <h2>Live Document Viewer</h2>
-              <span class="badge badge-ok" id="wordCountBadge">0 woorden</span>
-            </div>
-            <div class="card-body">
-              <div class="hash-bar" id="globalHashBar" role="status">SHA-256: wordt berekend...</div>
-              <article id="splitViewer" class="doc-viewer" tabindex="0"></article>
-            </div>
-          </div>
+          <label for="importJson">Herstel JSON Back-up (.json)</label>
+          <input type="file" id="importJson" accept=".json">
         </div>
       </div>
-    </section>
-
-    <!-- TAB 2: VOLLEDIGE VIEWER -->
-    <section id="sec-reader" class="tab-section">
-      <div class="card">
-        <div class="card-header">
-          <h2>Volledige Document-Viewer (Leesmodus)</h2>
-          <button type="button" class="btn-ok btn-sm" id="btnReaderPrint">Print / PDF</button>
-        </div>
-        <div class="card-body">
-          <article id="fullViewer" class="doc-viewer" style="max-height:none; max-width:920px; margin:0 auto;" tabindex="0"></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: MEERDERE BEELDEN & SCANS -->
-    <section id="sec-beelden" class="tab-section">
-      <div class="card">
-        <div class="card-header">
-          <h2>Meerdere Beelden &amp; Archiefscans Uploaden</h2>
-          <span class="badge badge-ok">Batch-upload (IndexedDB)</span>
-        </div>
-        <div class="card-body">
-          <form id="formAddImages" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:0.75rem; margin-bottom:1.1rem;">
-            <div>
-              <label for="imgFiles">Selecteer één of meerdere afbeeldingen</label>
-              <input type="file" id="imgFiles" accept="image/*" multiple required>
-            </div>
-            <div>
-              <label for="imgFolderSelect">Bewaar in map</label>
-              <select id="imgFolderSelect"></select>
-            </div>
-            <div>
-              <label for="imgSource">Bronvermelding (voor alle gekozen beelden)</label>
-              <input type="text" id="imgSource" placeholder="bijv. Zeeuws Archief, inv. nr. ...">
-            </div>
-            <div style="grid-column: 1 / -1; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
-              <button type="submit" class="btn-primary">Upload &amp; Bewaar Beelden</button>
-              <label style="display:inline-flex; align-items:center; gap:0.4rem; margin:0; cursor:pointer;">
-                <input type="checkbox" id="imgAutoInsert" style="width:auto;" checked>
-                Direct invoegen in actief dossier
-              </label>
-            </div>
-          </form>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-            <h3 style="margin:0;">Opgeslagen Beelden (<span id="imageCount">0</span>)</h3>
-            <select id="imgFilterFolder" style="width:auto;" aria-label="Filter beelden op map"></select>
-          </div>
-          <div class="image-grid" id="imageGrid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: EXPORT, ZERO-CDN ZIP & BACK-UP -->
-    <section id="sec-export" class="tab-section">
-      <div class="card">
-        <div class="card-header">
-          <h2>Export, Volledige Mappen-ZIP &amp; JSON Back-up</h2>
-          <span class="badge badge-ok">100% Lokaal / Zero-CDN</span>
-        </div>
-        <div class="card-body">
-          <p style="margin-top:0; color:var(--text-muted);">
-            De ZIP-export pakt uw volledige mappen- en dossierstructuur (inclusief alle documenten, beelden en <code>SHA256SUMS.txt</code>) lokaal in.
-          </p>
-          <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin:1rem 0;">
-            <button type="button" class="btn-ok" id="dlZipAll">Download Volledige Mappenstructuur (.zip)</button>
-            <button type="button" class="btn-primary" id="dlActiveMd">Download Actief Dossier (.md)</button>
-            <button type="button" class="btn-primary" id="dlActiveHtml">Download Actief Dossier (.html)</button>
-            <button type="button" class="btn-dark" id="dlActiveDoc">Download Actief Dossier (.doc)</button>
-            <button type="button" class="btn-dark" id="dlShaSums">Download SHA256SUMS.txt</button>
-          </div>
-
-          <hr style="border:0; border-top:2px solid var(--border-light); margin:1.25rem 0;">
-
-          <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:flex-end;">
-            <button type="button" class="btn-ok" id="dlJsonBackup">Exporteer JSON Back-up</button>
-            <div style="flex:1; min-width:240px;">
-              <label for="importJsonFile">Importeer JSON Back-up (.json)</label>
-              <input type="file" id="importJsonFile" accept=".json">
-            </div>
-            <button type="button" class="btn-danger" id="btnResetDb">Wis Hele Database</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-</div>
+    </div>
+  </section>
+</main>
 
 <div id="printOnlyRoot" aria-hidden="true"></div>
-<div id="toastBox" aria-live="polite" aria-atomic="true"></div>
+<div id="toastBox" aria-live="polite"></div>
 
 <script>
 (() => {
   "use strict";
 
-  const DB_NAME = "PadmosDossierStudioDB_v2";
-  const DB_STORE = "studioState";
-  const LS_KEY = "padmos_dossier_studio_fallback_v2";
-
+  const DB_NAME = "PadmosScannerStudioDB";
+  const DB_STORE = "state";
   const DEFAULT_STATE = {
-    folders: [
-      { id: "fld-vis", name: "vis" },
-      { id: "fld-milieu", name: "milieu" },
-      { id: "fld-bodem", name: "bodem" },
-      { id: "fld-rechtspraak", name: "rechtspraak" },
-      { id: "fld-nieuws", name: "nieuws" }
+    fragments: [
+      { id: "f-1", text: "# Onderzoeksdossier & WebRTC Scans\nGebruik het tabblad **WebRTC Scanner** om archiefstukken direct in te scannen en toe te voegen aan dit document." }
     ],
-    dossiers: [
-      {
-        id: "doc-1",
-        folderId: "fld-vis",
-        title: "Liggelden Bergen op Zoom (1896-1907)",
-        fragments: [
-          { id: "f-1", text: "# Druk op vissers door liggelden: Bergen op Zoom (1896–1907)" },
-          { id: "f-2", text: "## Historische analyse\nDe discussie tussen 1896 en 1907 maakt deel uit van een bredere lijn waarin lokale heffingen en havenrechten een zware wissel trokken op de Nederlandse visserij." }
-        ]
-      },
-      {
-        id: "doc-2",
-        folderId: "fld-rechtspraak",
-        title: "Woo-overzicht & Doorzendplicht",
-        fragments: [
-          { id: "f-3", text: "# Woo-onderzoek & Archiefstukken\nGebruik dit dossier voor geanonimiseerde aantekeningen en ECLI-verwijzingen." }
-        ]
-      }
-    ],
-    images: [],
-    activeDossierId: "doc-1"
+    scans: [],
+    bugs: [
+      { id: "BUG-01", time: new Date().toISOString().slice(0, 16).replace("T", " "), category: "WebRTC Scanner", severity: "Normaal", desc: "Camera vereist HTTPS of localhost voor getUserMedia-toegang.", status: "Open" }
+    ]
   };
 
   let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-  let dbInstance = null;
-  let currentFontSize = 19;
-  let pendingConfirmAction = null;
+  let db = null;
+  let mediaStream = null;
+  let rotationDeg = 0;
+  let gridActive = false;
 
   /* =========================================================================
      1. INDEXEDDB OPSLAG
      ========================================================================= */
   function openDB() {
-    return new Promise((resolve) => {
-      if (!window.indexedDB) { resolve(null); return; }
+    return new Promise((res) => {
+      if (!window.indexedDB) { res(null); return; }
       const req = indexedDB.open(DB_NAME, 1);
       req.onupgradeneeded = (e) => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+        if (!e.target.result.objectStoreNames.contains(DB_STORE)) {
+          e.target.result.createObjectStore(DB_STORE);
+        }
       };
-      req.onsuccess = (e) => resolve(e.target.result);
-      req.onerror = () => resolve(null);
+      req.onsuccess = (e) => res(e.target.result);
+      req.onerror = () => res(null);
     });
   }
 
   async function loadState() {
-    dbInstance = await openDB();
-    if (dbInstance) {
-      return new Promise((resolve) => {
-        const tx = dbInstance.transaction(DB_STORE, "readonly");
-        const req = tx.objectStore(DB_STORE).get("main");
-        req.onsuccess = () => {
-          if (req.result && Array.isArray(req.result.folders) && Array.isArray(req.result.dossiers)) {
-            resolve(req.result);
-          } else {
-            resolve(JSON.parse(JSON.stringify(DEFAULT_STATE)));
-          }
-        };
-        req.onerror = () => resolve(JSON.parse(JSON.stringify(DEFAULT_STATE)));
-      });
+    db = await openDB();
+    if (!db) {
+      document.getElementById("dbStatusBadge").textContent = "Geheugen-modus";
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
-    try {
-      const raw = localStorage.getItem(LS_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    return new Promise((res) => {
+      const tx = db.transaction(DB_STORE, "readonly");
+      const req = tx.objectStore(DB_STORE).get("main");
+      req.onsuccess = () => res(req.result && Array.isArray(req.result.fragments) ? req.result : JSON.parse(JSON.stringify(DEFAULT_STATE)));
+      req.onerror = () => res(JSON.parse(JSON.stringify(DEFAULT_STATE)));
+    });
   }
 
   function saveState() {
-    if (dbInstance) {
-      try {
-        const tx = dbInstance.transaction(DB_STORE, "readwrite");
-        tx.objectStore(DB_STORE).put(state, "main");
-        return;
-      } catch (e) {}
+    if (!db) return;
+    try {
+      db.transaction(DB_STORE, "readwrite").objectStore(DB_STORE).put(state, "main");
+    } catch (e) {
+      logBug("Opslag / IndexedDB", "Hoog", "Opslaan mislukt: " + e.message);
     }
-    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
   /* =========================================================================
-     2. HULPFUNCTIES, INLINE CONFIRM, SHA-256 & MARKDOWN
+     2. HULPFUNCTIES & AUTOMATISCHE BUGTRACKER
      ========================================================================= */
   function showToast(msg) {
     const box = document.getElementById("toastBox");
@@ -623,636 +640,457 @@
     el.className = "toast";
     el.textContent = msg;
     box.appendChild(el);
-    setTimeout(() => el.remove(), 3600);
+    setTimeout(() => el.remove(), 3500);
   }
 
-  function askConfirm(message, onConfirm) {
-    pendingConfirmAction = onConfirm;
-    document.getElementById("confirmMsg").textContent = message;
-    document.getElementById("confirmBox").classList.add("visible");
+  function escHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  document.getElementById("btnConfirmNo").addEventListener("click", () => {
-    pendingConfirmAction = null;
-    document.getElementById("confirmBox").classList.remove("visible");
-  });
-
-  document.getElementById("btnConfirmYes").addEventListener("click", () => {
-    document.getElementById("confirmBox").classList.remove("visible");
-    if (typeof pendingConfirmAction === "function") pendingConfirmAction();
-    pendingConfirmAction = null;
-  });
-
-  function escHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-
-  async function sha256Hex(text) {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text || "")));
+  async function sha256Hex(txt) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(txt || "")));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
   }
 
-  function renderMarkdownToHtml(md) {
-    const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
-    let html = "", inList = false, inCode = false;
-
-    const inlineFmt = (txt) => {
-      let s = escHtml(txt);
-      s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
-        if (!src.startsWith("data:image/") && !src.startsWith("https://") && !src.startsWith("http://")) return "";
-        return `<figure><img src="${src}" alt="${alt}"><figcaption>${alt || "Afbeelding"}</figcaption></figure>`;
-      });
-      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
-      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-      s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
-      return s;
-    };
-
-    for (const line of lines) {
-      if (line.trim().startsWith("```")) {
-        if (inList) { html += "</ul>"; inList = false; }
-        html += inCode ? "</code></pre>" : "<pre><code>";
-        inCode = !inCode;
-        continue;
-      }
-      if (inCode) { html += escHtml(line) + "\n"; continue; }
-      const t = line.trim();
-      if (!t) { if (inList) { html += "</ul>"; inList = false; } continue; }
-      if (/^---+$/.test(t)) { if (inList) { html += "</ul>"; inList = false; } html += "<hr>"; continue; }
-      if (t.startsWith("### ")) { if (inList) { html += "</ul>"; inList = false; } html += `<h3>${inlineFmt(t.slice(4))}</h3>`; continue; }
-      if (t.startsWith("## ")) { if (inList) { html += "</ul>"; inList = false; } html += `<h2>${inlineFmt(t.slice(3))}</h2>`; continue; }
-      if (t.startsWith("# ")) { if (inList) { html += "</ul>"; inList = false; } html += `<h1>${inlineFmt(t.slice(2))}</h1>`; continue; }
-      if (t.startsWith("> ")) { if (inList) { html += "</ul>"; inList = false; } html += `<blockquote>${inlineFmt(t.slice(2))}</blockquote>`; continue; }
-      if (/^[-*]\s+/.test(t)) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${inlineFmt(t.replace(/^[-*]\s+/, ""))}</li>`; continue; }
-      if (inList) { html += "</ul>"; inList = false; }
-      html += `<p>${inlineFmt(line)}</p>`;
-    }
-    if (inList) html += "</ul>";
-    if (inCode) html += "</code></pre>";
-    return html;
-  }
-
-  /* =========================================================================
-     3. ZERO-CDN PURE JS ZIP BUILDER
-     ========================================================================= */
-  const crcTable = (() => {
-    const t = new Uint32Array(256);
-    for (let n = 0; n < 256; n++) {
-      let c = n;
-      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-      t[n] = c >>> 0;
-    }
-    return t;
-  })();
-
-  function crc32(bytes) {
-    let c = 0xFFFFFFFF;
-    for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
-    return (c ^ 0xFFFFFFFF) >>> 0;
-  }
-
-  function buildZipBlob(files) {
-    const enc = new TextEncoder();
-    const localParts = [], centralParts = [];
-    let offset = 0;
-    for (const f of files) {
-      const nameBytes = enc.encode(f.path);
-      const dataBytes = f.bytes instanceof Uint8Array ? f.bytes : enc.encode(String(f.content || ""));
-      const crc = crc32(dataBytes), size = dataBytes.length;
-
-      const lh = new DataView(new ArrayBuffer(30));
-      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
-      lh.setUint32(14, crc, true); lh.setUint32(18, size, true); lh.setUint32(22, size, true);
-      lh.setUint16(26, nameBytes.length, true);
-      localParts.push(new Uint8Array(lh.buffer), nameBytes, dataBytes);
-
-      const ch = new DataView(new ArrayBuffer(46));
-      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
-      ch.setUint16(8, 0x0800, true); ch.setUint32(16, crc, true); ch.setUint32(20, size, true);
-      ch.setUint32(24, size, true); ch.setUint16(28, nameBytes.length, true); ch.setUint32(42, offset, true);
-      centralParts.push(new Uint8Array(ch.buffer), nameBytes);
-
-      offset += 30 + nameBytes.length + size;
-    }
-    const centralSize = centralParts.reduce((a, b) => a + b.length, 0);
-    const eocd = new DataView(new ArrayBuffer(22));
-    eocd.setUint32(0, 0x06054b50, true); eocd.setUint16(8, files.length, true);
-    eocd.setUint16(10, files.length, true); eocd.setUint32(12, centralSize, true);
-    eocd.setUint32(16, offset, true);
-    return new Blob([...localParts, ...centralParts, new Uint8Array(eocd.buffer)], { type: "application/zip" });
-  }
-
-  function dataUrlToBytes(url) {
-    const bin = atob((url.split(",")[1]) || "");
-    const arr = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-    return arr;
-  }
-
-  /* =========================================================================
-     4. MAPPEN & DOSSIERS LOGICA
-     ========================================================================= */
-  function getActiveDossier() {
-    let doc = state.dossiers.find(d => d.id === state.activeDossierId);
-    if (!doc && state.dossiers.length > 0) {
-      doc = state.dossiers[0];
-      state.activeDossierId = doc.id;
-    }
-    return doc || null;
-  }
-
-  function populateFolderSelects() {
-    const opts = state.folders.map(f => `<option value="${escHtml(f.id)}">/${escHtml(f.name)}/</option>`).join("");
-    document.getElementById("newDossierFolder").innerHTML = opts;
-    document.getElementById("imgFolderSelect").innerHTML = opts;
-    const prevFilter = document.getElementById("imgFilterFolder").value || "ALLE";
-    document.getElementById("imgFilterFolder").innerHTML = `<option value="ALLE">Alle mappen</option>` + opts;
-    document.getElementById("imgFilterFolder").value = prevFilter;
-  }
-
-  function renderFolderTree() {
-    const tree = document.getElementById("folderTree");
-    document.getElementById("totalDocsBadge").textContent = `${state.dossiers.length} doc`;
-    populateFolderSelects();
-
-    tree.innerHTML = state.folders.map(folder => {
-      const docs = state.dossiers.filter(d => d.folderId === folder.id);
-      return `
-        <div class="folder-block">
-          <div class="folder-head">
-            <span>/${escHtml(folder.name)}/ (${docs.length})</span>
-            <button type="button" class="btn-sm btn-danger" data-del-folder="${escHtml(folder.id)}" aria-label="Verwijder map ${escHtml(folder.name)}">&times;</button>
-          </div>
-          <ul class="folder-docs">
-            ${docs.length === 0 ? `<li style="font-size:0.78rem; color:var(--text-muted); padding:0.3rem 0.5rem;">Lege map</li>` :
-              docs.map(d => `
-                <li class="doc-row ${d.id === state.activeDossierId ? "active" : ""}">
-                  <button type="button" class="doc-select-btn" data-open-doc="${escHtml(d.id)}">${escHtml(d.title)}</button>
-                  <button type="button" class="btn-sm btn-danger" data-del-doc="${escHtml(d.id)}" aria-label="Verwijder ${escHtml(d.title)}">&times;</button>
-                </li>
-              `).join("")}
-          </ul>
-        </div>
-      `;
-    }).join("");
-
-    tree.querySelectorAll("[data-open-doc]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.activeDossierId = btn.dataset.openDoc;
-        saveState();
-        renderAll();
-      });
+  function logBug(category, severity, desc) {
+    const num = String(state.bugs.length + 1).padStart(2, "0");
+    state.bugs.unshift({
+      id: `BUG-${num}`,
+      time: new Date().toISOString().slice(0, 16).replace("T", " "),
+      category,
+      severity,
+      desc,
+      status: "Open"
     });
-
-    tree.querySelectorAll("[data-del-doc]").forEach(btn => {
-      btn.addEventListener("click", () => deleteDossierById(btn.dataset.delDoc));
-    });
-
-    tree.querySelectorAll("[data-del-folder]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const fid = btn.dataset.delFolder;
-        if (state.folders.length <= 1) {
-          showToast("Er moet minimaal één map blijven bestaan.");
-          return;
-        }
-        const fld = state.folders.find(f => f.id === fid);
-        const count = state.dossiers.filter(d => d.folderId === fid).length;
-        askConfirm(`Map '/${fld.name}/' en ${count} dossier(s) erin permanent verwijderen?`, () => {
-          state.folders = state.folders.filter(f => f.id !== fid);
-          state.dossiers = state.dossiers.filter(d => d.folderId !== fid);
-          state.images = state.images.filter(img => img.folderId !== fid);
-          if (!state.dossiers.find(d => d.id === state.activeDossierId)) {
-            state.activeDossierId = state.dossiers[0] ? state.dossiers[0].id : null;
-          }
-          saveState();
-          renderAll();
-          showToast(`Map '/${fld.name}/' verwijderd.`);
-        });
-      });
-    });
-  }
-
-  function deleteDossierById(docId) {
-    const doc = state.dossiers.find(d => d.id === docId);
-    if (!doc) return;
-    askConfirm(`Document '${doc.title}' permanent verwijderen?`, () => {
-      state.dossiers = state.dossiers.filter(d => d.id !== docId);
-      if (state.activeDossierId === docId) {
-        state.activeDossierId = state.dossiers[0] ? state.dossiers[0].id : null;
-      }
-      saveState();
-      renderAll();
-      showToast(`Document '${doc.title}' verwijderd.`);
-    });
-  }
-
-  document.getElementById("btnDeleteActiveDoc").addEventListener("click", () => {
-    const doc = getActiveDossier();
-    if (doc) deleteDossierById(doc.id);
-  });
-
-  document.getElementById("formAddFolder").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const raw = document.getElementById("newFolderName").value.trim().replace(/^\/+|\/+$/g, "");
-    if (!raw) return;
-    state.folders.push({ id: "fld-" + Date.now(), name: raw });
-    e.target.reset();
     saveState();
-    renderAll();
-    showToast(`Map '/${raw}/' aangemaakt.`);
-  });
+    renderBugs();
+  }
 
-  document.getElementById("formAddDossier").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const folderId = document.getElementById("newDossierFolder").value;
-    const title = document.getElementById("newDossierTitle").value.trim();
-    if (!title) return;
-    const newDoc = {
-      id: "doc-" + Date.now(),
-      folderId,
-      title,
-      fragments: [{ id: "f-" + Date.now(), text: `# ${title}\n` }]
-    };
-    state.dossiers.push(newDoc);
-    state.activeDossierId = newDoc.id;
-    e.target.reset();
-    saveState();
-    renderAll();
-    showToast(`Dossier '${title}' aangemaakt.`);
-  });
-
-  document.getElementById("activeDocTitle").addEventListener("input", (e) => {
-    const doc = getActiveDossier();
-    if (!doc) return;
-    doc.title = e.target.value;
-    saveState();
-    renderFolderTree();
+  window.addEventListener("error", (ev) => {
+    logBug("Overig", "Hoog", `Runtime fout: ${ev.message}`);
   });
 
   /* =========================================================================
-     5. FRAGMENTEN, VIEWERS & BESTAND INLEZEN
+     3. TOUCH NAVIGATIE & BEELDVULLENDE VIEWPORTS
      ========================================================================= */
-  function renderFragments() {
-    const doc = getActiveDossier();
-    const container = document.getElementById("fragmentContainer");
-    const titleInput = document.getElementById("activeDocTitle");
-    const folderLbl = document.getElementById("activeFolderLabel");
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.section).classList.add("active");
+    });
+  });
 
-    if (!doc) {
-      titleInput.value = "";
-      titleInput.disabled = true;
-      folderLbl.textContent = "geen dossier";
-      document.getElementById("fragmentCount").textContent = "0";
-      container.innerHTML = `<p style="color:var(--text-muted); text-align:center;">Maak links een nieuw dossier aan om te beginnen.</p>`;
+  // App-breed fullscreen
+  document.getElementById("btnAppFullscreen").addEventListener("click", () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  // Viewport Groter / Normaal
+  document.querySelectorAll("[data-size-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const panel = document.getElementById(btn.dataset.sizeToggle);
+      const isLarge = panel.classList.toggle("size-large");
+      btn.textContent = isLarge ? "Normaal" : "Groter";
+    });
+  });
+
+  // Viewport Beeldvullend (Overlay + ESC ondersteuning)
+  document.querySelectorAll("[data-max-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const panel = document.getElementById(btn.dataset.maxToggle);
+      const isMax = panel.classList.toggle("is-maximized");
+      btn.textContent = isMax ? "Sluit Beeldvullend" : "Beeldvullend";
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".expandable-panel.is-maximized").forEach(p => {
+        p.classList.remove("is-maximized");
+        const b = p.querySelector("[data-max-toggle]");
+        if (b) b.textContent = "Beeldvullend";
+      });
+    }
+  });
+
+  /* =========================================================================
+     4. PROFESSIONELE WEBRTC SCANNER (START STANDAARD UIT)
+     ========================================================================= */
+  const videoEl = document.getElementById("webrtcVideo");
+  const placeholderEl = document.getElementById("scannerPlaceholder");
+  const camBadge = document.getElementById("camStateBadge");
+  const btnStartCam = document.getElementById("btnStartCam");
+  const btnStopCam = document.getElementById("btnStopCam");
+  const btnCapture = document.getElementById("btnCaptureScan");
+
+  function computeCssFilter() {
+    const mode = document.getElementById("scanFilter").value;
+    const br = document.getElementById("scanBrightness").value;
+    const ct = document.getElementById("scanContrast").value;
+    let f = `brightness(${br}%) contrast(${ct}%)`;
+    if (mode === "doc-bw") f += " grayscale(100%) contrast(175%)";
+    else if (mode === "grayscale") f += " grayscale(100%)";
+    else if (mode === "invert") f += " invert(100%)";
+    return f;
+  }
+
+  function applyVideoTransform() {
+    videoEl.style.filter = computeCssFilter();
+    videoEl.style.transform = `rotate(${rotationDeg}deg)`;
+  }
+
+  async function enumerateCameras() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const cams = devices.filter(d => d.kind === "videoinput");
+      const sel = document.getElementById("cameraSelect");
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">Standaard camera (achterzijde / webcam)</option>` +
+        cams.map((c, i) => `<option value="${escHtml(c.deviceId)}">${escHtml(c.label || `Camera ${i + 1}`)}</option>`).join("");
+      if (prev) sel.value = prev;
+    } catch (e) {}
+  }
+
+  async function startCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      logBug("WebRTC Scanner", "Hoog", "getUserMedia wordt niet ondersteund of vereist HTTPS/localhost.");
+      showToast("WebRTC niet beschikbaar (gebruik HTTPS of localhost).");
       return;
     }
+    stopCamera();
+    const deviceId = document.getElementById("cameraSelect").value;
+    const constraints = {
+      video: deviceId
+        ? { deviceId: { exact: deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+        : { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: false
+    };
+    try {
+      mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
+      videoEl.srcObject = mediaStream;
+      videoEl.style.display = "block";
+      placeholderEl.style.display = "none";
+      applyVideoTransform();
+      camBadge.textContent = "Camera: AAN";
+      camBadge.className = "badge badge-ok";
+      btnStartCam.disabled = true;
+      btnStopCam.disabled = false;
+      btnCapture.disabled = false;
+      await enumerateCameras();
+      showToast("WebRTC camera actief.");
+    } catch (err) {
+      logBug("WebRTC Scanner", "Hoog", `Cameratoegang geweigerd of fout: ${err.name} - ${err.message}`);
+      showToast("Kon camera niet starten (gelogd in Bugtracker).");
+    }
+  }
 
-    titleInput.disabled = false;
-    titleInput.value = doc.title;
-    const fld = state.folders.find(f => f.id === doc.folderId);
-    folderLbl.textContent = fld ? `/${fld.name}/` : "/";
-    document.getElementById("fragmentCount").textContent = doc.fragments.length;
+  function stopCamera() {
+    if (mediaStream) {
+      mediaStream.getTracks().forEach(t => t.stop());
+      mediaStream = null;
+    }
+    videoEl.srcObject = null;
+    videoEl.style.display = "none";
+    placeholderEl.style.display = "block";
+    camBadge.textContent = "Camera: UIT";
+    camBadge.className = "badge badge-info";
+    btnStartCam.disabled = false;
+    btnStopCam.disabled = true;
+    btnCapture.disabled = true;
+  }
 
-    if (doc.fragments.length === 0) {
-      container.innerHTML = `<p style="color:var(--text-muted); text-align:center;">Nog geen tekstvakken in dit dossier.</p>`;
-      return;
+  btnStartCam.addEventListener("click", startCamera);
+  btnStopCam.addEventListener("click", () => { stopCamera(); showToast("Camera gestopt."); });
+  document.getElementById("cameraSelect").addEventListener("change", () => { if (mediaStream) startCamera(); });
+
+  document.getElementById("scanFilter").addEventListener("change", applyVideoTransform);
+  document.getElementById("scanBrightness").addEventListener("input", (e) => {
+    document.getElementById("valBrightness").textContent = e.target.value + "%";
+    applyVideoTransform();
+  });
+  document.getElementById("scanContrast").addEventListener("input", (e) => {
+    document.getElementById("valContrast").textContent = e.target.value + "%";
+    applyVideoTransform();
+  });
+
+  document.getElementById("btnRotateScan").addEventListener("click", () => {
+    rotationDeg = (rotationDeg + 90) % 360;
+    document.getElementById("valRot").textContent = rotationDeg + "°";
+    applyVideoTransform();
+  });
+
+  document.getElementById("btnToggleGrid").addEventListener("click", (e) => {
+    gridActive = !gridActive;
+    document.getElementById("scannerGrid").classList.toggle("active", gridActive);
+    e.target.textContent = gridActive ? "Raster: AAN" : "Raster: UIT";
+  });
+
+  btnCapture.addEventListener("click", () => {
+    if (!mediaStream || !videoEl.videoWidth) return;
+    const canvas = document.getElementById("scanCaptureCanvas");
+    const ctx = canvas.getContext("2d");
+    const vw = videoEl.videoWidth;
+    const vh = videoEl.videoHeight;
+    const swap = rotationDeg === 90 || rotationDeg === 270;
+    canvas.width = swap ? vh : vw;
+    canvas.height = swap ? vw : vh;
+
+    ctx.save();
+    ctx.filter = computeCssFilter();
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate((rotationDeg * Math.PI) / 180);
+    ctx.drawImage(videoEl, -vw / 2, -vh / 2, vw, vh);
+    ctx.restore();
+
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+    const titel = document.getElementById("scanTitle").value.trim() || `Scan ${new Date().toISOString().slice(11, 19)}`;
+    const scanObj = { id: "scan-" + Date.now(), titel, time: new Date().toISOString().slice(0, 16).replace("T", " "), url: dataUrl };
+    state.scans.unshift(scanObj);
+
+    if (document.getElementById("chkAutoInsertScan").checked) {
+      state.fragments.push({ id: "f-" + Date.now(), text: `![${titel}](${dataUrl})` });
     }
 
-    container.innerHTML = doc.fragments.map((f, idx) => `
-      <div class="fragment-box" data-fid="${escHtml(f.id)}">
-        <div class="fragment-header">
-          <span><strong>Vak #${idx + 1}</strong></span>
-          <div style="display:flex; gap:0.3rem;">
-            <button type="button" class="btn-sm" data-act="up" ${idx === 0 ? "disabled" : ""} aria-label="Omhoog">&uarr;</button>
-            <button type="button" class="btn-sm" data-act="down" ${idx === doc.fragments.length - 1 ? "disabled" : ""} aria-label="Omlaag">&darr;</button>
-            <button type="button" class="btn-sm btn-danger" data-act="del" aria-label="Verwijder vak">&times;</button>
+    document.getElementById("scanTitle").value = "";
+    saveState();
+    renderScans();
+    renderFragments();
+    updateViewer();
+    showToast(`Scan '${titel}' vastgelegd en opgeslagen.`);
+  });
+
+  function renderScans() {
+    const gal = document.getElementById("scanGallery");
+    document.getElementById("scanCount").textContent = state.scans.length;
+    if (state.scans.length === 0) {
+      gal.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center;">Nog geen scans gemaakt.</p>`;
+      return;
+    }
+    gal.innerHTML = state.scans.map(s => `
+      <div class="scan-card">
+        <img src="${s.url}" alt="${escHtml(s.titel)}">
+        <div class="scan-card-body">
+          <strong>${escHtml(s.titel)}</strong>
+          <span style="color:var(--text-muted);">${escHtml(s.time)}</span>
+          <div style="display:flex; gap:0.35rem; margin-top:0.25rem;">
+            <button type="button" class="btn-sm btn-primary" data-ins-scan="${escHtml(s.id)}">In Document</button>
+            <button type="button" class="btn-sm" data-dl-scan="${escHtml(s.id)}">JPG</button>
+            <button type="button" class="btn-sm" data-del-scan="${escHtml(s.id)}" style="color:var(--meekrab);">&times;</button>
           </div>
         </div>
-        <textarea class="frag-ta" rows="4">${escHtml(f.text)}</textarea>
       </div>
     `).join("");
 
-    container.querySelectorAll(".fragment-box").forEach(box => {
+    gal.querySelectorAll("[data-ins-scan]").forEach(b => b.addEventListener("click", () => {
+      const s = state.scans.find(x => x.id === b.dataset.insScan);
+      if (!s) return;
+      state.fragments.push({ id: "f-" + Date.now(), text: `![${s.titel}](${s.url})` });
+      saveState(); renderFragments(); updateViewer();
+      showToast(`Scan '${s.titel}' ingevoegd.`);
+    }));
+
+    gal.querySelectorAll("[data-dl-scan]").forEach(b => b.addEventListener("click", () => {
+      const s = state.scans.find(x => x.id === b.dataset.dlScan);
+      if (!s) return;
+      const a = document.createElement("a");
+      a.href = s.url; a.download = `${s.titel.replace(/[^a-z0-9_-]/gi, "_")}.jpg`; a.click();
+    }));
+
+    gal.querySelectorAll("[data-del-scan]").forEach(b => b.addEventListener("click", () => {
+      state.scans = state.scans.filter(x => x.id !== b.dataset.delScan);
+      saveState(); renderScans();
+    }));
+  }
+
+  /* =========================================================================
+     5. DOCUMENT EDITOR & LIVE VIEWER
+     ========================================================================= */
+  function renderMarkdown(md) {
+    return String(md || "").replace(/\r\n/g, "\n").split("\n").map(line => {
+      let s = escHtml(line);
+      s = s.replace(/!\[([^\]]*)\]\((data:image\/[^)]+|https?:\/\/[^)]+)\)/g, '<figure><img src="$2" alt="$1"><figcaption>$1</figcaption></figure>');
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      if (s.startsWith("### ")) return `<h3>${s.slice(4)}</h3>`;
+      if (s.startsWith("## ")) return `<h2>${s.slice(3)}</h2>`;
+      if (s.startsWith("# ")) return `<h1>${s.slice(2)}</h1>`;
+      if (!s.trim()) return "";
+      if (s.startsWith("<figure>")) return s;
+      return `<p>${s}</p>`;
+    }).join("");
+  }
+
+  function renderFragments() {
+    const list = document.getElementById("fragmentList");
+    document.getElementById("fragCount").textContent = state.fragments.length;
+    list.innerHTML = state.fragments.map((f, i) => `
+      <div class="fragment-box" data-fid="${escHtml(f.id)}">
+        <div class="fragment-header">
+          <span><strong>Vak #${i + 1}</strong></span>
+          <div style="display:flex; gap:0.3rem;">
+            <button type="button" class="btn-sm" data-act="up" ${i === 0 ? "disabled" : ""}>&uarr;</button>
+            <button type="button" class="btn-sm" data-act="down" ${i === state.fragments.length - 1 ? "disabled" : ""}>&darr;</button>
+            <button type="button" class="btn-sm" data-act="del" style="color:var(--meekrab);">&times;</button>
+          </div>
+        </div>
+        <textarea class="frag-ta" rows="3">${escHtml(f.text)}</textarea>
+      </div>
+    `).join("");
+
+    list.querySelectorAll(".fragment-box").forEach(box => {
       const fid = box.dataset.fid;
-      const ta = box.querySelector(".frag-ta");
-      ta.addEventListener("input", () => {
-        const item = doc.fragments.find(x => x.id === fid);
-        if (item) { item.text = ta.value; saveState(); updateViewers(); }
+      box.querySelector(".frag-ta").addEventListener("input", (e) => {
+        const item = state.fragments.find(x => x.id === fid);
+        if (item) { item.text = e.target.value; saveState(); updateViewer(); }
       });
-      box.querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const i = doc.fragments.findIndex(x => x.id === fid);
-          if (i === -1) return;
-          const act = btn.dataset.act;
-          if (act === "up" && i > 0) [doc.fragments[i - 1], doc.fragments[i]] = [doc.fragments[i], doc.fragments[i - 1]];
-          else if (act === "down" && i < doc.fragments.length - 1) [doc.fragments[i + 1], doc.fragments[i]] = [doc.fragments[i], doc.fragments[i + 1]];
-          else if (act === "del") doc.fragments.splice(i, 1);
-          saveState();
-          renderFragments();
-          updateViewers();
-        });
-      });
+      box.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+        const idx = state.fragments.findIndex(x => x.id === fid);
+        if (idx === -1) return;
+        const a = btn.dataset.act;
+        if (a === "up" && idx > 0) [state.fragments[idx - 1], state.fragments[idx]] = [state.fragments[idx], state.fragments[idx - 1]];
+        else if (a === "down" && idx < state.fragments.length - 1) [state.fragments[idx + 1], state.fragments[idx]] = [state.fragments[idx], state.fragments[idx + 1]];
+        else if (a === "del") state.fragments.splice(idx, 1);
+        saveState(); renderFragments(); updateViewer();
+      }));
     });
   }
 
-  async function updateViewers() {
-    const doc = getActiveDossier();
-    const rawMd = doc ? doc.fragments.map(f => f.text).join("\n\n") : "";
-    const html = renderMarkdownToHtml(rawMd);
-    const hash = await sha256Hex(rawMd);
-    const words = rawMd.trim() ? rawMd.trim().split(/\s+/).length : 0;
-
-    document.getElementById("splitViewer").innerHTML = html || "<p><em>Leeg document.</em></p>";
-    document.getElementById("fullViewer").innerHTML = html || "<p><em>Leeg document.</em></p>";
+  async function updateViewer() {
+    const md = state.fragments.map(f => f.text).join("\n\n");
+    const html = renderMarkdown(md);
+    document.getElementById("liveDocViewer").innerHTML = html || "<p><em>Leeg document.</em></p>";
     document.getElementById("printOnlyRoot").innerHTML = html;
-    document.getElementById("globalHashBar").textContent = "SHA-256: " + hash;
-    document.getElementById("wordCountBadge").textContent = `${words} woorden`;
+    document.getElementById("docHashBar").textContent = "SHA-256: " + (await sha256Hex(md));
   }
 
-  document.getElementById("btnAddFragment").addEventListener("click", () => {
-    const doc = getActiveDossier();
-    if (!doc) { showToast("Selecteer of maak eerst een dossier aan."); return; }
-    doc.fragments.push({ id: "f-" + Date.now(), text: "## Nieuw fragment\n" });
-    saveState();
-    renderFragments();
-    updateViewers();
+  document.getElementById("btnAddFrag").addEventListener("click", () => {
+    state.fragments.push({ id: "f-" + Date.now(), text: "## Nieuw fragment\n" });
+    saveState(); renderFragments(); updateViewer();
   });
 
-  document.getElementById("fileInput").addEventListener("change", async (e) => {
-    const doc = getActiveDossier();
-    if (!doc) { showToast("Maak eerst een dossier aan."); return; }
-    const files = Array.from(e.target.files || []);
-    let added = 0;
-    for (const file of files) {
+  document.getElementById("docFileInput").addEventListener("change", async (e) => {
+    for (const file of Array.from(e.target.files || [])) {
       const txt = await file.text();
       txt.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).forEach((p, idx) => {
-        doc.fragments.push({ id: `f-${Date.now()}-${added}-${idx}`, text: p });
-        added++;
+        state.fragments.push({ id: `f-${Date.now()}-${idx}`, text: p });
       });
     }
     e.target.value = "";
-    saveState();
-    renderFragments();
-    updateViewers();
-    showToast(`${files.length} bestand(en) ingelezen (${added} vakken).`);
-  });
-
-  document.getElementById("btnRedactDoc").addEventListener("click", () => {
-    const doc = getActiveDossier();
-    if (!doc) return;
-    const extra = document.getElementById("redactTerms").value.split(",").map(s => s.trim()).filter(Boolean);
-    doc.fragments.forEach(f => {
-      let t = f.text;
-      t = t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[EMAIL_VERWIJDERD]");
-      t = t.replace(/(\+31|06|0[1-9][0-9])[\s-]?[0-9]{7,8}/g, "[TEL_VERWIJDERD]");
-      t = t.replace(/\b[1-9][0-9]{3}\s?[A-Za-z]{2}\b/g, "[POSTCODE_VERWIJDERD]");
-      extra.forEach(term => {
-        t = t.replace(new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "[GEPSEUDONIMISEERD]");
-      });
-      f.text = t;
-    });
-    saveState();
-    renderFragments();
-    updateViewers();
-    showToast("Actief dossier zwart gelakt.");
+    saveState(); renderFragments(); updateViewer();
+    showToast("Bestand(en) ingelezen.");
   });
 
   /* =========================================================================
-     6. MEERDERE BEELDEN (BATCH UPLOAD)
+     6. ICT BUGTRACKER RENDER & EXPORT
      ========================================================================= */
-  function renderImages() {
-    const grid = document.getElementById("imageGrid");
-    const filterFld = document.getElementById("imgFilterFolder").value || "ALLE";
-    document.getElementById("navImgCount").textContent = state.images.length;
+  function renderBugs() {
+    const filter = document.getElementById("bugFilter").value;
+    const openCount = state.bugs.filter(b => b.status === "Open").length;
+    document.getElementById("openBugCount").textContent = openCount;
+    document.getElementById("totalBugCount").textContent = state.bugs.length;
 
-    const list = state.images.filter(img => filterFld === "ALLE" || img.folderId === filterFld);
-    document.getElementById("imageCount").textContent = list.length;
-
-    if (list.length === 0) {
-      grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center;">Geen beelden in deze selectie.</p>`;
+    const rows = state.bugs.filter(b => filter === "ALLE" || b.status === filter);
+    const tbody = document.getElementById("bugTableBody");
+    if (rows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Geen meldingen gevonden.</td></tr>`;
       return;
     }
 
-    grid.innerHTML = list.map(img => {
-      const fld = state.folders.find(f => f.id === img.folderId);
-      return `
-        <div class="image-card">
-          <img src="${img.url}" alt="${escHtml(img.titel)}">
-          <div class="image-card-body">
-            <strong>${escHtml(img.titel)}</strong>
-            <span class="badge badge-info">/${fld ? escHtml(fld.name) : "root"}/</span>
-            ${img.bron ? `<span style="color:var(--text-muted); font-size:0.76rem;">Bron: ${escHtml(img.bron)}</span>` : ""}
-            <div style="display:flex; gap:0.35rem; margin-top:0.3rem;">
-              <button type="button" class="btn-sm btn-primary" data-ins-img="${escHtml(img.id)}">Voeg in Dossier</button>
-              <button type="button" class="btn-sm btn-danger" data-del-img="${escHtml(img.id)}" aria-label="Verwijder">&times;</button>
-            </div>
+    tbody.innerHTML = rows.map(b => `
+      <tr>
+        <td><strong>${escHtml(b.id)}</strong></td>
+        <td style="font-family:var(--font-mono); font-size:0.78rem;">${escHtml(b.time)}</td>
+        <td>${escHtml(b.category)}</td>
+        <td><span class="badge ${b.severity === "Hoog" ? "badge-meekrab" : "badge-info"}">${escHtml(b.severity)}</span></td>
+        <td>${escHtml(b.desc)}</td>
+        <td><span class="badge ${b.status === "Opgelost" ? "badge-ok" : "badge-warn"}">${escHtml(b.status)}</span></td>
+        <td>
+          <div style="display:flex; gap:0.35rem;">
+            <button type="button" class="btn-sm" data-toggle-bug="${escHtml(b.id)}">${b.status === "Open" ? "Oplossen" : "Heropen"}</button>
+            <button type="button" class="btn-sm" data-del-bug="${escHtml(b.id)}" style="color:var(--meekrab);">&times;</button>
           </div>
-        </div>
-      `;
-    }).join("");
+        </td>
+      </tr>
+    `).join("");
 
-    grid.querySelectorAll("[data-ins-img]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const doc = getActiveDossier();
-        const img = state.images.find(x => x.id === btn.dataset.insImg);
-        if (!doc || !img) return;
-        const cap = img.bron ? `${img.titel} (Bron: ${img.bron})` : img.titel;
-        doc.fragments.push({ id: "f-" + Date.now(), text: `![${cap}](${img.url})` });
-        saveState();
-        renderFragments();
-        updateViewers();
-        switchTab("sec-studio");
-        showToast(`Afbeelding '${img.titel}' ingevoegd.`);
-      });
-    });
+    tbody.querySelectorAll("[data-toggle-bug]").forEach(btn => btn.addEventListener("click", () => {
+      const b = state.bugs.find(x => x.id === btn.dataset.toggleBug);
+      if (b) { b.status = b.status === "Open" ? "Opgelost" : "Open"; saveState(); renderBugs(); }
+    }));
 
-    grid.querySelectorAll("[data-del-img]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.images = state.images.filter(x => x.id !== btn.dataset.delImg);
-        saveState();
-        renderImages();
-        showToast("Afbeelding verwijderd.");
-      });
-    });
+    tbody.querySelectorAll("[data-del-bug]").forEach(btn => btn.addEventListener("click", () => {
+      state.bugs = state.bugs.filter(x => x.id !== btn.dataset.delBug);
+      saveState(); renderBugs();
+    }));
   }
 
-  document.getElementById("imgFilterFolder").addEventListener("change", renderImages);
+  document.getElementById("bugFilter").addEventListener("change", renderBugs);
 
-  document.getElementById("formAddImages").addEventListener("submit", async (e) => {
+  document.getElementById("formAddBug").addEventListener("submit", (e) => {
     e.preventDefault();
-    const files = Array.from(document.getElementById("imgFiles").files || []);
-    if (!files.length) return;
-    const folderId = document.getElementById("imgFolderSelect").value;
-    const bron = document.getElementById("imgSource").value.trim();
-    const autoInsert = document.getElementById("imgAutoInsert").checked;
-    const doc = getActiveDossier();
+    logBug(
+      document.getElementById("bugCategory").value,
+      document.getElementById("bugSeverity").value,
+      document.getElementById("bugDesc").value.trim()
+    );
+    document.getElementById("bugDesc").value = "";
+    showToast("Melding opgeslagen in Bugtracker.");
+  });
 
-    const readAsDataUrl = (file) => new Promise((res) => {
-      const r = new FileReader();
-      r.onload = (ev) => res(ev.target.result);
-      r.readAsDataURL(file);
-    });
-
-    for (let i = 0; i < files.length; i++) {
-      const f = files[i];
-      const url = await readAsDataUrl(f);
-      const titel = f.name.replace(/\.[^.]+$/, "");
-      const imgObj = { id: `img-${Date.now()}-${i}`, folderId, titel, bron, url };
-      state.images.push(imgObj);
-      if (autoInsert && doc) {
-        const cap = bron ? `${titel} (Bron: ${bron})` : titel;
-        doc.fragments.push({ id: `f-img-${Date.now()}-${i}`, text: `![${cap}](${url})` });
-      }
-    }
-
-    e.target.reset();
-    saveState();
-    renderAll();
-    showToast(`${files.length} afbeelding(en) permanent opgeslagen.`);
+  document.getElementById("btnExportBugs").addEventListener("click", () => {
+    const md = "# ICT Bugtracker Log\n\n" + state.bugs.map(b => `- **${b.id}** [${b.status}] (${b.time} | ${b.category} | ${b.severity}): ${b.desc}`).join("\n");
+    dlFile("bugtracker-log.md", md, "text/markdown;charset=utf-8");
   });
 
   /* =========================================================================
-     7. EXPORT, ZERO-CDN ZIP & BACK-UP
+     7. EXPORT, BACK-UP & PRINT
      ========================================================================= */
-  function dlBlob(name, blob) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = name; a.click();
+  function dlFile(name, content, type = "text/plain;charset=utf-8") {
+    const url = URL.createObjectURL(new Blob([content], { type }));
+    const a = document.createElement("a"); a.href = url; a.download = name; a.click();
     URL.revokeObjectURL(url);
   }
-  function dlText(name, txt, type = "text/plain;charset=utf-8") {
-    dlBlob(name, new Blob([txt], { type }));
-  }
 
-  document.getElementById("dlActiveMd").addEventListener("click", () => {
-    const doc = getActiveDossier();
-    if (!doc) return;
-    dlText(`${doc.title.replace(/[^a-z0-9_-]/gi, "_")}.md`, doc.fragments.map(f => f.text).join("\n\n"), "text/markdown;charset=utf-8");
+  document.getElementById("dlMd").addEventListener("click", () => dlFile("onderzoek-dossier.md", state.fragments.map(f => f.text).join("\n\n"), "text/markdown;charset=utf-8"));
+  document.getElementById("dlHtml").addEventListener("click", () => dlFile("onderzoek-dossier.html", `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"></head><body>${document.getElementById("printOnlyRoot").innerHTML}</body></html>`, "text/html;charset=utf-8"));
+  document.getElementById("dlJson").addEventListener("click", () => dlFile("padmos-scanner-studio-backup.json", JSON.stringify(state, null, 2), "application/json;charset=utf-8"));
+  document.getElementById("dlSha").addEventListener("click", async () => {
+    const h = await sha256Hex(state.fragments.map(f => f.text).join("\n\n"));
+    dlFile("SHA256SUMS.txt", `${h}  onderzoek-dossier.md\n`);
   });
 
-  document.getElementById("dlActiveHtml").addEventListener("click", () => {
-    const doc = getActiveDossier();
-    if (!doc) return;
-    const html = `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><title>${escHtml(doc.title)}</title><style>body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1.25rem;line-height:1.65;}h1{border-bottom:3px solid #8B1515;}h2{color:#8B1515;}img{max-width:100%;}</style></head><body>${document.getElementById("printOnlyRoot").innerHTML}</body></html>`;
-    dlText(`${doc.title.replace(/[^a-z0-9_-]/gi, "_")}.html`, html, "text/html;charset=utf-8");
-  });
-
-  document.getElementById("dlActiveDoc").addEventListener("click", () => {
-    const doc = getActiveDossier();
-    if (!doc) return;
-    const word = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='[http://www.w3.org/TR/REC-html40](http://www.w3.org/TR/REC-html40)'><head><meta charset='utf-8'></head><body>${document.getElementById("printOnlyRoot").innerHTML}</body></html>`;
-    dlText(`${doc.title.replace(/[^a-z0-9_-]/gi, "_")}.doc`, word, "application/msword;charset=utf-8");
-  });
-
-  document.getElementById("dlShaSums").addEventListener("click", async () => {
-    const lines = [];
-    for (const d of state.dossiers) {
-      const fld = state.folders.find(f => f.id === d.folderId);
-      const md = d.fragments.map(f => f.text).join("\n\n");
-      const h = await sha256Hex(md);
-      lines.push(`${h}  ${fld ? fld.name : "root"}/${d.title.replace(/[^a-z0-9_-]/gi, "_")}.md`);
-    }
-    dlText("SHA256SUMS.txt", lines.join("\n") + "\n");
-    showToast("SHA256SUMS.txt gedownload.");
-  });
-
-  document.getElementById("dlZipAll").addEventListener("click", async () => {
-    const files = [];
-    const shaLines = [];
-
-    for (const d of state.dossiers) {
-      const fld = state.folders.find(f => f.id === d.folderId);
-      const folderName = fld ? fld.name : "overig";
-      const safeTitle = d.title.replace(/[^a-z0-9_-]/gi, "_").slice(0, 60) || d.id;
-      const md = d.fragments.map(f => f.text).join("\n\n");
-      const path = `pod-root/${folderName}/${safeTitle}.md`;
-      files.push({ path, content: md });
-      shaLines.push(`${await sha256Hex(md)}  ${path}`);
-    }
-
-    state.images.forEach((img, idx) => {
-      if (img.url.startsWith("data:image/")) {
-        const fld = state.folders.find(f => f.id === img.folderId);
-        const folderName = fld ? fld.name : "beelden";
-        const ext = img.url.slice(11, img.url.indexOf(";")) || "png";
-        const safeName = img.titel.replace(/[^a-z0-9_-]/gi, "_").slice(0, 45);
-        files.push({
-          path: `pod-root/${folderName}/beelden/${idx + 1}_${safeName}.${ext}`,
-          bytes: dataUrlToBytes(img.url)
-        });
-      }
-    });
-
-    files.push({ path: "pod-root/SHA256SUMS.txt", content: shaLines.join("\n") + "\n" });
-    dlBlob("padmos-onderzoek-mappenstructuur.zip", buildZipBlob(files));
-    showToast("Volledige mappenstructuur (.zip) gedownload.");
-  });
-
-  document.getElementById("dlJsonBackup").addEventListener("click", () => {
-    dlText("padmos-dossiers-backup.json", JSON.stringify(state, null, 2), "application/json;charset=utf-8");
-    showToast("JSON back-up gedownload.");
-  });
-
-  document.getElementById("importJsonFile").addEventListener("change", (e) => {
+  document.getElementById("importJson").addEventListener("change", (e) => {
     const file = e.target.files[0];
     if (!file) return;
     const r = new FileReader();
     r.onload = (ev) => {
       try {
         const parsed = JSON.parse(String(ev.target.result || ""));
-        if (parsed && Array.isArray(parsed.folders) && Array.isArray(parsed.dossiers)) {
-          state = parsed;
-          saveState();
-          renderAll();
-          showToast("JSON back-up hersteld.");
-        } else { showToast("Ongeldig back-upformaat."); }
-      } catch (err) { showToast("Fout bij lezen van JSON."); }
+        if (parsed && Array.isArray(parsed.fragments)) {
+          state = { fragments: parsed.fragments, scans: parsed.scans || [], bugs: parsed.bugs || [] };
+          saveState(); renderScans(); renderFragments(); renderBugs(); updateViewer();
+          showToast("Back-up succesvol hersteld.");
+        }
+      } catch (err) { logBug("Export / Print", "Normaal", "Ongeldig JSON back-upbestand."); }
     };
     r.readAsText(file, "UTF-8");
   });
 
-  document.getElementById("btnResetDb").addEventListener("click", () => {
-    askConfirm("Alle mappen, dossiers en beelden permanent wissen?", () => {
-      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      saveState();
-      renderAll();
-      showToast("Database hersteld naar standaard.");
-    });
-  });
+  document.getElementById("btnPrintClean").addEventListener("click", () => window.print());
 
-  /* NAVIGATIE, LETTERGROOTTE & PRINT */
-  function switchTab(id) {
-    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.section === id));
-    document.querySelectorAll(".tab-section").forEach(s => s.classList.toggle("active", s.id === id));
-  }
-  document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.section)));
-
-  function applyFont() {
-    document.documentElement.style.setProperty("--base-font", currentFontSize + "px");
-    document.getElementById("fontReset").textContent = currentFontSize + "px";
-  }
-  document.getElementById("fontDec").addEventListener("click", () => { currentFontSize = Math.max(15, currentFontSize - 1); applyFont(); });
-  document.getElementById("fontReset").addEventListener("click", () => { currentFontSize = 19; applyFont(); });
-  document.getElementById("fontInc").addEventListener("click", () => { currentFontSize = Math.min(24, currentFontSize + 1); applyFont(); });
-
-  document.getElementById("btnQuickPrint").addEventListener("click", () => window.print());
-  document.getElementById("btnReaderPrint").addEventListener("click", () => window.print());
-
-  function renderAll() {
-    renderFolderTree();
-    renderFragments();
-    renderImages();
-    updateViewers();
-  }
-
+  /* INIT */
   window.addEventListener("load", async () => {
-    applyFont();
     state = await loadState();
-    if (!dbInstance) document.getElementById("storageBadge").textContent = "localStorage Actief";
-    renderAll();
+    renderScans();
+    renderFragments();
+    renderBugs();
+    await updateViewer();
   });
 })();
 </script>
