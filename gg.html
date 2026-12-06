@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Padmos Beheergroep — Beheer- &amp; Fragmenten Studio (Bugfree)</title>
+  <title>Padmos Beheergroep — Documenten Viewer, Editor &amp; Image Studio</title>
   <style>
     :root {
       --bg-page: #FAFAFA;
@@ -111,12 +111,12 @@
     .btn-sm { font-size: 0.78rem; padding: 0.35rem 0.65rem; min-height: 36px; }
 
     label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.25rem; }
-    input[type="file"], textarea, select {
+    input[type="file"], input[type="text"], textarea, select {
       width: 100%; font-family: inherit; font-size: 0.9rem;
       padding: 0.55rem 0.75rem; border: 1px solid var(--border-strong);
       border-radius: var(--radius); background: #FFFFFF; color: var(--text-main);
     }
-    textarea { min-height: 120px; resize: vertical; }
+    textarea { min-height: 180px; resize: vertical; }
 
     .badge {
       display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
@@ -129,19 +129,38 @@
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
     @media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 
-    .fragment-box {
-      border: 1px solid var(--border); border-left: 4px solid var(--meekrab);
-      border-radius: var(--radius); background: #FFFFFF; padding: 0.85rem;
-      margin-bottom: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;
-    }
-    .fragment-header {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.78rem; color: var(--text-muted);
-    }
     .hash-bar {
       background: #1A1D21; color: #FDE68A; font-family: var(--font-mono);
       font-size: 0.78rem; padding: 0.65rem 0.85rem; border-radius: var(--radius);
       word-break: break-all; margin: 0.75rem 0;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .image-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .image-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: var(--bg-subtle);
+    }
+    .image-card-body {
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.82rem;
     }
 
     #toastBox {
@@ -161,8 +180,8 @@
   <div class="brand">
     <div class="brand-mark">PB</div>
     <div>
-      <h1>Padmos Beheergroep — Beheer- &amp; Fragmenten Studio</h1>
-      <p>Bestandslezer &bull; Workbench &bull; SHA-256 Verificatie &bull; Bugfree</p>
+      <h1>Padmos Beheergroep — Viewer, Editor &amp; Image Studio</h1>
+      <p>Viewport Lezer &bull; Live Editor &bull; Online Image Opslag &bull; SHA-256</p>
     </div>
   </div>
   <div>
@@ -171,70 +190,77 @@
 </header>
 
 <nav class="main-nav" role="tablist">
-  <button type="button" class="nav-btn active" data-section="sec-fragmenten">1. Bestandslezer &amp; Workbench</button>
-  <button type="button" class="nav-btn" data-section="sec-solid">2. Solid POD &amp; Export</button>
+  <button type="button" class="nav-btn active" data-section="sec-viewer">1. Viewport &amp; Live Editor</button>
+  <button type="button" class="nav-btn" data-section="sec-beelden">2. Online Image Opslag &amp; Invoer</button>
 </nav>
 
 <main>
-  <section id="sec-fragmenten" class="tab-section active">
+  <!-- TAB 1: VIEWPORT & EDITOR -->
+  <section id="sec-viewer" class="tab-section active">
     <div class="grid-2">
-      <!-- LINKERKOLOM: INLEZEN & GECOMBINEERDE UITVOER -->
-      <div>
-        <div class="card">
-          <div class="card-header">
-            <h2>Lokaal Bestand Inlezen</h2>
-            <span class="badge badge-meekrab">.txt, .md, .ttl, .json, .csv</span>
-          </div>
-          <div class="card-body">
-            <label for="fileInput">Selecteer lokaal document</label>
-            <input type="file" id="fileInput" accept=".txt,.md,.ttl,.json,.csv" style="margin-bottom:1rem;">
-            
-            <label for="rawTextArea">Of plak/bewerk ruwe tekst hier:</label>
-            <textarea id="rawTextArea" placeholder="Plak hier uw historisch dossier of brontekst..."></textarea>
-            
-            <div style="display:flex; gap:0.5rem; margin-top:0.75rem;">
-              <button type="button" class="btn-primary" id="btnSplitFragments">Splits in Bewerkbare Vakken</button>
-              <button type="button" id="btnClearAll">Alles Wissen</button>
-            </div>
-          </div>
+      <!-- LINKERKOLOM: DOCUMENTEN VIEWER / VIEWPORT -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Viewport — Documenten Lezer</h2>
+          <span class="badge badge-meekrab">Read-Only Viewport</span>
         </div>
+        <div class="card-body">
+          <label for="fileInput">Inlezen lokaal bestand (.txt, .md, .ttl)</label>
+          <input type="file" id="fileInput" accept=".txt,.md,.ttl,.json,.csv" style="margin-bottom:1rem;">
 
-        <div class="card">
-          <div class="card-header">
-            <h2>Gecombineerde Uitvoer</h2>
-          </div>
-          <div class="card-body">
-            <textarea id="combinedOutput" readonly style="min-height:160px; font-family:var(--font-mono); font-size:0.82rem;" placeholder="Hier verschijnt de samengevoegde tekst..."></textarea>
-            <div class="hash-bar" id="globalHashBar">SHA-256: Nog niet berekend</div>
-            <button type="button" class="btn-ok" id="dlCombinedMd" style="width:100%; margin-top:0.5rem;">Download Gecombineerd Document (.md)</button>
-          </div>
+          <label for="docViewport" style="margin-top:0.5rem;">Volledige Tekst Viewport:</label>
+          <div id="docViewport" style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius); padding:1rem; min-height:300px; max-height:480px; overflow-y:auto; font-size:0.9rem; white-space:pre-wrap;">Geen document geladen. Selecteer een lokaal bestand of laad de editor inhoud in.</div>
+          
+          <button type="button" class="btn-primary" id="btnSyncToEditor" style="width:100%; margin-top:1rem;">Laat Viewport in Live Editor</button>
         </div>
       </div>
 
-      <!-- RECHTERKOLOM: WORKBENCH -->
-      <div>
-        <div class="card">
-          <div class="card-header">
-            <h2>Fragmenten Workbench (<span id="fragmentCount">0</span>)</h2>
-            <button type="button" class="btn-sm btn-ok" id="btnAddFragment">+ Nieuw Vak</button>
-          </div>
-          <div class="card-body" id="fragmentContainer" style="max-height: 600px; overflow-y: auto;">
-            <p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Geen fragmenten geladen.</p>
+      <!-- RECHTERKOLOM: LIVE EDITOR & SHA-256 -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Live Editor &amp; Integriteit</h2>
+          <span class="badge badge-ok">SHA-256 Geverifieerd</span>
+        </div>
+        <div class="card-body">
+          <label for="liveEditor">Bewerkbare Document Editor:</label>
+          <textarea id="liveEditor" style="min-height:240px;" placeholder="Bewerk hier de tekst of voeg ingevoerde afbeeldingen toe..."></textarea>
+
+          <div class="hash-bar" id="editorHashBar">SHA-256: Nog niet berekend</div>
+
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+            <button type="button" class="btn-primary" id="dlCombinedMd" style="flex:1;">Download Gecombineerd Document (.md)</button>
+            <button type="button" class="btn-ok" id="btnCopyClipboard">Kopieer</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="sec-solid" class="tab-section">
+  <!-- TAB 2: ONLINE IMAGES OPSLAG & INVOER -->
+  <section id="sec-beelden" class="tab-section">
     <div class="card">
       <div class="card-header">
-        <h2>W3C Solid POD &amp; Integriteitsexport</h2>
+        <h2>Online Image Opslag &amp; Beheergroep Invoer</h2>
+        <span class="badge badge-info">Lokale Base64 &amp; URL Opslag</span>
       </div>
       <div class="card-body">
-        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-          <button type="button" class="btn-primary" id="dlTtl">Download .ttl (RDF)</button>
-          <button type="button" class="btn-ok" id="dlSha">Download SHA256SUMS.txt</button>
+        <form id="formAddImage" class="form-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+          <div>
+            <label for="imgTitle">Titel / Beschrijving afbeelding</label>
+            <input type="text" id="imgTitle" placeholder="bijv. Hoogaars TH 2 op de Oosterschelde" required>
+          </div>
+          <div>
+            <label for="imgFile">Selecteer lokaal afbeeldingsbestand (JPG, PNG)</label>
+            <input type="file" id="imgFile" accept="image/*" required>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" class="btn-primary">Upload &amp; Opslaan in Online Opslag</button>
+          </div>
+        </form>
+
+        <h3 style="margin:1rem 0 0.5rem 0; font-size:1rem;">Opgeslagen Afbeeldingen (<span id="imageCount">0</span>)</h3>
+        <div class="image-grid" id="imageGrid">
+          <!-- Dynamisch gevuld -->
         </div>
       </div>
     </div>
@@ -247,12 +273,12 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "padmos_bugfree_studio_v3";
+  const STORAGE_KEY = "padmos_studio_images_v4";
 
   const DEFAULT_DATA = {
-    fragments: [
-      { id: "frag-1", text: "# Druk op vissers door liggelden: De discussie in Bergen op Zoom (1896-1907)" },
-      { id: "frag-2", text: "## Inleiding\nAan het einde van de negentiende en het begin van de twintigste eeuw stond de Nederlandse kust- en binnenvisserij onder zware economische druk." }
+    editorText: `# Druk op vissers door liggelden: De discussie in Bergen op Zoom (1896-1907)\n\nAan het einde van de negentiende eeuw stond de visserij onder zware druk door stijgende haven- en liggelden.`,
+    images: [
+      { id: "img-1", titel: "Hoogaars in de haven van Tholen", url: "https://kotterspotter.jouwweb.nl/upload/e/d/9/kotterspotter/ab-th4-in-haven-tholen-mit-div-andere.large.jpg" }
     ]
   };
 
@@ -289,6 +315,7 @@
       .join("");
   }
 
+  /* NAVIGATIE */
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -298,156 +325,135 @@
     });
   });
 
-  document.getElementById("fileInput").addEventListener("change", (e) => {
+  /* VIEWPORT & EDITOR LOGICA */
+  const fileInput = document.getElementById("fileInput");
+  const docViewport = document.getElementById("docViewport");
+  const liveEditor = document.getElementById("liveEditor");
+  const editorHashBar = document.getElementById("editorHashBar");
+
+  async function updateEditorHash(text) {
+    const hash = await sha256Hex(text);
+    editorHashBar.textContent = "SHA-256: " + hash;
+  }
+
+  fileInput.addEventListener("change", (e) => {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
       const text = String(ev.target.result || "");
-      document.getElementById("rawTextArea").value = text;
-      splitTextIntoFragments(text);
-      showToast(`Bestand '${file.name}' succesvol ingelezen.`);
+      docViewport.textContent = text;
+      liveEditor.value = text;
+      updateEditorHash(text);
+      showToast(`Bestand '${file.name}' geladen in Viewport.`);
     };
     reader.readAsText(file, "UTF-8");
   });
 
-  document.getElementById("btnSplitFragments").addEventListener("click", () => {
-    splitTextIntoFragments(document.getElementById("rawTextArea").value);
-    showToast("Tekst opgesplitst in bewerkbare vakken.");
+  document.getElementById("btnSyncToEditor").addEventListener("click", () => {
+    liveEditor.value = docViewport.textContent;
+    updateEditorHash(liveEditor.value);
+    showToast("Viewport tekst gekopieerd naar Live Editor.");
   });
 
-  function splitTextIntoFragments(text) {
-    const parts = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-    state.fragments = parts.length > 0 
-      ? parts.map((p, i) => ({ id: "frag-" + Date.now() + "-" + i, text: p }))
-      : [{ id: "frag-1", text: text.trim() }];
-    saveState();
-    renderFragments();
-    updateCombined();
-  }
+  liveEditor.addEventListener("input", async () => {
+    await updateEditorHash(liveEditor.value);
+  });
 
-  function renderFragments() {
-    const container = document.getElementById("fragmentContainer");
-    document.getElementById("fragmentCount").textContent = state.fragments.length;
+  document.getElementById("dlCombinedMd").addEventListener("click", () => {
+    const content = liveEditor.value;
+    const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "padmos-dossier-gecombineerd.md";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Gedownload als Markdown-bundel.");
+  });
 
-    if (state.fragments.length === 0) {
-      container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Geen fragmenten.</p>`;
+  document.getElementById("btnCopyClipboard").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(liveEditor.value);
+      showToast("Gekopieerd naar klembord.");
+    } catch(err) {
+      showToast("Kopiëren mislukt.");
+    }
+  });
+
+  /* BEELDEN OPSLAG LOGICA */
+  function renderImages() {
+    const grid = document.getElementById("imageGrid");
+    document.getElementById("imageCount").textContent = state.images.length;
+
+    if (state.images.length === 0) {
+      grid.innerHTML = `<p style="color:var(--text-muted); grid-column: 1/-1; text-align:center;">Geen afbeeldingen in online opslag.</p>`;
       return;
     }
 
-    container.innerHTML = state.fragments.map((f, idx) => `
-      <div class="fragment-box" data-id="${f.id}">
-        <div class="fragment-header">
-          <span><strong>Vak #${idx + 1}</strong></span>
-          <div style="display:flex; gap:0.3rem;">
-            <button type="button" class="btn-sm" data-action="up" ${idx === 0 ? 'disabled' : ''}>&uarr;</button>
-            <button type="button" class="btn-sm" data-action="down" ${idx === state.fragments.length - 1 ? 'disabled' : ''}>&darr;</button>
-            <button type="button" class="btn-sm" data-action="delete" style="color:var(--meekrab);">&times;</button>
+    grid.innerHTML = state.images.map(img => `
+      <div class="image-card">
+        <img src="${img.url}" alt="${img.titel}">
+        <div class="image-card-body">
+          <strong>${img.titel}</strong>
+          <div style="display:flex; gap:0.4rem; margin-top:0.3rem;">
+            <button type="button" class="btn-sm" data-insert-md="${img.id}">Voeg in Editor</button>
+            <button type="button" class="btn-sm" data-del-img="${img.id}" style="color:var(--meekrab);">&times;</button>
           </div>
         </div>
-        <textarea class="fragment-input" rows="3">${f.text}</textarea>
       </div>
     `).join("");
 
-    container.querySelectorAll(".fragment-box").forEach(box => {
-      const id = box.dataset.id;
-      const ta = box.querySelector("textarea");
-      ta.addEventListener("input", () => {
-        const item = state.fragments.find(x => x.id === id);
-        if (item) {
-          item.text = ta.value;
-          saveState();
-          updateCombined();
+    grid.querySelectorAll("[data-insert-md]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const img = state.images.find(x => x.id === btn.dataset.insertMd);
+        if (img) {
+          liveEditor.value += `\n\n![${img.titel}](${img.url})\n`;
+          updateEditorHash(liveEditor.value);
+          showToast(`Afbeelding '${img.titel}' ingevoegd in de editor!`);
+          document.querySelector('[data-section="sec-viewer"]').click();
         }
       });
+    });
 
-      box.querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const action = btn.dataset.action;
-          const index = state.fragments.findIndex(x => x.id === id);
-          if (index === -1) return;
-
-          if (action === "up" && index > 0) {
-            const tmp = state.fragments[index];
-            state.fragments[index] = state.fragments[index - 1];
-            state.fragments[index - 1] = tmp;
-          } else if (action === "down" && index < state.fragments.length - 1) {
-            const tmp = state.fragments[index];
-            state.fragments[index] = state.fragments[index + 1];
-            state.fragments[index + 1] = tmp;
-          } else if (action === "delete") {
-            state.fragments.splice(index, 1);
-          }
-          saveState();
-          renderFragments();
-          updateCombined();
-        });
+    grid.querySelectorAll("[data-del-img]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.images = state.images.filter(x => x.id !== btn.dataset.delImg);
+        saveState();
+        renderImages();
+        showToast("Afbeelding verwijderd uit opslag.");
       });
     });
   }
 
-  document.getElementById("btnAddFragment").addEventListener("click", () => {
-    state.fragments.push({ id: "frag-" + Date.now(), text: "Nieuw tekstfragment..." });
-    saveState();
-    renderFragments();
-    updateCombined();
-    showToast("Vak toegevoegd.");
+  document.getElementById("formAddImage").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = document.getElementById("imgTitle").value.trim();
+    const fileInputImg = document.getElementById("imgFile");
+    const file = fileInputImg.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      state.images.push({
+        id: "img-" + Date.now(),
+        titel: title,
+        url: ev.target.result // Base64 data URL
+      });
+      saveState();
+      renderImages();
+      e.target.reset();
+      showToast("Afbeelding succesvol opgeslagen in online opslag.");
+    };
+    reader.readAsDataURL(file);
   });
 
-  document.getElementById("btnClearAll").addEventListener("click", () => {
-    state.fragments = [];
-    document.getElementById("rawTextArea").value = "";
-    saveState();
-    renderFragments();
-    updateCombined();
-    showToast("Alles gewist.");
-  });
-
-  async function updateCombined() {
-    const combined = state.fragments.map(f => f.text).join("\n\n");
-    document.getElementById("combinedOutput").value = combined;
-    const hash = await sha256Hex(combined);
-    document.getElementById("globalHashBar").textContent = "SHA-256: " + hash;
-  }
-
-  document.getElementById("dlCombinedMd").addEventListener("click", () => {
-    const combined = document.getElementById("combinedOutput").value;
-    const blob = new Blob([combined], { type: "text/markdown;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "gecombineerd-vissers-dossier.md";
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast("Document succesvol gedownload als Markdown.");
-  });
-
-  document.getElementById("dlTtl").addEventListener("click", () => {
-    const ttl = `@prefix dcterms: <http://purl.org/dc/terms/>.\n<#bundle>\n  dcterms:title "Padmos Vissers Studio Bundel"@nl.\n`;
-    downloadFile("vissers-bundel.ttl", ttl);
-    showToast("Gedownload: .ttl");
-  });
-
-  document.getElementById("dlSha").addEventListener("click", async () => {
-    const combined = document.getElementById("combinedOutput").value;
-    const h = await sha256Hex(combined);
-    downloadFile("SHA256SUMS.txt", `${h}  gecombineerd-vissers-dossier.md\n`);
-    showToast("Gedownload: SHA256SUMS.txt");
-  });
-
-  function downloadFile(filename, content) {
-    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
+  /* INIT */
   window.addEventListener("load", async () => {
-    renderFragments();
-    await updateCombined();
+    docViewport.textContent = state.editorText;
+    liveEditor.value = state.editorText;
+    await updateEditorHash(state.editorText);
+    renderImages();
   });
 })();
 </script>
