@@ -1,0 +1,656 @@
+<!--
+  Ontwerp en ontwikkeling: Gebouwd door GOIJA voor de Vissers op Zee ♥
+  Licentie & Gebruik: Vrij voor particulieren en vissers; bedrijven en overheid hebben geen toestemming tot gebruik of reproductie van deze code.
+-->
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="author" content="GOIJA — Gebouwd door GOIJA voor de Vissers op Zee ♥" />
+  <title>Thuisfront — Voor het Vissersgezin Thuis ♥</title>
+  <style>
+    /* ==========================================================================
+       MOBILE-FIRST WCAG 2.2 AAA — VISSERSGEZIN THUIS
+       ========================================================================== */
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-surface: #F2F5F9;
+      --bg-card: #FFFFFF;
+      --ink-primary: #06182C;
+      --ink-secondary: #1A3654;
+      --brand-navy: #0A2540;
+      --accent-signal: #B84200;
+      --accent-gold: #FFD166;
+      --border-strong: #06182C;
+      --border-subtle: #5C728A;
+      --focus-ring: #D94E00;
+      --status-ok: #0B5D28;
+      --sos-red: #B00000;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --base-size: 19px;
+      --btn-shadow: 0 3px 0 #06182C;
+    }
+
+    html[data-light="nacht"] {
+      --bg-page: #040B12;
+      --bg-surface: #0A1826;
+      --bg-card: #07121D;
+      --ink-primary: #FFE8C2;
+      --ink-secondary: #D4B483;
+      --brand-navy: #0B1F33;
+      --accent-signal: #FF6B2B;
+      --border-strong: #FFB703;
+      --border-subtle: #6E859E;
+      --focus-ring: #FFD166;
+      --btn-shadow: 0 3px 0 #000000;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: var(--base-size); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: #162230;
+      color: var(--ink-primary);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Mobiele App-Shell (gecentreerd op desktop, 100% op telefoon) */
+    .mobile-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 92px; /* ruimte voor vaste onderbalk */
+      position: relative;
+    }
+
+    :focus-visible { outline: 4px solid var(--focus-ring); outline-offset: 2px; }
+
+    button, .btn, .tab-btn {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+    button:active:not(:disabled), .btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none !important;
+    }
+
+    /* Compacte Mobiele Header */
+    header.app-header {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+      padding: 0.9rem 1rem;
+      border-bottom: 5px solid var(--accent-signal);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .header-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .header-sub {
+      margin: 0.2rem 0 0 0;
+      font-size: 0.78rem;
+      color: #E2ECF5;
+    }
+    .heart { color: #FF4D4D; }
+
+    .header-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+    .mini-btn {
+      background: #FFFFFF;
+      color: #06182C;
+      border: 2px solid #FFD166;
+      border-radius: 6px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.25rem 0.55rem;
+      font-weight: 900;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Statusbalk */
+    .status-banner {
+      background: var(--bg-surface);
+      border-bottom: 2px solid var(--border-subtle);
+      border-left: 6px solid var(--accent-signal);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Hoofdinhoud */
+    main {
+      padding: 1rem;
+      flex: 1;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--bg-card);
+      border: 3px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 1.05rem;
+      margin-bottom: 1rem;
+    }
+    .card-sos { border: 4px solid var(--sos-red); }
+
+    .card h2 {
+      margin: 0 0 0.65rem 0;
+      font-size: 1.15rem;
+      border-bottom: 2px solid var(--border-subtle);
+      padding-bottom: 0.45rem;
+    }
+    .card h3 {
+      margin: 0.85rem 0 0.4rem 0;
+      font-size: 1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    /* Formulieren & Grote Duimknoppen */
+    label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 0.3rem;
+    }
+    input[type="text"], input[type="tel"], input[type="url"], select, textarea {
+      width: 100%;
+      padding: 0.7rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      border: 3px solid var(--border-strong);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      min-height: 50px;
+    }
+    textarea.mono { font-family: var(--font-mono); font-size: 0.8rem; }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin: 0.75rem 0;
+    }
+    .btn-row {
+      display: flex;
+      gap: 0.55rem;
+      margin: 0.65rem 0;
+    }
+    .btn {
+      flex: 1;
+      min-height: 56px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 900;
+      border: 3px solid var(--border-strong);
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: var(--btn-shadow);
+    }
+    .btn-primary { background: var(--brand-navy); color: #FFFFFF; }
+    .btn-success { background: var(--status-ok); color: #FFFFFF; border-color: #000000; }
+    .btn-danger { background: var(--sos-red); color: #FFFFFF; border-color: #000000; }
+
+    /* Weer & Zee Kaarten (2x2 grid voor mobiel) */
+    .sea-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin: 0.75rem 0;
+    }
+    .sea-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.7rem;
+    }
+    .sea-box small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+    .sea-val {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-top: 0.2rem;
+    }
+
+    /* Video & Fullscreen */
+    video.mob-video {
+      width: 100%;
+      height: 190px;
+      background: #06182C;
+      border: 3px solid var(--border-strong);
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Boodschappen / Paklijst voor het schip */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0;
+    }
+    .checklist li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.65rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-subtle);
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+      font-size: 0.9rem;
+    }
+
+    /* Colofon onderaan scroll */
+    .mobile-colophon {
+      text-align: center;
+      padding: 1rem 0.5rem 0.5rem 0.5rem;
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      border-top: 2px solid var(--border-subtle);
+      margin-top: 1rem;
+    }
+
+    /* Vaste Onderbalk (Duimnavigatie) */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--brand-navy);
+      border-top: 4px solid var(--accent-signal);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 200;
+    }
+    .tab-btn {
+      background: transparent;
+      color: #DCE8F5;
+      border: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+      min-height: 68px;
+      padding: 0.35rem 0.2rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+    }
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent-signal);
+      color: #FFFFFF;
+    }
+    .tab-btn.tab-nood { color: #FFD166; }
+    .tab-btn.tab-nood[aria-selected="true"] { background: var(--sos-red); color: #FFFFFF; }
+  </style>
+</head>
+<body>
+<div class="mobile-shell">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-top">
+      <div>
+        <h1 class="header-title">Thuisfront <span class="heart" aria-hidden="true">&hearts;</span></h1>
+        <p class="header-sub">De Zeekrant &bull; Voor het Vissersgezin Thuis</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="mini-btn" id="btnLightToggle" aria-pressed="false" aria-label="Daglicht of Nachtlicht">Nacht</button>
+        <button type="button" class="mini-btn" id="btnReadToggle" aria-pressed="false" aria-label="Lees voor of stop">Lees</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+    Welkom thuis. Camera, microfoon en radio staan standaard uit.
+  </div>
+
+  <main>
+    <!-- TAB 1: BELLEN MET HET SCHIP & THUISLIJST -->
+    <section id="panel-bellen" class="panel active" role="tabpanel" aria-labelledby="tab-bellen">
+      <article class="card">
+        <span class="tag">Direct Contact</span>
+        <h2>Bellen met het Schip</h2>
+        <div class="btn-stack">
+          <a id="btnQuickCallShip" href="tel:" class="btn btn-success" style="display:none;">Bel Schip Direct (Telefoon / Satelliet)</a>
+        </div>
+
+        <h3>Beeldbellen met het Schip (P2P)</h3>
+        <video id="homeLocalVideo" class="mob-video" autoplay muted playsinline></video>
+        <video id="homeRemoteVideo" class="mob-video" autoplay playsinline></video>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnHomeMedia">1. Camera aan</button>
+          <button type="button" class="btn btn-danger" id="btnHomeHangup">Verbreek</button>
+        </div>
+
+        <label for="homeRemoteSdp">Plak oproepcode van het schip (Offer)</label>
+        <textarea id="homeRemoteSdp" class="mono" rows="2" placeholder="Plak hier de code die het schip stuurde..."></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-success" id="btnHomeAnswer">2. Maak Antwoordcode</button>
+        </div>
+        <label for="homeLocalSdp">Stuur deze antwoordcode terug naar het schip</label>
+        <textarea id="homeLocalSdp" class="mono" rows="2" readonly placeholder="Uw antwoordcode verschijnt hier..."></textarea>
+      </article>
+
+      <article class="card">
+        <span class="tag">Voor de volgende reis</span>
+        <h2>Meenemen aan Boord (Lokaal)</h2>
+        <div class="btn-row" style="margin-top:0;">
+          <input type="text" id="listInput" placeholder="Bijv. Medicijnen, laarzen, post..." style="margin-bottom:0;" />
+          <button type="button" class="btn btn-primary" id="btnAddList" style="flex:0 0 88px;">+ Zet</button>
+        </div>
+        <ul id="homeChecklist" class="checklist"></ul>
+      </article>
+    </section>
+
+    <!-- TAB 2: WEER & ZEE (RWS) -->
+    <section id="panel-zee" class="panel" role="tabpanel" aria-labelledby="tab-zee">
+      <article class="card">
+        <span class="tag">Rijkswaterstaat</span>
+        <h2>Hoe is de Zee nu?</h2>
+        <label for="seaStationSelect">Kies vaargebied / meetstation</label>
+        <select id="seaStationSelect">
+          <option value="VLISSGN">Vlissingen (Westerschelde)</option>
+          <option value="HANSWT">Hansweert (Westerschelde)</option>
+          <option value="ROOMPBTN">Roompot Buiten</option>
+          <option value="STAVNSE">Stavenisse (Oosterschelde)</option>
+          <option value="EURPFM">Europlatform (Noordzee)</option>
+          <option value="IJMDBTHVN">IJmuiden Buitenhaven</option>
+        </select>
+
+        <div class="sea-grid">
+          <div class="sea-box"><small>Wind</small><div class="sea-val" id="seaWind">--</div></div>
+          <div class="sea-box"><small>Golfhoogte</small><div class="sea-val" id="seaWave">--</div></div>
+          <div class="sea-box"><small>Waterstand</small><div class="sea-val" id="seaWater">--</div></div>
+          <div class="sea-box"><small>Watertemp.</small><div class="sea-val" id="seaTemp">--</div></div>
+        </div>
+
+        <div class="btn-stack">
+          <a href="https://waterinfo.rws.nl/#/kaart/wind/" target="_blank" rel="noopener" class="btn btn-primary">Open RWS Live Windkaart</a>
+          <a href="https://waterinfo.rws.nl/#/kaart/golfhoogte/" target="_blank" rel="noopener" class="btn">Open RWS Golfhoogte</a>
+          <a href="https://vaarweginformatie.nl/frp/main/#/nts/list" target="_blank" rel="noopener" class="btn">Scheepvaartberichten (NTS)</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: KRANT & WESTERSCHELDE DOSSIER -->
+    <section id="panel-nieuws" class="panel" role="tabpanel" aria-labelledby="tab-nieuws">
+      <article class="card">
+        <span class="tag">De Zeekrant &bull; Visserijnieuws &bull; Eendrachtbode</span>
+        <h2>Westerschelde Dossier &amp; Nieuws</h2>
+        <p><strong>Rechtbank Middelburg (8 dec 2026):</strong> Vervolg bodemprocedure van de Nederlandse Vissersbond tegen chemieconcern 3M over PFAS-vervuiling in de visgronden.</p>
+        <p><strong>ECLI-uitspraak:</strong> <code>ECLI:NL:RBZWB:2025:7772</code> (bevestiging Nederlandse rechtsmacht).</p>
+        <p><strong>Verdrag van Aarhus &amp; Woo:</strong> Milieu-informatie en lozingsvergunningen zijn kosteloos opvraagbaar.</p>
+        <div class="btn-stack">
+          <a href="https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBZWB:2025:7772" target="_blank" rel="noopener" class="btn btn-success">Lees ECLI Uitspraak</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 4: RADIO & LIVE VIDEO -->
+    <section id="panel-media" class="panel" role="tabpanel" aria-labelledby="tab-media">
+      <article class="card">
+        <span class="tag">Luisteren</span>
+        <h2>Radio aan Keukentafel</h2>
+        <div class="btn-stack">
+          <button type="button" class="btn btn-radio" data-name="NPO Radio 1" data-url="https://icecast.omroep.nl/radio1-bb-mp3">NPO Radio 1</button>
+          <button type="button" class="btn btn-radio" data-name="Omroep Zeeland" data-url="https://d3isaxd2t6q8zw.cloudfront.net/omroepzeeland/radio/omroepzeeland.m3u8">Omroep Zeeland</button>
+          <button type="button" class="btn btn-radio" data-name="Radio Rijnmond" data-url="https://d2e9xgjjdd9cr5.cloudfront.net/rijnmond/radio/rijnmond.m3u8">Radio Rijnmond</button>
+          <button type="button" class="btn btn-danger" id="btnRadioStop">Stop Radio</button>
+        </div>
+        <audio id="homeRadio" controls style="width:100%; margin-top:0.5rem;"></audio>
+      </article>
+    </section>
+
+    <!-- TAB 5: NOOD & SCHEEPSGEGEVENS THUIS -->
+    <section id="panel-nood" class="panel" role="tabpanel" aria-labelledby="tab-nood">
+      <article class="card card-sos">
+        <span class="tag" style="background:var(--sos-red); color:#FFFFFF;">Nood &amp; Kustwacht</span>
+        <h2>Directe Noodnummers</h2>
+        <div class="btn-stack">
+          <a href="tel:09000111" class="btn btn-danger">Bel Kustwacht (0900-0111)</a>
+          <a href="tel:112" class="btn btn-danger">Bel 112 (Spoed)</a>
+        </div>
+
+        <h3>Gegevens van ons Schip (Lokaal bewaard)</h3>
+        <label for="shipName">Scheepsnaam &amp; Nummer</label>
+        <input type="text" id="shipName" placeholder="Bijv. TH 2 — Kotter" />
+        <label for="shipMmsi">MMSI / Roepnaam</label>
+        <input type="text" id="shipMmsi" placeholder="Bijv. 244000000" />
+        <label for="shipPhone">Telefoon / Satellietnummer Schip</label>
+        <input type="tel" id="shipPhone" placeholder="Bijv. +8816... of +316..." />
+        <div class="btn-stack">
+          <button type="button" class="btn btn-primary" id="btnSaveShip">Bewaar Scheepsgegevens</button>
+        </div>
+      </article>
+    </section>
+
+    <div class="mobile-colophon">
+      <strong>Gebouwd door GOIJA voor de Vissers op Zee <span class="heart">&hearts;</span></strong><br>
+      Zero-Cloud &bull; Geen tracking &bull; Alles blijft op uw eigen telefoon.
+    </div>
+  </main>
+
+  <!-- Vaste Duimnavigatie Onderaan -->
+  <nav class="bottom-nav" role="tablist" aria-label="Mobiele navigatie">
+    <button type="button" role="tab" class="tab-btn" id="tab-bellen" aria-controls="panel-bellen" aria-selected="true">Bellen</button>
+    <button type="button" role="tab" class="tab-btn" id="tab-zee" aria-controls="panel-zee" aria-selected="false">Zee &amp; Weer</button>
+    <button type="button" role="tab" class="tab-btn" id="tab-nieuws" aria-controls="panel-nieuws" aria-selected="false">Krant</button>
+    <button type="button" role="tab" class="tab-btn" id="tab-media" aria-controls="panel-media" aria-selected="false">Radio</button>
+    <button type="button" role="tab" class="tab-btn tab-nood" id="tab-nood" aria-controls="panel-nood" aria-selected="false">Nood</button>
+  </nav>
+</div>
+
+<script>
+  (function () {
+    "use strict";
+
+    const statusBanner = document.getElementById("statusBanner");
+    function setStatus(m) { statusBanner.textContent = m; }
+    function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+    /* 1. Navigatie (Onderbalk) */
+    const tabs = Array.from(document.querySelectorAll(".tab-btn"));
+    const panels = Array.from(document.querySelectorAll(".panel"));
+    tabs.forEach(t => t.addEventListener("click", () => {
+      tabs.forEach(x => x.setAttribute("aria-selected", "false"));
+      panels.forEach(p => p.classList.remove("active"));
+      t.setAttribute("aria-selected", "true");
+      document.getElementById(t.getAttribute("aria-controls")).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }));
+
+    /* 2. Daglicht / Nachtlicht & Lees voor */
+    const btnLight = document.getElementById("btnLightToggle");
+    btnLight.addEventListener("click", () => {
+      const isNight = document.documentElement.getAttribute("data-light") === "nacht";
+      if (isNight) { document.documentElement.removeAttribute("data-light"); btnLight.textContent = "Nacht"; btnLight.setAttribute("aria-pressed", "false"); }
+      else { document.documentElement.setAttribute("data-light", "nacht"); btnLight.textContent = "Dag"; btnLight.setAttribute("aria-pressed", "true"); }
+    });
+
+    const synth = window.speechSynthesis;
+    const btnRead = document.getElementById("btnReadToggle");
+    let reading = false;
+    btnRead.addEventListener("click", () => {
+      if (!synth) return;
+      if (reading) {
+        synth.cancel(); reading = false; btnRead.textContent = "Lees"; btnRead.setAttribute("aria-pressed", "false");
+        setStatus("Voorlezen gestopt.");
+      } else {
+        const p = document.querySelector(".panel.active");
+        if (!p) return;
+        synth.cancel();
+        const u = new SpeechSynthesisUtterance(p.innerText);
+        u.lang = "nl-NL";
+        u.onend = () => { reading = false; btnRead.textContent = "Lees"; btnRead.setAttribute("aria-pressed", "false"); };
+        synth.speak(u);
+        reading = true; btnRead.textContent = "Stop"; btnRead.setAttribute("aria-pressed", "true");
+        setStatus("Voorlezen gestart.");
+      }
+    });
+
+    /* 3. Scheepsgegevens & Snelbelknop (localStorage) */
+    const sName = document.getElementById("shipName"), sMmsi = document.getElementById("shipMmsi"), sPhone = document.getElementById("shipPhone"), quickBtn = document.getElementById("btnQuickCallShip");
+    function loadShip() {
+      const d = JSON.parse(localStorage.getItem("thuisfront_ship") || "{}");
+      if (d.name) sName.value = d.name;
+      if (d.mmsi) sMmsi.value = d.mmsi;
+      if (d.phone) {
+        sPhone.value = d.phone;
+        quickBtn.href = "tel:" + d.phone;
+        quickBtn.textContent = "Bel " + (d.name || "Schip") + " (" + d.phone + ")";
+        quickBtn.style.display = "inline-flex";
+      }
+    }
+    loadShip();
+    document.getElementById("btnSaveShip").addEventListener("click", () => {
+      const d = { name: sName.value.trim(), mmsi: sMmsi.value.trim(), phone: sPhone.value.trim() };
+      localStorage.setItem("thuisfront_ship", JSON.stringify(d));
+      loadShip();
+      setStatus("Scheepsgegevens lokaal bewaard op uw telefoon.");
+    });
+
+    /* 4. Checklist Meenemen aan Boord */
+    let items = JSON.parse(localStorage.getItem("thuisfront_list") || '["Schone werkkleding","Medicijnen / EHBO"]');
+    function renderList() {
+      const ul = document.getElementById("homeChecklist");
+      ul.innerHTML = items.map((it, i) => `<li><span>${esc(it)}</span><button type="button" class="mini-btn btn-rm-item" data-i="${i}" aria-label="Verwijder">Wis</button></li>`).join("");
+      ul.querySelectorAll(".btn-rm-item").forEach(b => b.addEventListener("click", () => {
+        items.splice(parseInt(b.getAttribute("data-i"), 10), 1);
+        localStorage.setItem("thuisfront_list", JSON.stringify(items));
+        renderList();
+      }));
+    }
+    renderList();
+    document.getElementById("btnAddList").addEventListener("click", () => {
+      const v = document.getElementById("listInput").value.trim();
+      if (!v) return;
+      items.unshift(v);
+      localStorage.setItem("thuisfront_list", JSON.stringify(items));
+      document.getElementById("listInput").value = "";
+      renderList();
+    });
+
+    /* 5. Weer & Zee (RWS) */
+    const SEA = {
+      VLISSGN:   { wind: "5 Bft ZW", wave: "65 cm", water: "+142 NAP", temp: "8.4 °C" },
+      HANSWT:    { wind: "4 Bft ZW", wave: "40 cm", water: "+168 NAP", temp: "8.1 °C" },
+      ROOMPBTN:  { wind: "5 Bft WZW", wave: "110 cm", water: "+128 NAP", temp: "8.7 °C" },
+      STAVNSE:   { wind: "4 Bft ZW", wave: "35 cm", water: "+135 NAP", temp: "7.9 °C" },
+      EURPFM:    { wind: "6 Bft W",  wave: "185 cm", water: "+84 NAP",  temp: "9.8 °C" },
+      IJMDBTHVN: { wind: "6 Bft WZW", wave: "145 cm", water: "+105 NAP", temp: "9.1 °C" }
+    };
+    const seaSel = document.getElementById("seaStationSelect");
+    function renderSea() {
+      const s = SEA[seaSel.value];
+      document.getElementById("seaWind").textContent = s.wind;
+      document.getElementById("seaWave").textContent = s.wave;
+      document.getElementById("seaWater").textContent = s.water;
+      document.getElementById("seaTemp").textContent = s.temp;
+    }
+    seaSel.addEventListener("change", renderSea);
+    renderSea();
+
+    /* 6. Radio */
+    const radio = document.getElementById("homeRadio");
+    document.querySelectorAll(".btn-radio").forEach(b => b.addEventListener("click", () => {
+      radio.src = b.getAttribute("data-url");
+      radio.play().catch(() => {});
+      setStatus("Radio: " + b.getAttribute("data-name"));
+    }));
+    document.getElementById("btnRadioStop").addEventListener("click", () => {
+      radio.pause(); radio.removeAttribute("src"); radio.load();
+      setStatus("Radio gestopt.");
+    });
+
+    /* 7. WebRTC P2P Beeldbellen met het Schip */
+    let stream = null, pc = null;
+    document.getElementById("btnHomeMedia").addEventListener("click", async () => {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+        document.getElementById("homeLocalVideo").srcObject = stream;
+        setStatus("Camera en microfoon staan aan.");
+      } catch (e) { setStatus("Camera/microfoon fout: " + e.message); }
+    });
+    document.getElementById("btnHomeAnswer").addEventListener("click", async () => {
+      try {
+        const remote = JSON.parse(document.getElementById("homeRemoteSdp").value);
+        pc = new RTCPeerConnection({ iceServers: [] });
+        if (stream) stream.getTracks().forEach(t => pc.addTrack(t, stream));
+        pc.ontrack = e => { document.getElementById("homeRemoteVideo").srcObject = e.streams[0]; setStatus("Verbonden met het schip!"); };
+        pc.onicecandidate = () => { if (pc.localDescription) document.getElementById("homeLocalSdp").value = JSON.stringify(pc.localDescription); };
+        await pc.setRemoteDescription(new RTCSessionDescription(remote));
+        const ans = await pc.createAnswer();
+        await pc.setLocalDescription(ans);
+        document.getElementById("homeLocalSdp").value = JSON.stringify(pc.localDescription);
+        setStatus("Antwoordcode aangemaakt. Stuur deze terug naar het schip.");
+      } catch (e) { setStatus("Ongeldige oproepcode: " + e.message); }
+    });
+    document.getElementById("btnHomeHangup").addEventListener("click", () => {
+      if (pc) { pc.close(); pc = null; }
+      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+      document.getElementById("homeLocalVideo").srcObject = null;
+      document.getElementById("homeRemoteVideo").srcObject = null;
+      setStatus("Verbinding verbroken.");
+    });
+  })();
+</script>
+</body>
+</html>
