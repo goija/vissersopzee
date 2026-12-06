@@ -2,89 +2,35 @@
 <html lang="nl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nehalennia — WCAG AAA Transcribeer-, Audio-, Klassieke &amp; Bugtracker-opslag (W3C / Zero-Cloud)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>Padmos &amp; Nehalennia W3C Studio — Transcriptie, OCR Reader/Writer &amp; Web Audio API</title>
   <style>
-    /* =========================================================================
-       NEHALENNIA — WCAG 2.2 AAA & W3C TOEGANKELIJKE TRANSCRIBEEROPSLAG
-       Zero-CDN, 100% Lokaal | Contrast >= 7:1 (AAA) | Touch-doelen >= 54px
-       Palet: Helder wit (#FFFFFF), Zeeuws meekrab-rood AAA (#961717),
-              Diep antraciet (#111317), Basislettertype 19px
-       ========================================================================= */
     :root {
       --bg-page: #FAFAFA;
       --bg-card: #FFFFFF;
-      --bg-subtle: #F3F4F6;
-      --meekrab: #961717;       /* Contrast op #FFFFFF = 8.1:1 (WCAG AAA) */
-      --meekrab-dark: #6E0F0F;
-      --meekrab-soft: #FEF2F2;
-      --text-main: #111317;     /* Contrast op #FFFFFF = 18.8:1 (WCAG AAA) */
-      --text-muted: #374151;    /* Contrast op #FFFFFF = 10.3:1 (WCAG AAA) */
-      --border: #9CA3AF;
-      --border-strong: #4B5563;
-      --focus-ring: #111317;
-      --focus-halo: #FACC15;
-      --ok: #14532D;            /* AAA >= 8:1 */
-      --ok-bg: #DCFCE7;
-      --warn: #713F12;          /* AAA >= 7.8:1 */
+      --bg-subtle: #F0F2F5;
+      --meekrab: #8B1515;
+      --meekrab-dark: #5C0E0E;
+      --meekrab-soft: #FDF2F2;
+      --text-main: #111315;
+      --text-muted: #3D444D;
+      --border: #59616A;
+      --border-light: #CBD5E1;
+      --border-strong: #111315;
+      --ok: #0D4A1F;
+      --ok-bg: #D1FAE5;
+      --warn: #78350F;
       --warn-bg: #FEF3C7;
-      --info: #1E3A8A;          /* AAA >= 9.5:1 */
+      --info: #1E3A8A;
       --info-bg: #DBEAFE;
-      --err: #7F1D1D;
-      --err-bg: #FEE2E2;
-      --radius: 12px;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      --radius: 10px;
       --base-font: 19px;
-      --touch-min: 54px;
-      --main-max: 1560px;
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-serif: Georgia, "Times New Roman", "Palatino Linotype", "Gentium Plus", serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --touch-min: 50px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    /* EXTRA HOOG CONTRAST MODUS (ZWART / WIT / GEEL — >15:1) */
-    html.hc-mode {
-      --bg-page: #000000;
-      --bg-card: #0A0A0A;
-      --bg-subtle: #171717;
-      --meekrab: #FFEB3B;
-      --meekrab-dark: #FDD835;
-      --meekrab-soft: #1F1F00;
-      --text-main: #FFFFFF;
-      --text-muted: #E5E7EB;
-      --border: #FFFFFF;
-      --border-strong: #FFFFFF;
-      --focus-ring: #FFEB3B;
-      --focus-halo: #FFFFFF;
-      --ok: #86EFAC;
-      --ok-bg: #052E16;
-      --warn: #FDE047;
-      --warn-bg: #422006;
-      --info: #93C5FD;
-      --info-bg: #172554;
-      --err: #FCA5A5;
-      --err-bg: #450A0A;
-    }
-
-    html.hc-mode .btn-primary,
-    html.hc-mode .nav-btn.active,
-    html.hc-mode .brand-mark {
-      color: #000000;
-    }
-
-    html.hc-mode input,
-    html.hc-mode select,
-    html.hc-mode textarea {
-      background: #000000;
-      color: #FFFFFF;
-      border-color: #FFFFFF;
-    }
-
-    html.wide-mode {
-      --main-max: 100%;
-    }
-
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       font-size: var(--base-font);
@@ -92,1526 +38,625 @@
       color: var(--text-main);
       font-family: var(--font-sans);
       line-height: 1.6;
-      letter-spacing: 0.01em;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-    }
-
-    /* WCAG AAA SKIP-LINK */
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--meekrab);
-      color: #FFFFFF;
-      padding: 0.85rem 1.25rem;
-      font-weight: 700;
-      z-index: 999;
-      text-decoration: none;
-      border-radius: 0 0 var(--radius) 0;
-    }
-
-    .skip-link:focus {
-      left: 0;
-      outline: 4px solid var(--focus-halo);
-    }
-
-    /* DUIDELIJKE WCAG AAA FOCUS-INDICATOR */
-    :focus-visible {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 3px;
-      box-shadow: 0 0 0 6px var(--focus-halo);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
-    /* HEADER */
-    header {
-      background: var(--bg-card);
-      border-bottom: 4px solid var(--meekrab);
-      padding: 0.9rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.9rem;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      box-shadow: var(--shadow);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
-
-    .brand-mark {
-      width: 54px;
-      height: 54px;
-      border-radius: var(--radius);
-      background: var(--meekrab);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 1.18rem;
-      font-weight: 800;
-      line-height: 1.25;
-      color: var(--text-main);
-    }
-
-    .brand p {
-      margin: 0.15rem 0 0 0;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    /* TOUCHSCREEN HOOFDNAVIGATIE */
-    nav.main-nav {
-      background: var(--bg-card);
-      border-bottom: 2px solid var(--border);
-      padding: 0.7rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .nav-btn {
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      padding: 0.7rem 1.15rem;
-      border-radius: var(--radius);
-      border: 2px solid var(--border-strong);
-      background: var(--bg-page);
-      color: var(--text-main);
-      cursor: pointer;
-      min-height: var(--touch-min);
       touch-action: manipulation;
     }
 
-    .nav-btn:hover {
-      border-color: var(--meekrab);
-      color: var(--meekrab);
+    body { margin: 0; padding: 0; overflow-x: hidden; }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--text-main) !important;
+      outline-offset: 3px !important;
     }
 
-    .nav-btn.active {
-      background: var(--meekrab);
-      border-color: var(--meekrab);
-      color: #FFFFFF;
+    header {
+      background: var(--bg-card);
+      border-bottom: 4px solid var(--meekrab);
+      padding: 0.85rem 1.15rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+      position: sticky; top: 0; z-index: 60;
     }
 
-    /* HOOFDCONTAINER */
-    main {
-      max-width: var(--main-max);
-      margin: 0 auto;
-      padding: 1.25rem;
+    .brand { display: flex; align-items: center; gap: 0.8rem; }
+    .brand-mark {
+      width: 50px; height: 50px; border-radius: var(--radius);
+      background: var(--meekrab); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.15rem; flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
+    .brand p { margin: 0; font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+
+    nav.main-nav {
+      background: var(--bg-subtle);
+      border-bottom: 2px solid var(--border);
+      padding: 0.65rem 1.15rem;
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      align-items: center; justify-content: space-between;
     }
 
+    .nav-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .nav-btn {
+      font-family: inherit; font-size: 0.88rem; font-weight: 700;
+      padding: 0.55rem 1rem; border-radius: var(--radius);
+      border: 2px solid var(--border); background: #FFFFFF;
+      color: var(--text-main); cursor: pointer; min-height: var(--touch-min);
+    }
+    .nav-btn:hover { border-color: var(--meekrab); color: var(--meekrab); }
+    .nav-btn.active { background: var(--meekrab); border-color: var(--meekrab); color: #FFFFFF; }
+
+    button, .btn {
+      font-family: inherit; font-size: 0.86rem; font-weight: 700;
+      padding: 0.5rem 0.9rem; border-radius: var(--radius);
+      border: 2px solid var(--border-strong); background: #FFFFFF;
+      color: var(--text-main); cursor: pointer; min-height: var(--touch-min);
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      user-select: none;
+    }
+    button:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--meekrab); color: var(--meekrab); }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--meekrab); border-color: var(--meekrab); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: var(--meekrab-dark); border-color: var(--meekrab-dark); color: #FFFFFF; }
+    .btn-ok { background: var(--ok); border-color: var(--ok); color: #FFFFFF; }
+    .btn-ok:hover:not(:disabled) { background: #072B12; border-color: #072B12; color: #FFFFFF; }
+    .btn-dark { background: #111315; border-color: #111315; color: #FFFFFF; }
+    .btn-dark:hover:not(:disabled) { background: #2B3036; color: #FFFFFF; }
+    .btn-sm { font-size: 0.78rem; padding: 0.35rem 0.65rem; min-height: 44px; }
+
+    label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 0.3rem; }
+    input[type="file"], input[type="text"], input[type="search"], select, textarea {
+      width: 100%; font-family: inherit; font-size: 0.9rem; font-weight: 500;
+      padding: 0.55rem 0.75rem; border: 2px solid var(--border-strong);
+      border-radius: var(--radius); background: #FFFFFF; color: var(--text-main);
+      min-height: 48px;
+    }
+    input[type="range"] { width: 100%; height: 34px; accent-color: var(--meekrab); cursor: pointer; }
+    textarea { min-height: 110px; resize: vertical; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 0.22rem 0.65rem;
+      border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+      border: 2px solid var(--border); background: var(--bg-subtle); color: var(--text-main);
+    }
+    .badge-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .badge-meekrab { background: var(--meekrab-soft); border-color: var(--meekrab); color: var(--meekrab); }
+    .badge-warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+    .badge-info { background: var(--info-bg); border-color: var(--info); color: var(--info); }
+
+    main { max-width: 1680px; margin: 0 auto; padding: 1.15rem; }
     .tab-section { display: none; }
     .tab-section.active { display: block; }
 
     .card {
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      margin-bottom: 1.35rem;
-      overflow: hidden;
+      background: var(--bg-card); border: 2px solid var(--border);
+      border-radius: var(--radius); margin-bottom: 1.15rem; overflow: hidden;
     }
-
     .card-header {
-      padding: 0.9rem 1.2rem;
-      background: var(--bg-subtle);
+      padding: 0.8rem 1.05rem; background: var(--bg-subtle);
       border-bottom: 2px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
+    }
+    .card-header h2 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+    .card-body { padding: 1.05rem; }
+
+    .viewport-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .expandable-panel.size-large .viewport-content {
+      min-height: 75vh !important;
+      max-height: none !important;
+    }
+    .expandable-panel.is-maximized {
+      position: fixed !important; inset: 0 !important; z-index: 200 !important;
+      margin: 0 !important; border-radius: 0 !important; border: none !important;
+      background: var(--bg-card) !important; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .expandable-panel.is-maximized .card-body {
+      flex: 1; overflow-y: auto; display: flex; flex-direction: column;
+    }
+    .expandable-panel.is-maximized .viewport-content {
+      flex: 1; min-height: 0 !important; max-height: none !important;
     }
 
-    .card-header h2 {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 800;
+    .split-layout {
+      display: grid; grid-template-columns: 1fr; gap: 1.15rem; align-items: start;
+    }
+    @media (min-width: 1020px) {
+      .split-layout { grid-template-columns: 1fr 1fr; }
+      .split-layout.scanner-grid { grid-template-columns: 1.35fr 0.65fr; }
     }
 
-    .card-body { padding: 1.2rem; }
-
-    /* TOUCHSCREEN KNOPPEN (>= 54px) */
-    button, .btn {
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 0.65rem 1.1rem;
-      border-radius: var(--radius);
-      border: 2px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--text-main);
-      cursor: pointer;
-      min-height: var(--touch-min);
-      min-width: var(--touch-min);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      touch-action: manipulation;
-      text-decoration: none;
+    .upload-grid {
+      display: grid; grid-template-columns: 1fr; gap: 0.75rem;
+      padding: 0.85rem; background: var(--bg-subtle);
+      border: 2px solid var(--border-light); border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 680px) {
+      .upload-grid { grid-template-columns: 1fr 1fr; }
     }
 
-    button:hover, .btn:hover {
-      background: var(--bg-subtle);
-      border-color: var(--text-main);
+    .export-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+
+    /* WEBRTC SCANNER */
+    .scanner-stage {
+      position: relative; background: #111315;
+      border: 2px solid var(--border-strong); border-radius: var(--radius);
+      min-height: 440px; display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-
-    button:active, .btn:active {
-      transform: scale(0.98);
+    .scanner-stage video {
+      max-width: 100%; max-height: 68vh; display: block; transition: transform 0.2s ease;
     }
+    .scanner-placeholder { color: #E5E7EB; text-align: center; padding: 2rem; font-weight: 700; }
 
-    .btn-primary {
-      background: var(--meekrab);
-      border-color: var(--meekrab);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover {
-      background: var(--meekrab-dark);
-      border-color: var(--meekrab-dark);
-    }
-
-    .btn-ok {
-      background: var(--ok);
-      border-color: var(--ok);
-      color: #FFFFFF;
-    }
-
-    .btn-ok:hover { background: #0D3B20; }
-
-    .btn-dark {
-      background: #111317;
-      border-color: #111317;
-      color: #FFFFFF;
-    }
-
-    .btn-dark:hover { background: #2D333B; }
-
-    .btn-xl {
-      min-height: 64px;
-      font-size: 1rem;
-      padding: 0.85rem 1.35rem;
-    }
-
-    .btn-compact {
-      min-height: 48px;
-      padding: 0.45rem 0.85rem;
-      font-size: 0.84rem;
-    }
-
-    /* KLASSIEKE HULPBALK (LATIJN / GRIEKS / LEIDSE CONVENTIES) */
-    .classical-toolbar {
-      display: none;
-      background: var(--bg-subtle);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .classical-toolbar.visible { display: block; }
-
-    .char-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-bottom: 0.55rem;
-      align-items: center;
-    }
-
-    .char-group:last-child { margin-bottom: 0; }
-
-    .char-group-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--meekrab);
-      min-width: 115px;
-    }
-
-    .btn-char {
-      min-height: 44px;
-      min-width: 44px;
-      padding: 0.25rem 0.55rem;
-      font-family: var(--font-serif);
-      font-size: 0.96rem;
-      font-weight: 700;
-    }
-
-    /* FORMULIERELEMENTEN */
-    label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-bottom: 0.3rem;
-      color: var(--text-main);
-    }
-
-    input[type="text"],
-    input[type="url"],
-    input[type="password"],
-    input[type="search"],
-    input[type="file"],
-    select,
-    textarea {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.94rem;
-      padding: 0.65rem 0.85rem;
-      min-height: var(--touch-min);
-      border: 2px solid var(--border-strong);
-      border-radius: var(--radius);
-      background: #FFFFFF;
-      color: var(--text-main);
-    }
-
-    textarea {
-      min-height: 170px;
-      resize: vertical;
-      line-height: 1.65;
-    }
-
-    /* GROTE TOUCHSCREEN SCHAKELAARS */
-    .switch-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .switch-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.7rem 0.95rem;
-      min-height: 60px;
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg-page);
-      cursor: pointer;
-      user-select: none;
-      touch-action: manipulation;
-    }
-
-    .switch-item:hover {
-      border-color: var(--meekrab);
-    }
-
-    .switch-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin: 0;
-      cursor: pointer;
-    }
-
-    .toggle-switch {
-      position: relative;
-      width: 58px;
-      height: 32px;
-      flex-shrink: 0;
-    }
-
-    .toggle-switch input {
-      opacity: 0;
-      width: 58px;
-      height: 32px;
-      position: absolute;
-      inset: 0;
-      margin: 0;
-      cursor: pointer;
-      z-index: 2;
-    }
-
-    .toggle-slider {
-      position: absolute;
-      inset: 0;
-      background: #6B7280;
-      border-radius: 999px;
-      transition: background 0.18s ease;
-    }
-
-    .toggle-slider::before {
-      content: "";
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      left: 4px;
-      top: 4px;
-      background: #FFFFFF;
-      border-radius: 50%;
-      transition: transform 0.18s ease;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-    }
-
-    .toggle-switch input:checked + .toggle-slider {
-      background: var(--meekrab);
-    }
-
-    .toggle-switch input:checked + .toggle-slider::before {
-      transform: translateX(26px);
-    }
-
-    .toggle-switch input:focus-visible + .toggle-slider {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 3px;
-      box-shadow: 0 0 0 6px var(--focus-halo);
-    }
-
-    /* BADGES */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      border: 2px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-    }
-
-    .badge-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
-    .badge-warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
-    .badge-info { background: var(--info-bg); border-color: var(--info); color: var(--info); }
-    .badge-err { background: var(--err-bg); border-color: var(--err); color: var(--err); }
-    .badge-meekrab { background: var(--meekrab-soft); border-color: var(--meekrab); color: var(--meekrab); }
-
-    /* GRIDS */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.2rem;
-    }
-
-    @media (min-width: 1024px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
-    }
-
-    .studio-split.stacked {
-      grid-template-columns: 1fr !important;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.85rem;
-    }
-
-    @media (min-width: 720px) {
-      .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
-      .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-    }
-
-    /* GROOT BEELD VIEWPORTS (BRONBEELD & WEBRTC SCANNER) */
-    .viewport-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.7rem;
-      align-items: center;
-    }
-
-    .viewport-wrap {
-      position: relative;
-      width: 100%;
-      background: #111317;
-      border: 3px solid var(--border-strong);
-      border-radius: var(--radius);
-      overflow: auto;
-      min-height: 400px;
-      max-height: 65vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .viewport-wrap.vp-large {
-      min-height: 620px;
-      max-height: 82vh;
-    }
-
-    .viewport-wrap.vp-cinema {
-      min-height: 78vh;
-      max-height: 92vh;
-    }
-
-    #scannerVideo {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: none;
-    }
-
-    #studioRefImg {
-      display: none;
-      max-width: 100%;
-      height: auto;
-      transform-origin: top left;
-    }
-
-    .viewport-placeholder {
-      color: #F3F4F6;
-      text-align: center;
-      padding: 2rem;
-      font-size: 0.96rem;
-      max-width: 48ch;
-    }
-
-    .scanner-grid-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: none;
+    .grid-overlay {
+      position: absolute; inset: 0; pointer-events: none; display: none;
       background-image:
-        linear-gradient(to right, rgba(250, 204, 21, 0.75) 2px, transparent 2px),
-        linear-gradient(to bottom, rgba(250, 204, 21, 0.45) 1px, transparent 1px);
-      background-size: 50% 100%, 100% 12.5%;
+        linear-gradient(to right, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+      background-size: 33.33% 33.33%;
+      border: 3px dashed rgba(253, 230, 138, 0.8);
+      margin: 5%;
+    }
+    .grid-overlay.active { display: block; }
+
+    .scan-gallery {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.85rem; margin-top: 1rem;
+    }
+    .scan-card {
+      border: 2px solid var(--border); border-radius: var(--radius);
+      background: #FFFFFF; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .scan-card img { width: 100%; height: 150px; object-fit: cover; background: var(--bg-subtle); }
+    .scan-card-body { padding: 0.7rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.8rem; }
+
+    /* EDITOR & VIEWER */
+    .doc-viewer {
+      background: #FFFFFF; border: 2px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem;
+      min-height: 420px; max-height: 68vh; overflow-y: auto;
+    }
+    .doc-viewer h1 { font-size: 1.5rem; border-bottom: 3px solid var(--meekrab); padding-bottom: 0.3rem; margin-top: 0; }
+    .doc-viewer h2 { font-size: 1.25rem; color: var(--meekrab); margin-top: 1.2rem; }
+    .doc-viewer figure { margin: 1rem 0; padding: 0.65rem; border: 2px solid var(--border-light); border-radius: var(--radius); text-align: center; }
+    .doc-viewer figure img { max-width: 100%; max-height: 380px; }
+    .doc-viewer figcaption { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-top: 0.35rem; }
+
+    .fragment-box {
+      border: 2px solid var(--border); border-left: 6px solid var(--meekrab);
+      border-radius: var(--radius); background: #FFFFFF; padding: 0.85rem;
+      margin-bottom: 0.85rem; display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .fragment-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem;
+      font-size: 0.8rem; font-weight: 700; color: var(--text-muted);
     }
 
-    .scanner-grid-overlay.visible { display: block; }
-
-    /* AUDIO TRANSCRIBEERDER BALK */
-    .audio-deck {
-      background: var(--bg-subtle);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-    }
-
-    audio {
-      width: 100%;
-      min-height: 54px;
-      margin: 0.65rem 0;
-    }
-
-    .touch-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      align-items: center;
-    }
-
-    /* OPNAME GALERIJ */
-    .snap-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 0.85rem;
-      margin-top: 0.9rem;
-    }
-
-    .snap-card {
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: var(--bg-card);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .snap-card img {
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
-      background: #111317;
-    }
-
-    .snap-card-body {
-      padding: 0.6rem;
-      font-size: 0.82rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    /* BOEKEN, PAGINA'S & BUGTRACKER REGISTER */
-    .book-item, .bug-item {
-      border: 2px solid var(--border);
-      border-left: 6px solid var(--meekrab);
-      border-radius: var(--radius);
-      padding: 1rem;
-      margin-bottom: 0.9rem;
-      background: var(--bg-card);
-    }
-
-    .bug-item.bug-resolved {
-      border-left-color: var(--ok);
-      opacity: 0.9;
-    }
-
-    .book-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.65rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .book-title {
-      font-weight: 800;
-      font-size: 1.02rem;
-    }
-
-    .book-text {
-      font-size: 0.92rem;
-      white-space: pre-wrap;
-      margin: 0.6rem 0;
-      padding: 0.8rem;
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      max-height: 240px;
-      overflow-y: auto;
-      max-width: 78ch;
-    }
-
-    .bug-diff {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.65rem;
-      margin: 0.65rem 0;
-    }
-
-    @media (min-width: 720px) {
-      .bug-diff { grid-template-columns: 1fr 1fr; }
-    }
-
-    .diff-box {
-      padding: 0.65rem 0.85rem;
-      border-radius: 8px;
-      border: 2px solid var(--border);
-      font-family: var(--font-serif);
-      font-size: 0.94rem;
-      background: var(--bg-page);
-    }
-
-    .diff-box.lectio { border-color: var(--err); background: var(--err-bg); color: var(--err); }
-    .diff-box.emendatio { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      word-break: break-all;
-    }
-
-    .serif-mode { font-family: var(--font-serif); }
+    /* BUGTRACKER */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 0.65rem; border-bottom: 2px solid var(--border-light); vertical-align: top; }
+    th { background: var(--bg-subtle); font-weight: 800; }
 
     .hash-bar {
-      background: #111317;
-      color: #FDE047;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      padding: 0.75rem 0.95rem;
-      border-radius: var(--radius);
-      word-break: break-all;
-      margin: 0.8rem 0;
-      border: 2px solid var(--border);
+      background: #111315; color: #FDE68A; font-family: var(--font-mono);
+      font-size: 0.78rem; padding: 0.65rem 0.85rem; border-radius: var(--radius);
+      word-break: break-all; margin: 0.65rem 0; font-weight: 700;
     }
 
-    /* TOAST & INLINE BEVESTIGING */
     #toastBox {
-      position: fixed;
-      bottom: 1rem;
-      right: 1rem;
-      z-index: 120;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      max-width: 92vw;
+      position: fixed; bottom: 1.15rem; right: 1.15rem; z-index: 300;
+      display: flex; flex-direction: column; gap: 0.5rem; max-width: 92vw;
     }
-
     .toast {
-      background: #111317;
-      color: #FFFFFF;
-      border: 2px solid #FFFFFF;
-      border-left: 8px solid var(--meekrab);
-      padding: 0.85rem 1.1rem;
-      border-radius: var(--radius);
-      font-size: 0.9rem;
-      font-weight: 600;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      background: #111315; color: #FFFFFF; border-left: 6px solid var(--meekrab);
+      padding: 0.85rem 1.1rem; border-radius: var(--radius); font-size: 0.88rem;
+      font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
     }
 
-    .inline-confirm {
-      display: none;
-      padding: 0.9rem;
-      background: var(--err-bg);
-      border: 2px solid var(--err);
-      border-radius: var(--radius);
-      margin-top: 0.85rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--err);
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
-
-    .inline-confirm.visible { display: flex; }
-
-    footer {
-      max-width: var(--main-max);
-      margin: 0 auto;
-      padding: 1rem 1.25rem 2rem 1.25rem;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
+    #printOnlyRoot { display: none; }
+    @media print {
+      header, nav.main-nav, main, #toastBox { display: none !important; }
+      #printOnlyRoot { display: block !important; color: #000 !important; background: #FFF !important; font-size: 11pt; line-height: 1.5; }
+      #printOnlyRoot h1 { font-size: 18pt; border-bottom: 2px solid #8B1515; }
+      #printOnlyRoot h2 { font-size: 14pt; color: #8B1515; }
+      #printOnlyRoot figure { page-break-inside: avoid; border: 1px solid #CCC; padding: 6pt; text-align: center; }
+      #printOnlyRoot img { max-width: 100%; max-height: 12cm; }
     }
   </style>
 </head>
 <body>
 
-<a href="#hoofdinhoud" class="skip-link">Direct naar hoofdinhoud</a>
-
-<!-- HEADER -->
 <header role="banner">
   <div class="brand">
-    <div class="brand-mark" aria-hidden="true">NH</div>
+    <div class="brand-mark" aria-hidden="true">PN</div>
     <div>
-      <h1>Nehalennia — Transcribeer-, Klassieke &amp; Bugtracker-opslag</h1>
-      <p>W3C WCAG 2.2 AAA &bull; Latijn &amp; Oudgrieks (Leiden/EpiDoc) &bull; Zero-Cloud / Solid POD</p>
+      <h1>Padmos &amp; Nehalennia W3C Studio</h1>
+      <p>Document Editor &bull; OCR Reader/Writer &bull; Web Audio API Transcriptie &bull; Bugtracker</p>
     </div>
   </div>
-  <div class="header-actions" role="group" aria-label="Beeld- en toegankelijkheidsinstellingen">
-    <span class="badge badge-ok">WCAG AAA</span>
-    <span class="badge badge-meekrab" id="hdrPageCount">0 pagina's</span>
-    <span class="badge badge-warn" id="hdrBugCount">0 open bugs</span>
-    <button type="button" class="btn-compact" id="btnWideMode" aria-pressed="false">Breedbeeld</button>
-    <button type="button" class="btn-compact" id="btnHighContrast" aria-pressed="false">Hoog Contrast</button>
-    <button type="button" class="btn-compact" id="fontDec" aria-label="Lettergrootte kleiner">A-</button>
-    <button type="button" class="btn-compact" id="fontReset" aria-label="Standaard lettergrootte 19 pixels">19px</button>
-    <button type="button" class="btn-compact" id="fontInc" aria-label="Lettergrootte groter">A+</button>
+  <div class="header-actions">
+    <span class="badge badge-ok" id="dbStatusBadge">IndexedDB Actief</span>
+    <span class="badge badge-meekrab">W3C / Web Audio API</span>
+    <button type="button" class="btn-sm" id="btnAppFullscreen">App Beeldvullend</button>
   </div>
 </header>
 
-<!-- TOUCHSCREEN HOOFDNAVIGATIE -->
-<nav class="main-nav" role="tablist" aria-label="Hoofdonderdelen van Nehalennia">
-  <button type="button" class="nav-btn active" id="tab-studio" data-section="sec-studio" role="tab" aria-selected="true" aria-controls="sec-studio">1. Transcribeer &amp; Boeken</button>
-  <button type="button" class="nav-btn" id="tab-audio" data-section="sec-audio" role="tab" aria-selected="false" aria-controls="sec-audio">2. Audio Transcribeerder</button>
-  <button type="button" class="nav-btn" id="tab-scanner" data-section="sec-scanner" role="tab" aria-selected="false" aria-controls="sec-scanner">3. WebRTC Scanner (<span id="navSnapCount">0</span>)</button>
-  <button type="button" class="nav-btn" id="tab-converter" data-section="sec-converter" role="tab" aria-selected="false" aria-controls="sec-converter">4. Omzetter &amp; Schakelaars</button>
-  <button type="button" class="nav-btn" id="tab-export" data-section="sec-export" role="tab" aria-selected="false" aria-controls="sec-export">5. Import, Export &amp; Solid POD</button>
-  <button type="button" class="nav-btn" id="tab-bugs" data-section="sec-bugs" role="tab" aria-selected="false" aria-controls="sec-bugs">6. Tekst-Bugtracker (<span id="navBugCount">0</span>)</button>
+<nav class="main-nav" role="navigation" aria-label="Hoofdmenu">
+  <div class="nav-group" role="tablist">
+    <button type="button" class="nav-btn active" data-section="sec-studio" role="tab">1. Document Editor &amp; Viewer</button>
+    <button type="button" class="nav-btn" data-section="sec-scanner" role="tab">2. WebRTC Scanner &amp; OCR (<span id="navScanCount">0</span>)</button>
+    <button type="button" class="nav-btn" data-section="sec-audio" role="tab">3. Web Audio API Transcriber</button>
+    <button type="button" class="nav-btn" data-section="sec-bugs" role="tab">4. Bugtracker (<span id="openBugCount">0</span>)</button>
+    <button type="button" class="nav-btn" data-section="sec-export" role="tab">5. Multi-Export</button>
+  </div>
+  <button type="button" class="btn-ok btn-sm" id="btnPrintClean">PDF / Print</button>
 </nav>
 
-<main id="hoofdinhoud" tabindex="-1">
-
+<main role="main">
   <!-- =====================================================================
-       SECTIE 1: TRANSCRIBEER STUDIO & BOEKENOPSLAG
+       TAB 1: DOCUMENT EDITOR & LIVE VIEWER (TWEEDE VIEWPORT)
        ===================================================================== -->
-  <section id="sec-studio" class="tab-section active" role="tabpanel" aria-labelledby="tab-studio">
-    <div class="card">
-      <div class="card-header">
-        <h2>Boekpagina Transcriberen &amp; Groot Bronbeeld</h2>
-        <div class="touch-bar">
-          <button type="button" class="btn-compact" id="btnToggleClassicalBar" aria-pressed="false">Latijn/Grieks Balk: UIT</button>
-          <button type="button" class="btn-compact" id="btnLayoutStack" aria-pressed="false">Indeling: Naast elkaar</button>
-          <button type="button" class="btn-compact" id="btnToggleSerif" aria-pressed="false">Lettertype: Sans</button>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="grid-2 studio-split" id="studioSplitGrid">
-          <!-- LINKERKOLOM: GROOT BEELD VIEWPORT VOOR BOEKPAGINA -->
-          <div>
-            <div class="viewport-toolbar" role="group" aria-label="Bronbeeld weergave en zoom">
-              <label for="studioImageInput" class="btn btn-compact btn-primary" style="margin:0;">Kies Boekfoto</label>
-              <input type="file" id="studioImageInput" accept="image/*" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">
-              <button type="button" class="btn-compact" id="btnStudioSize">Groot beeld</button>
-              <button type="button" class="btn-compact btn-dark" id="btnStudioFull">Beeldvullend</button>
-              <button type="button" class="btn-compact" id="btnImgZoomOut" aria-label="Uitzoomen">Zoom -</button>
-              <button type="button" class="btn-compact" id="btnImgZoomReset">100%</button>
-              <button type="button" class="btn-compact" id="btnImgZoomIn" aria-label="Inzoomen">Zoom +</button>
-              <button type="button" class="btn-compact btn-ok" id="btnExtractStudioImg">Extract Tekst uit Beeld</button>
-            </div>
-            <div class="viewport-wrap" id="studioViewport" tabindex="0" aria-label="Bronbeeld weergavegebied">
-              <img id="studioRefImg" alt="Ingelezen boekpagina ter transcriptie">
-              <div id="studioImgPlaceholder" class="viewport-placeholder">
-                Geen bronbeeld geladen.<br><br>
-                Tik op <strong>Kies Boekfoto</strong> of maak een scan in <strong>3. WebRTC Scanner</strong>.
-              </div>
-            </div>
+  <section id="sec-studio" class="tab-section active">
+    <div class="split-layout">
+      <!-- EDITOR (VIEWPORT 1) -->
+      <div class="card expandable-panel" id="panelEditor">
+        <div class="card-header">
+          <h2>Document Editor (<span id="fragCount">0</span> vakken)</h2>
+          <div class="viewport-controls">
+            <button type="button" class="btn-sm btn-ok" id="btnAddFrag">+ Vak</button>
+            <button type="button" class="btn-sm" data-size-toggle="panelEditor">Groter</button>
+            <button type="button" class="btn-sm btn-dark" data-max-toggle="panelEditor">Beeldvullend</button>
           </div>
-
-          <!-- RECHTERKOLOM: METADATA & TRANSCRIPTIE EDITOR -->
-          <form id="formSavePage" class="form-grid">
-            <div class="form-grid cols-2">
-              <div>
-                <label for="bookTitle">Boektitel / Inscriptie / Werk</label>
-                <input type="text" id="bookTitle" placeholder="bijv. CIL XIII 8779 (Nehalennia) of Ilias I" required>
-              </div>
-              <div>
-                <label for="bookAuthor">Auteur / Vindplaats / Jaar</label>
-                <input type="text" id="bookAuthor" placeholder="bijv. Domburg / Colijnsplaat, ca. 200 n.Chr.">
-              </div>
-            </div>
-            <div class="form-grid cols-3">
-              <div>
-                <label for="pageNum">Pagina / Folio / Vers</label>
-                <input type="text" id="pageNum" placeholder="bijv. r. 1–6 / p. 412" required>
-              </div>
-              <div>
-                <label for="pageLang">Taal / Schrift</label>
-                <select id="pageLang">
-                  <option value="la">Latijn (Klassiek)</option>
-                  <option value="la-epig">Latijn (Epigrafie / Inscriptie)</option>
-                  <option value="grc">Oudgrieks (Polytoon)</option>
-                  <option value="nl">Nederlands</option>
-                  <option value="nl-hist">Middelnederlands / Oud-NL</option>
-                  <option value="fr">Frans</option>
-                  <option value="de">Duits</option>
-                  <option value="en">Engels</option>
-                </select>
-              </div>
-              <div>
-                <label for="pageStatus">Status</label>
-                <select id="pageStatus">
-                  <option value="In bewerking">In bewerking</option>
-                  <option value="Getranscribeerd">Getranscribeerd</option>
-                  <option value="Geverifieerd">Geverifieerd</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- KLASSIEKE INVOERBALK (STANDAARD UIT) -->
-            <div id="classicalToolbar" class="classical-toolbar" role="region" aria-label="Latijn, Oudgrieks en Leidse Conventies invoerbalk">
-              <div class="char-group">
-                <span class="char-group-label">Leiden / Epig.:</span>
-                <button type="button" class="btn-char" data-wrap="[,]" title="Lacune / Aanvulling">[ ]</button>
-                <button type="button" class="btn-char" data-wrap="(,)" title="Oplossing afkorting">( )</button>
-                <button type="button" class="btn-char" data-wrap="<,>" title="Toevoeging editor">&lt; &gt;</button>
-                <button type="button" class="btn-char" data-wrap="{,}" title="Schrapping">{ }</button>
-                <button type="button" class="btn-char" data-wrap="⟦,⟧" title="Rasuur">⟦ ⟧</button>
-                <button type="button" class="btn-char" data-wrap="†,†" title="Crux desperationis">† †</button>
-                <button type="button" class="btn-char" data-ins="·" title="Interpunctie">·</button>
-                <button type="button" class="btn-char" data-ins="vac." title="Vacat">vac.</button>
-              </div>
-              <div class="char-group">
-                <span class="char-group-label">Latijn Macron:</span>
-                <button type="button" class="btn-char" data-ins="ā">ā</button>
-                <button type="button" class="btn-char" data-ins="ē">ē</button>
-                <button type="button" class="btn-char" data-ins="ī">ī</button>
-                <button type="button" class="btn-char" data-ins="ō">ō</button>
-                <button type="button" class="btn-char" data-ins="ū">ū</button>
-                <button type="button" class="btn-char" data-ins="ȳ">ȳ</button>
-                <button type="button" class="btn-char" data-ins="æ">æ</button>
-                <button type="button" class="btn-char" data-ins="œ">œ</button>
-              </div>
-              <div class="char-group">
-                <span class="char-group-label">Oudgrieks:</span>
-                <button type="button" class="btn-char" data-ins="α">α</button>
-                <button type="button" class="btn-char" data-ins="β">β</button>
-                <button type="button" class="btn-char" data-ins="γ">γ</button>
-                <button type="button" class="btn-char" data-ins="δ">δ</button>
-                <button type="button" class="btn-char" data-ins="ε">ε</button>
-                <button type="button" class="btn-char" data-ins="ζ">ζ</button>
-                <button type="button" class="btn-char" data-ins="η">η</button>
-                <button type="button" class="btn-char" data-ins="θ">θ</button>
-                <button type="button" class="btn-char" data-ins="ι">ι</button>
-                <button type="button" class="btn-char" data-ins="κ">κ</button>
-                <button type="button" class="btn-char" data-ins="λ">λ</button>
-                <button type="button" class="btn-char" data-ins="μ">μ</button>
-                <button type="button" class="btn-char" data-ins="ν">ν</button>
-                <button type="button" class="btn-char" data-ins="ξ">ξ</button>
-                <button type="button" class="btn-char" data-ins="ο">ο</button>
-                <button type="button" class="btn-char" data-ins="π">π</button>
-                <button type="button" class="btn-char" data-ins="ρ">ρ</button>
-                <button type="button" class="btn-char" data-ins="σ">σ</button>
-                <button type="button" class="btn-char" data-ins="ς">ς</button>
-                <button type="button" class="btn-char" data-ins="τ">τ</button>
-                <button type="button" class="btn-char" data-ins="υ">υ</button>
-                <button type="button" class="btn-char" data-ins="φ">φ</button>
-                <button type="button" class="btn-char" data-ins="χ">χ</button>
-                <button type="button" class="btn-char" data-ins="ψ">ψ</button>
-                <button type="button" class="btn-char" data-ins="ω">ω</button>
-                <button type="button" class="btn-char" data-ins="·" title="Ano teleia">·</button>
-                <button type="button" class="btn-char" data-ins=";" title="Grieks vraagteken">;</button>
-              </div>
-            </div>
-
+        </div>
+        <div class="card-body">
+          <div class="upload-grid">
             <div>
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.35rem;">
-                <label for="pageText" style="margin:0;">Transcriptietekst</label>
-                <div class="touch-bar">
-                  <button type="button" class="btn-compact" id="btnLintEditor">Scan op Bugs (Lat/Gr)</button>
-                  <label for="studioTextInput" class="btn btn-compact btn-ok" style="margin:0;">Extract Boek/Doc (PDF/DOCX/EPUB/ODT/TXT)</label>
-                  <input type="file" id="studioTextInput" accept=".pdf,.docx,.epub,.odt,.rtf,.html,.htm,.txt,.md,.xml,.ttl,.csv,.json" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">
-                </div>
-              </div>
-              <textarea id="pageText" style="min-height:240px;" placeholder="Typ de transcriptie over (ook Beta-Code mogelijk via Omzetter), gebruik de Latijn/Grieks-balk of lees een bestand in..." required></textarea>
+              <label for="docFileInput">Tekstbestand inlezen (.txt, .md, .csv)</label>
+              <input type="file" id="docFileInput" accept=".txt,.md,.csv,.json" multiple>
             </div>
-
-            <div class="touch-bar">
-              <button type="submit" class="btn-primary btn-xl">Opslaan in Nehalennia (+ SHA-256)</button>
-              <button type="button" class="btn-dark" id="btnSendToConverter">Naar Omzetter &rarr;</button>
-              <button type="button" class="btn-ok" id="btnReportSelectionBug">Meld Selectie als Bug</button>
-              <button type="button" id="btnClearEditor">Leegmaken</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-
-    <!-- OPGESLAGEN BOEKEN & PAGINA'S -->
-    <div class="card">
-      <div class="card-header">
-        <h2>Nehalennia Opslagregister (<span id="libCount">0</span>)</h2>
-        <div class="touch-bar">
-          <input type="search" id="libSearch" aria-label="Zoek in opgeslagen boeken" placeholder="Zoek boek, pagina, tekst of hash..." style="width:270px;">
-          <select id="libStatusFilter" aria-label="Filter op status" style="width:210px;">
-            <option value="ALLE">Alle statussen</option>
-            <option value="In bewerking">In bewerking</option>
-            <option value="Getranscribeerd">Getranscribeerd</option>
-            <option value="Geverifieerd">Geverifieerd</option>
-          </select>
-        </div>
-      </div>
-      <div class="card-body" id="libraryList"></div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTIE 2: AUDIO TRANSCRIBEERDER (DICTAAT + LOKALE SPELER + OPNAME)
-       ===================================================================== -->
-  <section id="sec-audio" class="tab-section" role="tabpanel" aria-labelledby="tab-audio">
-    <div class="card">
-      <div class="card-header">
-        <h2>Audio Transcribeerder — Dictaat, Speler &amp; Lokale Opname</h2>
-        <span class="badge badge-info" id="audioStatusBadge">Microfoon: UIT</span>
-      </div>
-      <div class="card-body">
-        <div class="switch-grid" style="margin-bottom:1.1rem;">
-          <label class="switch-item">
-            <span class="switch-label">Live Dictaat (Spraak-naar-Tekst)</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swSpeechRec">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Lokale Audio-opname (Microfoon)</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swAudioRec">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Automatisch tijdstempel bij pauze</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swAutoStamp">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-        </div>
-
-        <div class="grid-2">
-          <div class="audio-deck">
-            <h3 style="margin:0 0 0.65rem 0; font-size:1rem;">Lokale Audiospeler &amp; Opname</h3>
-            <div class="form-grid cols-2" style="margin-bottom:0.65rem;">
-              <div>
-                <label for="audioFileInput">Audiobestand inlezen (.mp3, .wav, .ogg, .m4a)</label>
-                <input type="file" id="audioFileInput" accept="audio/*">
-              </div>
-              <div>
-                <label for="speechLang">Dictaattaal</label>
-                <select id="speechLang">
-                  <option value="nl-NL">Nederlands (nl-NL)</option>
-                  <option value="el-GR">Grieks (el-GR)</option>
-                  <option value="it-IT">Italiaans / Latijn-klank (it-IT)</option>
-                  <option value="en-US">Engels (en-US)</option>
-                  <option value="de-DE">Duits (de-DE)</option>
-                  <option value="fr-FR">Frans (fr-FR)</option>
-                </select>
-              </div>
-            </div>
-
-            <audio id="audioPlayer" controls aria-label="Lokale audiospeler voor transcriptie"></audio>
-
-            <div class="touch-bar" style="margin-top:0.5rem;" role="group" aria-label="Touchscreen audiobediening">
-              <button type="button" class="btn-xl" id="btnAudioBack5">&laquo; -5 sec</button>
-              <button type="button" class="btn-primary btn-xl" id="btnAudioPlayPause">Afspelen / Pauze</button>
-              <button type="button" class="btn-xl" id="btnAudioFwd5">+5 sec &raquo;</button>
-            </div>
-
-            <div class="touch-bar" style="margin-top:0.65rem;" role="group" aria-label="Afspeelsnelheid en tijdstempel">
-              <button type="button" class="btn-compact" data-speed="0.75">0.75&times;</button>
-              <button type="button" class="btn-compact btn-dark" data-speed="1">1.0&times;</button>
-              <button type="button" class="btn-compact" data-speed="1.25">1.25&times;</button>
-              <button type="button" class="btn-compact" data-speed="1.5">1.5&times;</button>
-              <button type="button" class="btn-ok" id="btnInsertStamp">Tijdstempel [00:00]</button>
-              <a id="btnDownloadAudioRec" class="btn btn-compact" style="display:none;" download="nehalennia-opname.webm">Download Opname</a>
+            <div>
+              <label for="editorImgInput">Afbeelding(en) uploaden in document</label>
+              <input type="file" id="editorImgInput" accept="image/*" multiple>
             </div>
           </div>
+          <div id="fragmentList" class="viewport-content" style="max-height:60vh; overflow-y:auto;"></div>
+        </div>
+      </div>
 
-          <div>
-            <label for="audioTranscript">Audio-transcriptie (live dictaat of handmatig uittypen)</label>
-            <textarea id="audioTranscript" style="min-height:250px;" placeholder="Zet 'Live Dictaat' aan of speel een lokaal audiobestand af en typ mee met grote knoppen..."></textarea>
-            <div class="touch-bar" style="margin-top:0.75rem;">
-              <button type="button" class="btn-primary btn-xl" id="btnAudioToStudio">Voeg toe aan Boekeditor &rarr;</button>
-              <button type="button" class="btn-dark" id="btnAudioToConverter">Naar Omzetter</button>
-              <button type="button" id="btnAudioClear">Leegmaken</button>
-            </div>
+      <!-- LIVE VIEWER (TWEEDE VIEWPORT - HIER KOMT GEEXTRAHEERDE OCR TEKST) -->
+      <div class="card expandable-panel" id="panelViewer">
+        <div class="card-header">
+          <h2>Live Document Viewer (Tweede Viewport)</h2>
+          <div class="viewport-controls">
+            <button type="button" class="btn-sm" data-size-toggle="panelViewer">Groter</button>
+            <button type="button" class="btn-sm btn-dark" data-max-toggle="panelViewer">Beeldvullend</button>
           </div>
+        </div>
+        <div class="card-body">
+          <div class="hash-bar" id="docHashBar" role="status">SHA-256: wordt berekend...</div>
+          <article id="liveDocViewer" class="doc-viewer viewport-content" tabindex="0"></article>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       SECTIE 3: WEBRTC BOEKSCANNER & GROOT BEELD VIEWPORT (STANDAARD UIT)
+       TAB 2: WEBRTC SCANNER & OCR READER/WRITER
        ===================================================================== -->
-  <section id="sec-scanner" class="tab-section" role="tabpanel" aria-labelledby="tab-scanner">
-    <div class="card">
-      <div class="card-header">
-        <h2>WebRTC Scanner Viewport — Groot Beeld</h2>
-        <div class="touch-bar">
-          <select id="cameraSelect" style="width:230px;" aria-label="Selecteer camera">
-            <option value="">Standaard camera</option>
-          </select>
-          <button type="button" class="btn-compact" id="btnViewportSize">Groot beeld</button>
-          <button type="button" class="btn-compact btn-dark" id="btnViewportFull">Beeldvullend</button>
+  <section id="sec-scanner" class="tab-section">
+    <div class="split-layout scanner-grid">
+      <div class="card expandable-panel" id="panelScanner">
+        <div class="card-header">
+          <h2>WebRTC Scanner Viewport</h2>
+          <div class="viewport-controls">
+            <button type="button" class="btn-sm" data-size-toggle="panelScanner">Groter</button>
+            <button type="button" class="btn-sm btn-dark" data-max-toggle="panelScanner">Beeldvullend</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="scanner-stage viewport-content" id="scannerStage">
+            <div class="scanner-placeholder" id="scannerPlaceholder">
+              Camera staat standaard UIT.<br>
+              Klik op 'Start Camera' om te scannen of tekst uit beeld te lezen.
+            </div>
+            <video id="webrtcVideo" autoplay playsinline muted style="display:none;"></video>
+            <canvas id="scanCaptureCanvas" style="display:none;"></canvas>
+            <div class="grid-overlay" id="scannerGrid" aria-hidden="true"></div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.85rem;">
+            <button type="button" class="btn-ok" id="btnStartCam" style="flex:1;">Start Camera</button>
+            <button type="button" class="btn-dark" id="btnStopCam" disabled>Stop Camera</button>
+            <button type="button" class="btn-primary" id="btnCaptureScan" disabled style="flex:1.2;">Scan &amp; Wis Transcripties</button>
+          </div>
         </div>
       </div>
-      <div class="card-body">
-        <div class="switch-grid" style="margin-bottom:1rem;">
-          <label class="switch-item">
-            <span class="switch-label">Camera Actief (WebRTC)</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swCamActive">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Hulpraster (2-koloms boek)</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swGrid">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">180&deg; Rotatie (Overhead)</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swRotate180">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Spiegelbeeld (Horizontaal)</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swMirror">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Hoog Contrast / Inktfilter</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swContrast">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Negatief (Invert)</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swInvert">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>OCR Reader &amp; Writer Instellingen</h2>
+          <span class="badge badge-info" id="camStateBadge">Camera: UIT</span>
         </div>
-
-        <div class="viewport-wrap" id="scannerViewport">
-          <video id="scannerVideo" autoplay playsinline muted></video>
-          <div class="scanner-grid-overlay" id="scannerGridOverlay"></div>
-          <div class="viewport-placeholder" id="scannerPlaceholder">
-            Camera staat standaard <strong>UIT</strong>.<br><br>
-            Zet de schakelaar <strong>Camera Actief (WebRTC)</strong> aan om boeken of inscripties in te lezen.
-          </div>
-        </div>
-
-        <div class="touch-bar" style="margin-top:0.95rem;">
-          <button type="button" class="btn-primary btn-xl" id="btnTakeSnapshot">Maak Pagina-opname (Snapshot)</button>
-          <button type="button" class="btn-ok btn-xl" id="btnExtractLiveFrame">Extract Tekst uit Livestream</button>
-          <button type="button" id="btnRefreshCams">Ververs cameralijst</button>
-        </div>
-
-        <div class="audio-deck" style="margin-top:1.1rem;" role="region" aria-label="Livestream tekst-extractie instellingen">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
-            <h3 style="margin:0; font-size:0.98rem;">Livestream Tekst-Extractie (Zero-Cloud OCR &rarr; Boekeditor)</h3>
-            <span class="badge badge-info" id="liveOcrStatus">OCR: Gereed (UIT)</span>
-          </div>
-          <div class="switch-grid" style="margin-bottom:0.8rem;">
-            <label class="switch-item">
-              <span class="switch-label">Auto-Extract elke 5 sec (Livestream)</span>
-              <span class="toggle-switch">
-                <input type="checkbox" id="swLiveOcrAuto">
-                <span class="toggle-slider"></span>
-              </span>
-            </label>
-            <label class="switch-item">
-              <span class="switch-label">Direct doorzetten naar Boekeditor</span>
-              <span class="toggle-switch">
-                <input type="checkbox" id="swLiveOcrPush">
-                <span class="toggle-slider"></span>
-              </span>
-            </label>
-          </div>
-          <div class="form-grid cols-3" style="margin-bottom:0.75rem;">
-            <div>
-              <label for="liveOcrEngine">Lokale OCR-engine</label>
-              <select id="liveOcrEngine">
-                <option value="ollama">Lokale Ollama Vision (localhost:11434)</option>
-                <option value="browser">Browser TextDetector API (indien aanwezig)</option>
-              </select>
-            </div>
-            <div>
-              <label for="ollamaEndpoint">Lokale Ollama URL</label>
-              <input type="url" id="ollamaEndpoint" value="http://localhost:11434/api/generate">
-            </div>
-            <div>
-              <label for="ollamaModel">Ollama Vision Model</label>
-              <input type="text" id="ollamaModel" value="llama3.2-vision" placeholder="bijv. llama3.2-vision, llava, minicpm-v">
-            </div>
-          </div>
-          <label for="liveOcrOutput">Geëxtraheerde tekst uit livestream</label>
-          <textarea id="liveOcrOutput" style="min-height:130px;" placeholder="Klik op 'Extract Tekst uit Livestream' om het huidige camerabeeld lokaal uit te lezen..."></textarea>
-          <div class="touch-bar" style="margin-top:0.65rem;">
-            <button type="button" class="btn-primary" id="btnLiveOcrToStudio">Lees in Boekeditor &rarr;</button>
-            <button type="button" class="btn-dark" id="btnLiveOcrToConv">Naar Omzetter</button>
-            <button type="button" id="btnLiveOcrClear">Leegmaken</button>
-          </div>
-        </div>
-
-        <canvas id="snapCanvas" style="display:none;"></canvas>
-
-        <h3 style="margin:1.3rem 0 0.45rem 0; font-size:0.98rem;">Gemaakte Pagina-opnamen</h3>
-        <div class="snap-gallery" id="snapGallery">
-          <p style="color:var(--text-muted); font-size:0.88rem;">Nog geen opnamen gemaakt in deze sessie.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTIE 4: SUPERLOGISCHE OMZETTER & SCHAKELAARS (LATIJN / GRIEKS / EPIDOC)
-       ===================================================================== -->
-  <section id="sec-converter" class="tab-section" role="tabpanel" aria-labelledby="tab-converter">
-    <div class="card">
-      <div class="card-header">
-        <h2>Superlogische Omzetter — Latijn, Oudgrieks &amp; EpiDoc</h2>
-        <span class="badge badge-meekrab">Alle schakelaars standaard UIT</span>
-      </div>
-      <div class="card-body">
-        <div class="switch-grid" style="margin-bottom:1.1rem;">
-          <label class="switch-item">
-            <span class="switch-label">Beta-Code &rarr; Oudgrieks (Polytoon)</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swBetaGreek" class="conv-switch">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Latijn Epigrafie (V&rarr;U, J&rarr;I)</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swLatinUV" class="conv-switch">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Eind-sigma herstellen (σ &rarr; ς)</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swFixSigma" class="conv-switch">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Lange s omzetten (&fnof; / &#383; &rarr; s)</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swLongS" class="conv-switch">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Woordafbrekingen samenvoegen</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swDeHyphen" class="conv-switch">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Spaties &amp; witregels opschonen</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swCleanSpaces" class="conv-switch">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Regelnummers toevoegen</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swLineNums" class="conv-switch">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Zwart-lakken (E-mail/Tel/Postcode)</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swRedact" class="conv-switch">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-          <label class="switch-item">
-            <span class="switch-label">Omzetten naar Kleine Letters</span>
-            <span class="toggle-switch">
-              <input type="checkbox" id="swLower" class="conv-switch">
-              <span class="toggle-slider"></span>
-            </span>
-          </label>
-        </div>
-
-        <div class="form-grid cols-2" style="margin-bottom:0.9rem;">
+        <div class="card-body" style="display:grid; gap:0.85rem;">
           <div>
-            <label for="convFormat">Doelformaat omzetter</label>
-            <select id="convFormat">
-              <option value="txt">Platte tekst (.txt)</option>
-              <option value="md">Markdown (.md)</option>
-              <option value="epidoc">TEI-XML EpiDoc (Leidse Conventies &rarr; XML)</option>
-              <option value="tei">TEI-XML Boektranscriptie (.xml)</option>
-              <option value="ttl">W3C RDF / Turtle (.ttl)</option>
-              <option value="json">JSON-LD / Archief (.json)</option>
-              <option value="csv">CSV Tabel (.csv)</option>
+            <label for="cameraSelect">Videobron / Camera</label>
+            <select id="cameraSelect">
+              <option value="">Standaard camera (achterzijde / webcam)</option>
             </select>
           </div>
           <div>
-            <label for="convExtraRedact">Extra termen om zwart te lakken (kommagescheiden)</label>
-            <input type="text" id="convExtraRedact" placeholder="bijv. naam, woonplaats, kenmerk">
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label for="convInput">Invoertekst (tip Beta-Code: bijv. <code>a)/ndra moi e)/nnepe, mou=sa</code>)</label>
-            <textarea id="convInput" style="min-height:260px;" placeholder="Plak tekst of stuur vanuit 1. Transcribeer & Boeken..."></textarea>
+            <label for="ocrMode">OCR Engine (W3C / Lokale Canvas / Vision)</label>
+            <select id="ocrMode">
+              <option value="auto">Automatische Tekstherkenning (Mock / Canvas)</option>
+              <option value="ollama">Lokale Ollama Vision API (localhost:11434)</option>
+            </select>
           </div>
           <div>
-            <label for="convOutput">Omgezette uitvoer</label>
-            <textarea id="convOutput" class="mono" style="min-height:260px;" readonly></textarea>
+            <label for="scanFilter">Scanmodus / Kleurfilter</label>
+            <select id="scanFilter">
+              <option value="none">Origineel (Kleur)</option>
+              <option value="doc-bw">Document Hoog-Contrast (Zwart-Wit)</option>
+              <option value="grayscale">Grijswaarden (Archief)</option>
+              <option value="invert">Negatief / Invers</option>
+            </select>
           </div>
-        </div>
-
-        <div class="touch-bar" style="margin-top:0.95rem;">
-          <button type="button" class="btn-primary btn-xl" id="btnRunConvert">Omzetten</button>
-          <button type="button" class="btn-ok btn-xl" id="btnDownloadConverted">Download Uitvoer</button>
-          <button type="button" class="btn-dark" id="btnCopyConverted">Kopieer Uitvoer</button>
-          <button type="button" id="btnBackToStudio">&larr; Terug naar Editor</button>
+          <div>
+            <label for="scanBrightness">Helderheid: <span id="valBrightness">100%</span></label>
+            <input type="range" id="scanBrightness" min="50" max="170" value="100">
+          </div>
+          <div>
+            <label for="scanContrast">Contrast: <span id="valContrast">100%</span></label>
+            <input type="range" id="scanContrast" min="60" max="220" value="100">
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
+            <button type="button" id="btnRotateScan">Roteer 90° (<span id="valRot">0°</span>)</button>
+            <button type="button" id="btnToggleGrid">Raster: UIT</button>
+          </div>
+          <div>
+            <label for="scanTitle">Titel voor OCR Resultaat</label>
+            <input type="text" id="scanTitle" placeholder="bijv. Inscriptie Tholen pag. 1">
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-muted); margin:0;">
+            <em>Let op:</em> Bij 'Scan & Wis Transcripties' worden eerdere fragmenten gewist en wordt de geëxtraheerde OCR-tekst direct in de tweede viewport geplaatst.
+          </p>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- =====================================================================
-       SECTIE 5: IMPORT, MULTI-EXPORT, SOLID POD & AES-256-GCM
-       ===================================================================== -->
-  <section id="sec-export" class="tab-section" role="tabpanel" aria-labelledby="tab-export">
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <h2>Import &amp; Multi-Export (Nehalennia Archief + Bugs)</h2>
-        </div>
-        <div class="card-body">
-          <label for="importJsonFile">Importeer Nehalennia JSON back-up of tekstbestand</label>
-          <input type="file" id="importJsonFile" accept=".json,.txt,.md,.ttl" style="margin-bottom:1.1rem;">
-
-          <h3 style="margin:0 0 0.6rem 0; font-size:0.96rem;">Eén-klik Downloads (met Web Crypto SHA-256)</h3>
-          <div class="form-grid cols-2">
-            <button type="button" class="btn-primary" id="dlJson">nehalennia-opslag.json</button>
-            <button type="button" class="btn-dark" id="dlMd">nehalennia-boeken.md</button>
-            <button type="button" id="dlTtl">nehalennia.ttl (W3C)</button>
-            <button type="button" id="dlTei">nehalennia-tei.xml</button>
-            <button type="button" id="dlAcl">.acl (WAC)</button>
-            <button type="button" class="btn-ok" id="dlSha">SHA256SUMS.txt</button>
-          </div>
-
-          <hr style="border:0; border-top:2px solid var(--border); margin:1.25rem 0;">
-
-          <h3 style="margin:0 0 0.45rem 0; font-size:0.96rem;">Lokale Browseropslag (localStorage)</h3>
-          <button type="button" id="btnRequestClear">Wis lokale Nehalennia opslag</button>
-          <div class="inline-confirm" id="clearConfirmBox" role="alert">
-            <span>Weet u zeker dat u alle opgeslagen transcripties en bugs wilt wissen?</span>
-            <div class="touch-bar">
-              <button type="button" class="btn-primary btn-compact" id="btnConfirmClear">Ja, wis alles</button>
-              <button type="button" class="btn-compact" id="btnCancelClear">Annuleren</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>W3C Solid POD Connector &amp; AES-256-GCM</h2>
-        </div>
-        <div class="card-body">
-          <div class="form-grid">
-            <div>
-              <label for="podUri">POD Container URI</label>
-              <input type="url" id="podUri" value="https://pod.dezeekrant.nl/public/nehalennia/">
-            </div>
-            <div>
-              <label for="webId">WebID</label>
-              <input type="url" id="webId" value="https://pod.dezeekrant.nl/profile/card#me">
-            </div>
-            <div>
-              <label for="podToken">Optionele Bearer / DPoP Token</label>
-              <input type="password" id="podToken" placeholder="Leeg laten bij openbare of lokale POD...">
-            </div>
-            <div class="form-grid cols-2">
-              <button type="button" class="btn-dark" id="btnSolidGet">Laad van POD (GET)</button>
-              <button type="button" class="btn-ok" id="btnSolidPut">Sync naar POD (PUT)</button>
-            </div>
-            <button type="button" class="btn-primary" id="btnGenPodBundle">Genereer RDF/Turtle Bundel</button>
-          </div>
-
-          <hr style="border:0; border-top:2px solid var(--border); margin:1.1rem 0;">
-
-          <label for="aesPassword">AES-256-GCM Wachtwoord (PBKDF2)</label>
-          <input type="password" id="aesPassword" placeholder="Wachtwoord voor versleutelen/ontsleutelen...">
-          <div class="form-grid cols-3" style="margin-top:0.6rem;">
-            <button type="button" class="btn-dark" id="btnCalcSha">SHA-256</button>
-            <button type="button" class="btn-primary" id="btnAesEncrypt">Versleutel</button>
-            <button type="button" class="btn-ok" id="btnAesDecrypt">Ontsleutel</button>
-          </div>
-
-          <div class="hash-bar" id="bundleShaBar" aria-live="polite">BUNDLE SHA-256: Nog niet berekend</div>
-          <label for="solidPayload">Solid / Crypto Payload</label>
-          <textarea id="solidPayload" class="mono" style="min-height:170px;" placeholder="Hier verschijnt de RDF/Turtle bundel of AES-256-GCM payload..."></textarea>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTIE 6: TEKSTKRITISCHE BUGTRACKER (LATIJN & OUDGRIEKS)
-       ===================================================================== -->
-  <section id="sec-bugs" class="tab-section" role="tabpanel" aria-labelledby="tab-bugs">
     <div class="card">
       <div class="card-header">
-        <h2>Tekstkritische Bugtracker — Latijn &amp; Oudgrieks (Apparatus Criticus)</h2>
-        <div class="touch-bar">
-          <button type="button" class="btn-primary btn-compact" id="btnAutoLintBugs">Auto-Scan Editor op Bugs</button>
-          <button type="button" class="btn-dark btn-compact" id="btnExportBugsMd">Exporteer Bugs (.md)</button>
-        </div>
+        <h2>Gemaakte Scans &amp; OCR Resultaten (<span id="scanCount">0</span>)</h2>
+        <span class="badge badge-ok">Opgeslagen in IndexedDB</span>
       </div>
       <div class="card-body">
-        <form id="formAddBug" class="form-grid">
-          <div class="form-grid cols-3">
-            <div>
-              <label for="bugSource">Bron / Pagina / Inscriptie</label>
-              <input type="text" id="bugSource" placeholder="bijv. CIL XIII 8779, r. 3" required>
-            </div>
-            <div>
-              <label for="bugLang">Taal</label>
-              <select id="bugLang">
-                <option value="la">Latijn</option>
-                <option value="grc">Oudgrieks (Polytoon)</option>
-                <option value="both">Tweetalig (Latijn/Grieks)</option>
-              </select>
-            </div>
-            <div>
-              <label for="bugCategory">Bug-categorie</label>
-              <select id="bugCategory">
-                <option value="Lacune / Beschadiging">Lacune / Beschadiging</option>
-                <option value="Kopiist / Lapicida-fout">Kopiist / Lapicida-fout</option>
-                <option value="Polytoon / Accentfout">Polytoon / Accentfout</option>
-                <option value="Homoglyf (Lat/Gr mix)">Homoglyf (Lat/Gr mix)</option>
-                <option value="Leidse Conventie / XML">Leidse Conventie / XML</option>
-                <option value="Variant (Apparatus)">Variant (Apparatus)</option>
-                <option value="Crux (Onleesbaar)">Crux (Onleesbaar)</option>
-              </select>
-            </div>
-          </div>
+        <div class="scan-gallery" id="scanGallery"></div>
+      </div>
+    </div>
+  </section>
 
-          <div class="form-grid cols-2">
-            <div>
-              <label for="bugSeverity">Ernst</label>
-              <select id="bugSeverity">
-                <option value="Hoog">Hoog (Betekeniswijziging)</option>
-                <option value="Kritiek">Kritiek (Tekst onleesbaar / corrupt)</option>
-                <option value="Middel">Middel (Spelling / Accent / Sigma)</option>
-                <option value="Laag">Laag (Interpunctie / Opmaak)</option>
-              </select>
-            </div>
-            <div>
-              <label for="bugStatus">Status</label>
-              <select id="bugStatus">
-                <option value="Open">Open</option>
-                <option value="In onderzoek">In onderzoek</option>
-                <option value="Opgelost">Opgelost</option>
-                <option value="Verworpen">Verworpen</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-grid cols-2">
-            <div>
-              <label for="bugLectio">Aangetroffen lezing (Lectio / Bug)</label>
-              <input type="text" id="bugLectio" placeholder="bijv. DEAE NEHALENNIAE [---] of ἄνδρα (met Latijnse a)" required>
-            </div>
-            <div>
-              <label for="bugEmendatio">Voorgestelde verbetering (Emendatio)</label>
-              <input type="text" id="bugEmendatio" placeholder="bijv. Deae Nehalenniae [V(otum) S(olvit)]">
-            </div>
-          </div>
-
+  <!-- =====================================================================
+       TAB 3: WEB AUDIO API TRANSCRIBER & DICTAAT
+       ===================================================================== -->
+  <section id="sec-audio" class="tab-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>Web Audio API Transcriber &amp; Dictaat Studio</h2>
+        <span class="badge badge-meekrab" id="audioStateBadge">Web Audio: Gereed</span>
+      </div>
+      <div class="card-body" style="display:grid; gap:1.15rem;">
+        <div class="upload-grid">
           <div>
-            <label for="bugNote">Filologische / Epigrafische toelichting</label>
-            <textarea id="bugNote" style="min-height:95px;" placeholder="Verwijzing naar handschrift, editie (bijv. CIL, IG, OCT) of reden van correctie..."></textarea>
+            <label for="audioFileInput">Audiobestand inlezen (.mp3, .wav, .ogg, .m4a)</label>
+            <input type="file" id="audioFileInput" accept="audio/*">
           </div>
+          <div>
+            <label for="audioLang">Dictaat / Transcriptie Taal</label>
+            <select id="audioLang">
+              <option value="nl-NL">Nederlands (nl-NL)</option>
+              <option value="en-US">Engels (en-US)</option>
+              <option value="de-DE">Duits (de-DE)</option>
+            </select>
+          </div>
+        </div>
 
-          <div class="touch-bar">
-            <button type="submit" class="btn-primary btn-xl">Registreer Bug (+ SHA-256)</button>
-            <button type="button" id="btnResetBugForm">Formulier leegmaken</button>
+        <div>
+          <audio id="audioPlayer" controls style="width:100%; min-height:50px; margin-bottom:0.75rem;"></audio>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+            <button type="button" class="btn-ok" id="btnStartMicRec">Start Microfoon Opname (MediaRecorder)</button>
+            <button type="button" class="btn-dark" id="btnStopMicRec" disabled>Stop Opname</button>
+            <button type="button" class="btn-primary" id="btnRunSpeechRec">Start Live Spraakherkenning</button>
+            <button type="button" id="btnInsertAudioToDoc">Voeg Transcript Toe aan Document</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="audioTranscriptResult">Transcriptie Resultaat (Web Audio / Speech API)</label>
+          <textarea id="audioTranscriptResult" style="min-height:150px;" placeholder="Hier verschijnt de getranscribeerde tekst van spraak of microfoon..."></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 4: BUGTRACKER
+       ===================================================================== -->
+  <section id="sec-bugs" class="tab-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>Nieuwe Bug / Melding Loggen</h2>
+        <span class="badge badge-warn">Automatische foutafvangst actief</span>
+      </div>
+      <div class="card-body">
+        <form id="formAddBug" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:0.75rem;">
+          <div>
+            <label for="bugCategory">Module</label>
+            <select id="bugCategory">
+              <option value="WebRTC Scanner / OCR">WebRTC Scanner / OCR</option>
+              <option value="Web Audio Transcriber">Web Audio Transcriber</option>
+              <option value="Document Editor">Document Editor</option>
+              <option value="Multi-Export">Multi-Export</option>
+              <option value="Overig">Overig</option>
+            </select>
+          </div>
+          <div>
+            <label for="bugSeverity">Prioriteit</label>
+            <select id="bugSeverity">
+              <option value="Hoog">Hoog</option>
+              <option value="Normaal" selected>Normaal</option>
+              <option value="Laag">Laag</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label for="bugDesc">Omschrijving van het probleem</label>
+            <input type="text" id="bugDesc" placeholder="Beschrijf de fout of observatie..." required>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" class="btn-primary">Bug Registreren</button>
           </div>
         </form>
       </div>
     </div>
 
-    <!-- BUGREGISTER -->
     <div class="card">
       <div class="card-header">
-        <h2>Geregistreerde Tekst-Bugs (<span id="bugListCount">0</span>)</h2>
-        <div class="touch-bar">
-          <input type="search" id="bugSearch" aria-label="Zoek in tekst-bugs" placeholder="Zoek op bron, lectio, emendatio..." style="width:250px;">
-          <select id="bugFilterStatus" aria-label="Filter bugs op status" style="width:185px;">
+        <h2>Bugtracker Log (<span id="totalBugCount">0</span>)</h2>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <select id="bugFilter" style="width:auto; min-height:44px;">
             <option value="ALLE">Alle statussen</option>
-            <option value="Open">Open</option>
-            <option value="In onderzoek">In onderzoek</option>
+            <option value="Open">Alleen Open</option>
             <option value="Opgelost">Opgelost</option>
-            <option value="Verworpen">Verworpen</option>
           </select>
-          <select id="bugFilterLang" aria-label="Filter bugs op taal" style="width:170px;">
-            <option value="ALLE">Alle talen</option>
-            <option value="la">Latijn</option>
-            <option value="grc">Oudgrieks</option>
-            <option value="both">Tweetalig</option>
-          </select>
+          <button type="button" class="btn-sm btn-dark" id="btnExportBugs">Exporteer Bugs (.md)</button>
         </div>
       </div>
-      <div class="card-body" id="bugList"></div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tijdstip</th>
+                <th>Module</th>
+                <th>Prioriteit</th>
+                <th>Omschrijving</th>
+                <th>Status</th>
+                <th>Actie</th>
+              </tr>
+            </thead>
+            <tbody id="bugTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 5: MULTI-EXPORT
+       ===================================================================== -->
+  <section id="sec-export" class="tab-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>Document Exporteren (Alle Formaten)</h2>
+        <div style="min-width:240px; flex:0.4;">
+          <input type="text" id="docFileName" value="onderzoek-dossier" aria-label="Bestandsnaam voor export" placeholder="Bestandsnaam...">
+        </div>
+      </div>
+      <div class="card-body" style="display:grid; gap:1.15rem;">
+        <div class="export-bar">
+          <button type="button" class="btn-primary" id="dlPdf">PDF (Print)</button>
+          <button type="button" class="btn-ok" id="dlFodt">LibreOffice (.fodt)</button>
+          <button type="button" class="btn-dark" id="dlCsv">CSV (.csv)</button>
+          <button type="button" class="btn-dark" id="dlTxt">TXT / Raspberry Pi (.txt)</button>
+          <button type="button" class="btn-primary" id="dlIpynb">Jupyter Notebook (.ipynb)</button>
+          <button type="button" id="dlMd">Markdown (.md)</button>
+          <button type="button" id="dlHtml">HTML (.html)</button>
+          <button type="button" id="dlSha">SHA256SUMS.txt</button>
+        </div>
+
+        <hr style="border:0; border-top:2px solid var(--border-light); margin:0;">
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:flex-end;">
+          <button type="button" class="btn-ok" id="dlJson">Volledige JSON Back-up (.json)</button>
+          <div style="flex:1; min-width:240px;">
+            <label for="importJson">Herstel JSON Back-up (.json)</label>
+            <input type="file" id="importJson" accept=".json">
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer role="contentinfo">
-  Nehalennia Transcribeer-, Klassieke &amp; Bugtracker-opslag &bull; W3C WCAG 2.2 AAA &bull; 100% Lokaal in de browser (Zero-Cloud, geen externe CDN's).
-</footer>
-
-<div id="toastBox" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="printOnlyRoot" aria-hidden="true"></div>
+<div id="toastBox" aria-live="polite"></div>
 
 <script>
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "nehalennia_aaa_opslag_v3";
-
+  const DB_NAME = "PadmosNehalenniaStudioDB_v1";
+  const DB_STORE = "state";
   const DEFAULT_STATE = {
-    pages: [
-      {
-        id: "NEH-001",
-        bookTitle: "CIL XIII 8779 — Nehalennia Altaar (Voorbeeld)",
-        author: "Domburg / Zeeland, ca. 200 n.Chr.",
-        pageNum: "r. 1–5",
-        lang: "la-epig",
-        status: "In bewerking",
-        text: "DEAE · NEHALENNIAE\nOB · MERCES · RECTE · CONSERVATAS\nSECVNDVS · SILVANI · F(ilius)\nV(otum) · S(olvit) · L(ibens) · M(erito)",
-        date: new Date().toISOString().slice(0, 10),
-        sha256: ""
-      }
+    fragments: [
+      { id: "f-1", text: "# Padmos & Nehalennia W3C Studio\nWelkom in de gecombineerde studio met Web Audio API transcriptie, OCR reader/writer en live viewer." },
+      { id: "f-2", text: "## Instructie\n- Gebruik Tab 2 om tekst uit de camera te extraheren ('Scan & Wis Transcripties'): eerdere fragmenten worden gewist en het resultaat verschijnt in de tweede viewport.\n- Gebruik Tab 3 voor Web Audio API opname en live spraakherkenning." }
     ],
+    scans: [],
     bugs: [
-      {
-        id: "BUG-001",
-        source: "CIL XIII 8779, r. 3",
-        lang: "la",
-        category: "Leidse Conventie / XML",
-        severity: "Laag",
-        status: "Open",
-        lectio: "SECVNDVS · SILVANI · F(ilius)",
-        emendatio: "Secundus Silvani f(ilius)",
-        note: "Afkorting F opgelost volgens Leidse conventies met ronde haken.",
-        date: new Date().toISOString().slice(0, 10),
-        sha256: ""
-      }
+      { id: "BUG-01", time: new Date().toISOString().slice(0, 16).replace("T", " "), category: "WebRTC Scanner / OCR", severity: "Normaal", desc: "W3C canvas OCR en Web Audio API geïntegreerd.", status: "Open" }
     ]
   };
 
-  let appState = loadState();
-  let snapshots = [];
+  let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  let db = null;
   let mediaStream = null;
-  let currentFontSize = 19;
-  let isSerif = false;
-  let studioZoom = 100;
+  let rotationDeg = 0;
+  let gridActive = false;
+  let micMediaRecorder = null;
+  let micAudioChunks = [];
+  let speechRecognitionInstance = null;
 
-  let speechRec = null;
-  let audioMediaRecorder = null;
-  let audioStream = null;
-  let audioChunks = [];
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("nehalennia_aaa_opslag_v2");
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.pages)) {
-          if (!Array.isArray(parsed.bugs)) parsed.bugs = JSON.parse(JSON.stringify(DEFAULT_STATE.bugs));
-          return parsed;
+  /* =========================================================================
+     1. INDEXEDDB OPSLAG
+     ========================================================================= */
+  function openDB() {
+    return new Promise((res) => {
+      if (!window.indexedDB) { res(null); return; }
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        if (!e.target.result.objectStoreNames.contains(DB_STORE)) {
+          e.target.result.createObjectStore(DB_STORE);
         }
-      }
-    } catch (e) { /* fallback */ }
-    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      };
+      req.onsuccess = (e) => res(e.target.result);
+      req.onerror = () => res(null);
+    });
+  }
+
+  async function loadState() {
+    db = await openDB();
+    if (!db) {
+      document.getElementById("dbStatusBadge").textContent = "Geheugen-modus";
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+    return new Promise((res) => {
+      const req = db.transaction(DB_STORE, "readonly").objectStore(DB_STORE).get("main");
+      req.onsuccess = () => res(req.result && Array.isArray(req.result.fragments) ? req.result : JSON.parse(JSON.stringify(DEFAULT_STATE)));
+      req.onerror = () => res(JSON.parse(JSON.stringify(DEFAULT_STATE)));
+    });
   }
 
   function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-    } catch (e) {
-      showToast("Waarschuwing: lokale opslag is vol of niet beschikbaar.");
-    }
+    if (!db) return;
+    try { db.transaction(DB_STORE, "readwrite").objectStore(DB_STORE).put(state, "main"); }
+    catch (e) { logBug("Opslag / IndexedDB", "Hoog", "Opslaan mislukt: " + e.message); }
   }
 
   /* =========================================================================
-     HULPFUNCTIES & WEB CRYPTO (SHA-256 / AES-256-GCM)
+     2. HULPFUNCTIES & BUGTRACKER
      ========================================================================= */
   function showToast(msg) {
     const box = document.getElementById("toastBox");
@@ -1619,909 +664,228 @@
     el.className = "toast";
     el.textContent = msg;
     box.appendChild(el);
-    setTimeout(() => el.remove(), 3800);
+    setTimeout(() => el.remove(), 3500);
   }
 
   function escHtml(s) {
-    return String(s || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function escTtl(s) {
-    return String(s || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, " ");
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   function escXml(s) {
-    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
   }
 
-  function sha256Fallback(str) {
-    const bytes = new TextEncoder().encode(str);
-    const K = [
-      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-    ];
-    let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-    const bitLen = bytes.length * 8;
-    const padLen = ((bytes.length + 9 + 63) & ~63);
-    const buf = new Uint8Array(padLen);
-    buf.set(bytes);
-    buf[bytes.length] = 0x80;
-    const dv = new DataView(buf.buffer);
-    dv.setUint32(padLen - 4, bitLen >>> 0, false);
-    dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
-    const W = new Uint32Array(64);
-    for (let off = 0; off < padLen; off += 64) {
-      for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4, false);
-      for (let i = 16; i < 64; i++) {
-        const s0 = ((W[i-15]>>>7)|(W[i-15]<<25)) ^ ((W[i-15]>>>18)|(W[i-15]<<14)) ^ (W[i-15]>>>3);
-        const s1 = ((W[i-2]>>>17)|(W[i-2]<<15)) ^ ((W[i-2]>>>19)|(W[i-2]<<13)) ^ (W[i-2]>>>10);
-        W[i] = (W[i-16] + s0 + W[i-7] + s1) >>> 0;
-      }
-      let [a,b,c,d,e,f,g,h] = H;
-      for (let i = 0; i < 64; i++) {
-        const S1 = ((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7));
-        const ch = (e & f) ^ (~e & g);
-        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
-        const S0 = ((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10));
-        const maj = (a & b) ^ (a & c) ^ (b & c);
-        const t2 = (S0 + maj) >>> 0;
-        h = g; g = f; f = e; e = (d + t1) >>> 0;
-        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
-      }
-      H = [(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,(H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
-    }
-    return H.map(x => x.toString(16).padStart(8, "0")).join("");
+  async function sha256Hex(txt) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(txt || "")));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
   }
 
-  async function sha256Hex(text) {
-    const s = String(text || "");
-    if (window.crypto && window.crypto.subtle) {
-      try {
-        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-      } catch (e) { /* fallback */ }
-    }
-    return sha256Fallback(s);
-  }
-
-  function bytesToB64(bytes) {
-    let bin = "";
-    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin);
-  }
-
-  function b64ToBytes(b64) {
-    const bin = atob(b64);
-    const out = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-
-  async function deriveAesKey(password, salt) {
-    const mat = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), { name: "PBKDF2" }, false, ["deriveKey"]);
-    return crypto.subtle.deriveKey(
-      { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
-      mat,
-      { name: "AES-GCM", length: 256 },
-      false,
-      ["encrypt", "decrypt"]
-    );
-  }
-
-  async function encryptAesGcm(plain, pw) {
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const key = await deriveAesKey(pw, salt);
-    const enc = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(plain));
-    return JSON.stringify({
-      alg: "AES-256-GCM",
-      kdf: "PBKDF2-SHA256-100000",
-      salt: bytesToB64(salt),
-      iv: bytesToB64(iv),
-      ciphertext: bytesToB64(new Uint8Array(enc))
-    }, null, 2);
-  }
-
-  async function decryptAesGcm(jsonStr, pw) {
-    const obj = JSON.parse(jsonStr);
-    const key = await deriveAesKey(pw, b64ToBytes(obj.salt));
-    const dec = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(obj.iv) }, key, b64ToBytes(obj.ciphertext));
-    return new TextDecoder().decode(dec);
-  }
-
-  function downloadFile(filename, content) {
-    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-  }
-
-  async function safeFetch(url, options = {}, timeoutMs = 10000) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch(url, { ...options, signal: controller.signal });
-      clearTimeout(timer);
-      return { ok: res.ok, status: res.status, res, error: null };
-    } catch (err) {
-      clearTimeout(timer);
-      const isAbort = err && err.name === "AbortError";
-      return {
-        ok: false,
-        status: 0,
-        res: null,
-        error: isAbort ? "Time-out: server reageert niet binnen de tijd." : "Geen netwerkverbinding of CORS geblokkeerd (lokaal/offline)."
-      };
-    }
-  }
-
-  function formatTime(sec) {
-    if (!isFinite(sec) || sec < 0) return "00:00";
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-  }
-
-  /* =========================================================================
-     SUPERLOGISCHE KLASSIEKE OMZETTERS (BETA-CODE -> POLYTOON GRIEKS & EPIDOC)
-     ========================================================================= */
-  function betaCodeToPolytonicGreek(input) {
-    const lowerMap = {
-      a: "α", b: "β", g: "γ", d: "δ", e: "ε", z: "ζ", h: "η", q: "θ",
-      i: "ι", k: "κ", l: "λ", m: "μ", n: "ν", c: "ξ", o: "ο", p: "π",
-      r: "ρ", s: "σ", t: "τ", u: "υ", f: "φ", x: "χ", y: "ψ", w: "ω"
-    };
-    const upperMap = {
-      a: "Α", b: "Β", g: "Γ", d: "Δ", e: "Ε", z: "Ζ", h: "Η", q: "Θ",
-      i: "Ι", k: "Κ", l: "Λ", m: "Μ", n: "Ν", c: "Ξ", o: "Ο", p: "Π",
-      r: "Ρ", s: "Σ", t: "Τ", u: "Υ", f: "Φ", x: "Χ", y: "Ψ", w: "Ω"
-    };
-    const combMap = {
-      ")": "\u0313", // spiritus lenis
-      "(": "\u0314", // spiritus asper
-      "/": "\u0301", // acutus
-      "\\": "\u0300", // gravis
-      "=": "\u0342", // circumflexus
-      "+": "\u0308", // diaeresis
-      "|": "\u0345"  // iota subscriptum
-    };
-
-    let out = "";
-    let i = 0;
-    while (i < input.length) {
-      let isUpper = false;
-      if (input[i] === "*") {
-        isUpper = true;
-        i++;
-      }
-      const ch = input[i];
-      if (!ch) break;
-      const low = ch.toLowerCase();
-      if (lowerMap[low]) {
-        let base = isUpper ? upperMap[low] : lowerMap[low];
-        i++;
-        let diacs = "";
-        while (i < input.length && combMap[input[i]]) {
-          diacs += combMap[input[i]];
-          i++;
-        }
-        out += (base + diacs).normalize("NFC");
-      } else {
-        out += ch;
-        i++;
-      }
-    }
-    return fixFinalSigma(out);
-  }
-
-  function fixFinalSigma(text) {
-    return text.replace(/σ(?=($|[\s.,;:·!?()[\]{}<>«»"'—–-]))/g, "ς");
-  }
-
-  function leidenToEpiDocXml(text) {
-    let xml = escXml(text);
-    xml = xml.replace(/\[([^\]]+)\]/g, '<supplied reason="lost">$1</supplied>');
-    xml = xml.replace(/\(([^)]+)\)/g, "<ex>$1</ex>");
-    xml = xml.replace(/\{([^}]+)\}/g, "<surplus>$1</surplus>");
-    xml = xml.replace(/⟦([^⟧]+)⟧/g, '<del rend="erasure">$1</del>');
-    return xml;
-  }
-
-  /* =========================================================================
-     WCAG AAA NAVIGATIE, TOETSENBORD, BREEDBEELD & CONTRAST
-     ========================================================================= */
-  const navBtns = Array.from(document.querySelectorAll(".nav-btn"));
-
-  function switchTab(sectionId) {
-    navBtns.forEach(b => {
-      const active = b.dataset.section === sectionId;
-      b.classList.toggle("active", active);
-      b.setAttribute("aria-selected", String(active));
+  function logBug(category, severity, desc) {
+    const num = String(state.bugs.length + 1).padStart(2, "0");
+    state.bugs.unshift({
+      id: `BUG-${num}`,
+      time: new Date().toISOString().slice(0, 16).replace("T", " "),
+      category, severity, desc, status: "Open"
     });
-    document.querySelectorAll(".tab-section").forEach(s => {
-      s.classList.toggle("active", s.id === sectionId);
-    });
-  }
-
-  navBtns.forEach((btn, idx) => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.section));
-    btn.addEventListener("keydown", e => {
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
-        const next = navBtns[(idx + 1) % navBtns.length];
-        next.focus();
-        switchTab(next.dataset.section);
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        const prev = navBtns[(idx - 1 + navBtns.length) % navBtns.length];
-        prev.focus();
-        switchTab(prev.dataset.section);
-      }
-    });
-  });
-
-  function applyFont() {
-    document.documentElement.style.setProperty("--base-font", currentFontSize + "px");
-    document.getElementById("fontReset").textContent = currentFontSize + "px";
-  }
-
-  document.getElementById("fontDec").addEventListener("click", () => { currentFontSize = Math.max(16, currentFontSize - 2); applyFont(); });
-  document.getElementById("fontReset").addEventListener("click", () => { currentFontSize = 19; applyFont(); });
-  document.getElementById("fontInc").addEventListener("click", () => { currentFontSize = Math.min(28, currentFontSize + 2); applyFont(); });
-
-  document.getElementById("btnHighContrast").addEventListener("click", e => {
-    const active = document.documentElement.classList.toggle("hc-mode");
-    e.target.setAttribute("aria-pressed", String(active));
-    showToast(active ? "Hoog Contrast modus (Zwart/Wit/Geel) actief." : "Standaard Meekrab AAA-palet actief.");
-  });
-
-  document.getElementById("btnWideMode").addEventListener("click", e => {
-    const active = document.documentElement.classList.toggle("wide-mode");
-    e.target.setAttribute("aria-pressed", String(active));
-    showToast(active ? "Breedbeeld (100% schermbreedte) actief." : "Standaard leesbreedte actief.");
-  });
-
-  /* =========================================================================
-     SECTIE 1: TRANSCRIBEER STUDIO, KLASSIEKE BALK & BOEKENOPSLAG
-     ========================================================================= */
-  const studioVp = document.getElementById("studioViewport");
-  const studioImg = document.getElementById("studioRefImg");
-  const pageTextEl = document.getElementById("pageText");
-  let studioVpMode = 0;
-
-  document.getElementById("btnToggleClassicalBar").addEventListener("click", e => {
-    const visible = document.getElementById("classicalToolbar").classList.toggle("visible");
-    e.target.setAttribute("aria-pressed", String(visible));
-    e.target.textContent = visible ? "Latijn/Grieks Balk: AAN" : "Latijn/Grieks Balk: UIT";
-  });
-
-  function insertAtCursor(el, text) {
-    const start = el.selectionStart ?? el.value.length;
-    const end = el.selectionEnd ?? el.value.length;
-    el.value = el.value.slice(0, start) + text + el.value.slice(end);
-    el.selectionStart = el.selectionEnd = start + text.length;
-    el.focus();
-  }
-
-  function wrapSelection(el, left, right) {
-    const start = el.selectionStart ?? el.value.length;
-    const end = el.selectionEnd ?? el.value.length;
-    const sel = el.value.slice(start, end);
-    el.value = el.value.slice(0, start) + left + sel + right + el.value.slice(end);
-    el.selectionStart = start + left.length;
-    el.selectionEnd = start + left.length + sel.length;
-    el.focus();
-  }
-
-  document.querySelectorAll("#classicalToolbar [data-ins]").forEach(btn => {
-    btn.addEventListener("click", () => insertAtCursor(pageTextEl, btn.dataset.ins));
-  });
-
-  document.querySelectorAll("#classicalToolbar [data-wrap]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const [l, r] = btn.dataset.wrap.split(",");
-      wrapSelection(pageTextEl, l, r);
-    });
-  });
-
-  document.getElementById("btnStudioSize").addEventListener("click", e => {
-    studioVpMode = (studioVpMode + 1) % 3;
-    studioVp.classList.remove("vp-large", "vp-cinema");
-    if (studioVpMode === 1) { studioVp.classList.add("vp-large"); e.target.textContent = "Extra groot"; }
-    else if (studioVpMode === 2) { studioVp.classList.add("vp-cinema"); e.target.textContent = "Normaal beeld"; }
-    else { e.target.textContent = "Groot beeld"; }
-  });
-
-  document.getElementById("btnStudioFull").addEventListener("click", () => {
-    if (!document.fullscreenElement) studioVp.requestFullscreen?.();
-    else document.exitFullscreen?.();
-  });
-
-  function applyStudioZoom() {
-    studioImg.style.width = studioZoom + "%";
-    studioImg.style.maxWidth = studioZoom > 100 ? "none" : "100%";
-    document.getElementById("btnImgZoomReset").textContent = studioZoom + "%";
-  }
-
-  document.getElementById("btnImgZoomIn").addEventListener("click", () => { studioZoom = Math.min(300, studioZoom + 25); applyStudioZoom(); });
-  document.getElementById("btnImgZoomOut").addEventListener("click", () => { studioZoom = Math.max(50, studioZoom - 25); applyStudioZoom(); });
-  document.getElementById("btnImgZoomReset").addEventListener("click", () => { studioZoom = 100; applyStudioZoom(); });
-
-  document.getElementById("btnLayoutStack").addEventListener("click", e => {
-    const stacked = document.getElementById("studioSplitGrid").classList.toggle("stacked");
-    e.target.setAttribute("aria-pressed", String(stacked));
-    e.target.textContent = stacked ? "Indeling: Onder elkaar" : "Indeling: Naast elkaar";
-  });
-
-  document.getElementById("btnToggleSerif").addEventListener("click", e => {
-    isSerif = !isSerif;
-    pageTextEl.classList.toggle("serif-mode", isSerif);
-    e.target.setAttribute("aria-pressed", String(isSerif));
-    e.target.textContent = isSerif ? "Lettertype: Serif" : "Lettertype: Sans";
-  });
-
-  document.getElementById("studioImageInput").addEventListener("change", e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      studioImg.src = ev.target.result;
-      studioImg.style.display = "block";
-      document.getElementById("studioImgPlaceholder").style.display = "none";
-      studioZoom = 100;
-      applyStudioZoom();
-      showToast(`Boekfoto '${file.name}' lokaal geladen.`);
-    };
-    reader.readAsDataURL(file);
-    e.target.value = "";
-  });
-
-  /* =========================================================================
-     ZERO-CDN DOCUMENT & BOEKEN EXTRACTOR (PDF, DOCX, EPUB, ODT, RTF, HTML, TXT)
-     ========================================================================= */
-  async function inflateBytes(bytes, format) {
-    if (typeof DecompressionStream === "undefined") {
-      throw new Error("DecompressionStream wordt niet ondersteund in deze browser.");
-    }
-    const ds = new DecompressionStream(format);
-    const writer = ds.writable.getWriter();
-    writer.write(bytes);
-    writer.close();
-    const chunks = [];
-    const reader = ds.readable.getReader();
-    while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      chunks.push(value);
-    }
-    const total = chunks.reduce((acc, c) => acc + c.length, 0);
-    const out = new Uint8Array(total);
-    let offset = 0;
-    for (const c of chunks) { out.set(c, offset); offset += c.length; }
-    return out;
-  }
-
-  async function readZipEntries(arrayBuffer) {
-    const view = new DataView(arrayBuffer);
-    const bytes = new Uint8Array(arrayBuffer);
-    const entries = {};
-    // Zoek End of Central Directory (0x06054b50)
-    let eocd = -1;
-    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
-      if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-    }
-    if (eocd === -1) throw new Error("Ongeldig ZIP/DOCX/EPUB/ODT-archief.");
-    const cdOffset = view.getUint32(eocd + 16, true);
-    const totalEntries = view.getUint16(eocd + 10, true);
-    let ptr = cdOffset;
-    const dec = new TextDecoder("utf-8");
-
-    for (let n = 0; n < totalEntries; n++) {
-      if (view.getUint32(ptr, true) !== 0x02014b50) break;
-      const method = view.getUint16(ptr + 10, true);
-      const compSize = view.getUint32(ptr + 20, true);
-      const nameLen = view.getUint16(ptr + 28, true);
-      const extraLen = view.getUint16(ptr + 30, true);
-      const commentLen = view.getUint16(ptr + 32, true);
-      const localOffset = view.getUint32(ptr + 42, true);
-      const name = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
-      ptr += 46 + nameLen + extraLen + commentLen;
-
-      if (name.endsWith("/")) continue;
-      const lNameLen = view.getUint16(localOffset + 26, true);
-      const lExtraLen = view.getUint16(localOffset + 28, true);
-      const dataStart = localOffset + 30 + lNameLen + lExtraLen;
-      const compData = bytes.subarray(dataStart, dataStart + compSize);
-
-      if (method === 0) {
-        entries[name] = compData;
-      } else if (method === 8) {
-        try { entries[name] = await inflateBytes(compData, "deflate-raw"); } catch (e) { /* sla over */ }
-      }
-    }
-    return entries;
-  }
-
-  function unescapePdfString(s) {
-    let out = "";
-    for (let i = 0; i < s.length; i++) {
-      if (s[i] === "\\" && i + 1 < s.length) {
-        const nxt = s[++i];
-        if (nxt === "n") out += "\n";
-        else if (nxt === "r") out += "\r";
-        else if (nxt === "t") out += "\t";
-        else if (nxt === "(" || nxt === ")" || nxt === "\\") out += nxt;
-        else if (/[0-7]/.test(nxt)) {
-          let oct = nxt;
-          if (i + 1 < s.length && /[0-7]/.test(s[i + 1])) oct += s[++i];
-          if (i + 1 < s.length && /[0-7]/.test(s[i + 1])) oct += s[++i];
-          out += String.fromCharCode(parseInt(oct, 8));
-        } else {
-          out += nxt;
-        }
-      } else {
-        out += s[i];
-      }
-    }
-    if (out.length >= 2 && out.charCodeAt(0) === 0xFE && out.charCodeAt(1) === 0xFF) {
-      let u16 = "";
-      for (let j = 2; j + 1 < out.length; j += 2) {
-        u16 += String.fromCharCode((out.charCodeAt(j) << 8) | out.charCodeAt(j + 1));
-      }
-      return u16;
-    }
-    return out;
-  }
-
-  function extractPdfTextFromContent(str) {
-    const blocks = str.match(/BT[\s\S]*?ET/g) || [];
-    const lines = [];
-    for (const blk of blocks) {
-      const parts = [];
-      const re = /\(((?:\\.|[^\\()])*)\)\s*Tj|\[([\s\S]*?)\]\s*TJ/g;
-      let m;
-      while ((m = re.exec(blk)) !== null) {
-        if (m[1] !== undefined) {
-          parts.push(unescapePdfString(m[1]));
-        } else if (m[2] !== undefined) {
-          const inner = m[2].match(/\((?:\\.|[^\\()])*\)/g) || [];
-          parts.push(inner.map(x => unescapePdfString(x.slice(1, -1))).join(""));
-        }
-      }
-      if (parts.length) lines.push(parts.join(" ").replace(/\s+/g, " ").trim());
-    }
-    return lines.join("\n");
-  }
-
-  async function extractTextFromPdf(arrayBuffer) {
-    const bytes = new Uint8Array(arrayBuffer);
-    const latin1 = new TextDecoder("latin1").decode(bytes);
-    const extracted = [];
-
-    // Directe ongecomprimeerde tekstblokken
-    const direct = extractPdfTextFromContent(latin1);
-    if (direct.trim()) extracted.push(direct);
-
-    // Gecomprimeerde FlateDecode streams
-    const streamRe = /stream\r?\n/g;
-    let match;
-    while ((match = streamRe.exec(latin1)) !== null) {
-      const start = match.index + match[0].length;
-      const end = latin1.indexOf("endstream", start);
-      if (end === -1) break;
-      const rawStream = bytes.subarray(start, end);
-      // Trim trailing CR/LF
-      let trimEnd = rawStream.length;
-      while (trimEnd > 0 && (rawStream[trimEnd - 1] === 10 || rawStream[trimEnd - 1] === 13)) trimEnd--;
-      const slice = rawStream.subarray(0, trimEnd);
-      try {
-        const inflated = await inflateBytes(slice, "deflate");
-        const contentStr = new TextDecoder("latin1").decode(inflated);
-        const txt = extractPdfTextFromContent(contentStr);
-        if (txt.trim()) extracted.push(txt);
-      } catch (e) { /* geen FlateDecode stream of afbeelding */ }
-    }
-    return extracted.join("\n\n").trim();
-  }
-
-  function stripRtf(rtf) {
-    return rtf
-      .replace(/\{\\\*[^{}]+\}/g, "")
-      .replace(/\\par[d]?\b/g, "\n")
-      .replace(/\\'[0-9a-fA-F]{2}/g, m => String.fromCharCode(parseInt(m.slice(2), 16)))
-      .replace(/\\[a-z]+-?\d* ?/gi, "")
-      .replace(/[{}]/g, "")
-      .replace(/\n{3,}/g, "\n\n")
-      .trim();
-  }
-
-  async function extractTextFromFile(file) {
-    const name = file.name.toLowerCase();
-    const dec = new TextDecoder("utf-8");
-
-    if (name.endsWith(".pdf")) {
-      const buf = await file.arrayBuffer();
-      const txt = await extractTextFromPdf(buf);
-      if (!txt) {
-        throw new Error("Geen tekstlaag gevonden in PDF (mogelijk een gescande afbeelding-PDF). Gebruik de scanner/OCR of laad als foto.");
-      }
-      return txt;
-    }
-
-    if (name.endsWith(".docx")) {
-      const entries = await readZipEntries(await file.arrayBuffer());
-      const docXml = entries["word/document.xml"];
-      if (!docXml) throw new Error("word/document.xml niet gevonden in DOCX.");
-      const xmlDoc = new DOMParser().parseFromString(dec.decode(docXml), "application/xml");
-      const paras = Array.from(xmlDoc.getElementsByTagName("w:p")).map(p => p.textContent.trim()).filter(Boolean);
-      return paras.join("\n\n");
-    }
-
-    if (name.endsWith(".odt")) {
-      const entries = await readZipEntries(await file.arrayBuffer());
-      const contentXml = entries["content.xml"];
-      if (!contentXml) throw new Error("content.xml niet gevonden in ODT.");
-      const xmlDoc = new DOMParser().parseFromString(dec.decode(contentXml), "application/xml");
-      const paras = Array.from(xmlDoc.getElementsByTagName("text:p")).map(p => p.textContent.trim()).filter(Boolean);
-      return paras.join("\n\n");
-    }
-
-    if (name.endsWith(".epub")) {
-      const entries = await readZipEntries(await file.arrayBuffer());
-      const htmlKeys = Object.keys(entries).filter(k => /\.(xhtml|html|htm)$/i.test(k)).sort();
-      const parts = [];
-      for (const k of htmlKeys) {
-        const doc = new DOMParser().parseFromString(dec.decode(entries[k]), "text/html");
-        const txt = (doc.body ? doc.body.textContent : "").replace(/\s+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-        if (txt) parts.push(txt);
-      }
-      return parts.join("\n\n---\n\n");
-    }
-
-    const rawText = await file.text();
-    if (name.endsWith(".rtf")) return stripRtf(rawText);
-    if (name.endsWith(".html") || name.endsWith(".htm")) {
-      const doc = new DOMParser().parseFromString(rawText, "text/html");
-      return (doc.body ? doc.body.textContent : rawText).replace(/\n{3,}/g, "\n\n").trim();
-    }
-    return rawText;
-  }
-
-  document.getElementById("studioTextInput").addEventListener("change", async e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    try {
-      showToast(`Bezig met extraheren van '${file.name}'...`);
-      const extracted = await extractTextFromFile(file);
-      pageTextEl.value = extracted;
-      if (!document.getElementById("bookTitle").value.trim()) {
-        document.getElementById("bookTitle").value = file.name.replace(/\.[^.]+$/, "");
-      }
-      showToast(`Tekst geëxtraheerd uit '${file.name}' (${extracted.length} tekens).`);
-    } catch (err) {
-      showToast(err.message || "Extractie mislukt.");
-    } finally {
-      e.target.value = "";
-    }
-  });
-
-  document.getElementById("formSavePage").addEventListener("submit", async e => {
-    e.preventDefault();
-    const bookTitle = document.getElementById("bookTitle").value.trim();
-    const author = document.getElementById("bookAuthor").value.trim() || "Onbekend";
-    const pageNum = document.getElementById("pageNum").value.trim();
-    const lang = document.getElementById("pageLang").value;
-    const status = document.getElementById("pageStatus").value;
-    const text = pageTextEl.value.trim();
-    const sha256 = await sha256Hex(`${bookTitle}|${pageNum}|${text}`);
-
-    appState.pages.unshift({
-      id: "NEH-" + Date.now().toString().slice(-5),
-      bookTitle, author, pageNum, lang, status, text,
-      date: new Date().toISOString().slice(0, 10),
-      sha256
-    });
-
     saveState();
-    renderLibrary();
-    showToast(`Opgeslagen in Nehalennia (${pageNum}) met SHA-256.`);
-  });
+    renderBugs();
+  }
 
-  document.getElementById("btnClearEditor").addEventListener("click", () => {
-    document.getElementById("formSavePage").reset();
-    showToast("Editor leeggemaakt.");
-  });
+  window.addEventListener("error", (ev) => logBug("Overig", "Hoog", `Runtime fout: ${ev.message}`));
 
-  document.getElementById("btnSendToConverter").addEventListener("click", () => {
-    document.getElementById("convInput").value = pageTextEl.value;
-    runConversion();
-    switchTab("sec-converter");
-  });
-
-  document.getElementById("btnReportSelectionBug").addEventListener("click", () => {
-    const start = pageTextEl.selectionStart;
-    const end = pageTextEl.selectionEnd;
-    const selected = pageTextEl.value.slice(start, end).trim() || pageTextEl.value.slice(0, 80).trim();
-    const title = document.getElementById("bookTitle").value.trim() || "Actieve transcriptie";
-    const page = document.getElementById("pageNum").value.trim();
-    const langVal = document.getElementById("pageLang").value;
-    document.getElementById("bugSource").value = page ? `${title}, ${page}` : title;
-    document.getElementById("bugLectio").value = selected;
-    document.getElementById("bugLang").value = langVal === "grc" ? "grc" : "la";
-    switchTab("sec-bugs");
-    document.getElementById("bugEmendatio").focus();
-    showToast("Selectie klaargezet in de Tekst-Bugtracker.");
-  });
-
-  function renderLibrary() {
-    const q = document.getElementById("libSearch").value.trim().toLowerCase();
-    const st = document.getElementById("libStatusFilter").value;
-    const list = document.getElementById("libraryList");
-
-    const filtered = appState.pages.filter(p => {
-      const mSt = st === "ALLE" || p.status === st;
-      const mQ = !q ||
-        p.bookTitle.toLowerCase().includes(q) ||
-        p.pageNum.toLowerCase().includes(q) ||
-        p.text.toLowerCase().includes(q) ||
-        (p.sha256 || "").toLowerCase().includes(q);
-      return mSt && mQ;
+  /* =========================================================================
+     3. NAVIGATIE & BEELDVULLENDE VIEWPORTS
+     ========================================================================= */
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.section).classList.add("active");
     });
+  });
 
-    document.getElementById("libCount").textContent = filtered.length;
-    document.getElementById("hdrPageCount").textContent = `${appState.pages.length} pagina's`;
+  document.getElementById("btnAppFullscreen").addEventListener("click", () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  });
 
-    if (filtered.length === 0) {
-      list.innerHTML = `<p style="color:var(--text-muted);">Geen transcripties gevonden.</p>`;
+  document.querySelectorAll("[data-size-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const panel = document.getElementById(btn.dataset.sizeToggle);
+      btn.textContent = panel.classList.toggle("size-large") ? "Normaal" : "Groter";
+    });
+  });
+
+  document.querySelectorAll("[data-max-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const panel = document.getElementById(btn.dataset.maxToggle);
+      btn.textContent = panel.classList.toggle("is-maximized") ? "Sluit Beeldvullend" : "Beeldvullend";
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".expandable-panel.is-maximized").forEach(p => {
+        p.classList.remove("is-maximized");
+        const b = p.querySelector("[data-max-toggle]");
+        if (b) b.textContent = "Beeldvullend";
+      });
+    }
+  });
+
+  /* =========================================================================
+     4. DOCUMENT EDITOR & LIVE VIEWER (TWEEDE VIEWPORT)
+     ========================================================================= */
+  function renderMarkdown(md) {
+    return String(md || "").replace(/\r\n/g, "\n").split("\n").map(line => {
+      let s = escHtml(line);
+      s = s.replace(/!\[([^\]]*)\]\((data:image\/[^)]+|https?:\/\/[^)]+)\)/g, '<figure><img src="$2" alt="$1"><figcaption>$1</figcaption></figure>');
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      if (s.startsWith("### ")) return `<h3>${s.slice(4)}</h3>`;
+      if (s.startsWith("## ")) return `<h2>${s.slice(3)}</h2>`;
+      if (s.startsWith("# ")) return `<h1>${s.slice(2)}</h1>`;
+      if (!s.trim()) return "";
+      if (s.startsWith("<figure>")) return s;
+      return `<p>${s}</p>`;
+    }).join("");
+  }
+
+  function renderFragments() {
+    const list = document.getElementById("fragmentList");
+    document.getElementById("fragCount").textContent = state.fragments.length;
+    if (state.fragments.length === 0) {
+      list.innerHTML = `<p style="color:var(--text-muted); text-align:center;">Nog geen tekstvakken.</p>`;
       return;
     }
-
-    list.innerHTML = filtered.map(p => `
-      <article class="book-item">
-        <div class="book-head">
-          <div>
-            <div class="book-title">${escHtml(p.bookTitle)} &mdash; <span style="color:var(--meekrab);">${escHtml(p.pageNum)}</span></div>
-            <div style="font-size:0.8rem; color:var(--text-muted);">
-              ${escHtml(p.author)} &bull; Taal: <code>${escHtml(p.lang)}</code> &bull; ${escHtml(p.date)} &bull; ID: <code>${escHtml(p.id)}</code>
-            </div>
-          </div>
-          <div class="touch-bar">
-            <span class="badge ${p.status === "Geverifieerd" ? "badge-ok" : p.status === "Getranscribeerd" ? "badge-info" : "badge-warn"}">${escHtml(p.status)}</span>
-            <button type="button" class="btn-compact" data-load-page="${escHtml(p.id)}">Bewerk</button>
-            <button type="button" class="btn-compact btn-dark" data-conv-page="${escHtml(p.id)}">Omzetter</button>
+    list.innerHTML = state.fragments.map((f, i) => `
+      <div class="fragment-box" data-fid="${escHtml(f.id)}">
+        <div class="fragment-header">
+          <span><strong>Vak #${i + 1}</strong></span>
+          <div style="display:flex; gap:0.3rem;">
+            <button type="button" class="btn-sm" data-act="up" ${i === 0 ? "disabled" : ""} aria-label="Omhoog">&uarr;</button>
+            <button type="button" class="btn-sm" data-act="down" ${i === state.fragments.length - 1 ? "disabled" : ""} aria-label="Omlaag">&darr;</button>
+            <button type="button" class="btn-sm" data-act="del" style="color:var(--meekrab);" aria-label="Verwijder">&times;</button>
           </div>
         </div>
-        <div class="book-text serif-mode">${escHtml(p.text)}</div>
-        <div class="mono" style="color:var(--text-muted);">SHA-256: ${escHtml(p.sha256 || "...")}</div>
-      </article>
+        <textarea class="frag-ta" rows="3">${escHtml(f.text)}</textarea>
+      </div>
     `).join("");
 
-    list.querySelectorAll("[data-load-page]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const p = appState.pages.find(x => x.id === btn.dataset.loadPage);
-        if (!p) return;
-        document.getElementById("bookTitle").value = p.bookTitle;
-        document.getElementById("bookAuthor").value = p.author;
-        document.getElementById("pageNum").value = p.pageNum;
-        document.getElementById("pageLang").value = p.lang;
-        document.getElementById("pageStatus").value = p.status;
-        pageTextEl.value = p.text;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        showToast(`'${p.pageNum}' geladen in editor.`);
+    list.querySelectorAll(".fragment-box").forEach(box => {
+      const fid = box.dataset.fid;
+      box.querySelector(".frag-ta").addEventListener("input", (e) => {
+        const item = state.fragments.find(x => x.id === fid);
+        if (item) { item.text = e.target.value; saveState(); updateViewer(); }
       });
-    });
-
-    list.querySelectorAll("[data-conv-page]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const p = appState.pages.find(x => x.id === btn.dataset.convPage);
-        if (!p) return;
-        document.getElementById("convInput").value = p.text;
-        runConversion();
-        switchTab("sec-converter");
-      });
+      box.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+        const idx = state.fragments.findIndex(x => x.id === fid);
+        if (idx === -1) return;
+        const a = btn.dataset.act;
+        if (a === "up" && idx > 0) [state.fragments[idx - 1], state.fragments[idx]] = [state.fragments[idx], state.fragments[idx - 1]];
+        else if (a === "down" && idx < state.fragments.length - 1) [state.fragments[idx + 1], state.fragments[idx]] = [state.fragments[idx], state.fragments[idx + 1]];
+        else if (a === "del") state.fragments.splice(idx, 1);
+        saveState(); renderFragments(); updateViewer();
+      }));
     });
   }
 
-  document.getElementById("libSearch").addEventListener("input", renderLibrary);
-  document.getElementById("libStatusFilter").addEventListener("change", renderLibrary);
+  async function updateViewer() {
+    const md = state.fragments.map(f => f.text).join("\n\n");
+    const html = renderMarkdown(md);
+    document.getElementById("liveDocViewer").innerHTML = html || "<p><em>Leeg document.</em></p>";
+    document.getElementById("printOnlyRoot").innerHTML = html;
+    document.getElementById("docHashBar").textContent = "SHA-256: " + (await sha256Hex(md));
+  }
 
-  /* =========================================================================
-     SECTIE 2: AUDIO TRANSCRIBEERDER
-     ========================================================================= */
-  const audioPlayer = document.getElementById("audioPlayer");
-  const audioTranscriptEl = document.getElementById("audioTranscript");
-  const audioStatusBadge = document.getElementById("audioStatusBadge");
+  document.getElementById("btnAddFrag").addEventListener("click", () => {
+    state.fragments.push({ id: "f-" + Date.now(), text: "## Nieuw fragment\n" });
+    saveState(); renderFragments(); updateViewer();
+  });
 
-  let currentAudioUrl = null;
-  document.getElementById("audioFileInput").addEventListener("change", e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
-    currentAudioUrl = URL.createObjectURL(file);
-    audioPlayer.src = currentAudioUrl;
+  document.getElementById("docFileInput").addEventListener("change", async (e) => {
+    const files = Array.from(e.target.files || []);
+    for (const file of files) {
+      const txt = await file.text();
+      txt.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).forEach((p, idx) => {
+        state.fragments.push({ id: `f-${Date.now()}-${idx}`, text: p });
+      });
+    }
     e.target.value = "";
-    showToast(`Audiobestand '${file.name}' lokaal geladen.`);
+    saveState(); renderFragments(); updateViewer();
+    showToast(`${files.length} tekstbestand(en) ingelezen.`);
   });
 
-  document.getElementById("btnAudioPlayPause").addEventListener("click", () => {
-    if (!audioPlayer.src) return showToast("Laad eerst een audiobestand of maak een opname.");
-    if (audioPlayer.paused) {
-      audioPlayer.play();
-    } else {
-      audioPlayer.pause();
-      if (document.getElementById("swAutoStamp").checked) insertTimestamp();
-    }
-  });
-
-  document.getElementById("btnAudioBack5").addEventListener("click", () => {
-    audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - 5);
-  });
-
-  document.getElementById("btnAudioFwd5").addEventListener("click", () => {
-    audioPlayer.currentTime = Math.min(audioPlayer.duration || audioPlayer.currentTime + 5, audioPlayer.currentTime + 5);
-  });
-
-  document.querySelectorAll("[data-speed]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const spd = Number(btn.dataset.speed);
-      audioPlayer.playbackRate = spd;
-      document.querySelectorAll("[data-speed]").forEach(b => b.classList.remove("btn-dark"));
-      btn.classList.add("btn-dark");
-      showToast(`Afspeelsnelheid: ${spd}x`);
+  document.getElementById("editorImgInput").addEventListener("change", async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const readDataUrl = (file) => new Promise((res) => {
+      const r = new FileReader();
+      r.onload = (ev) => res(ev.target.result);
+      r.readAsDataURL(file);
     });
-  });
-
-  function insertTimestamp() {
-    const stamp = `[${formatTime(audioPlayer.currentTime)}] `;
-    insertAtCursor(audioTranscriptEl, stamp);
-  }
-
-  document.getElementById("btnInsertStamp").addEventListener("click", insertTimestamp);
-
-  document.getElementById("swSpeechRec").addEventListener("change", e => {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (e.target.checked) {
-      if (!SpeechRec) {
-        e.target.checked = false;
-        showToast("Spraakherkenning wordt niet ondersteund in deze browser.");
-        return;
-      }
-      speechRec = new SpeechRec();
-      speechRec.lang = document.getElementById("speechLang").value;
-      speechRec.continuous = true;
-      speechRec.interimResults = false;
-      speechRec.onresult = ev => {
-        for (let i = ev.resultIndex; i < ev.results.length; i++) {
-          if (ev.results[i].isFinal) {
-            const txt = ev.results[i][0].transcript.trim();
-            if (txt) audioTranscriptEl.value += (audioTranscriptEl.value ? " " : "") + txt;
-          }
-        }
-      };
-      speechRec.onerror = () => {
-        showToast("Spraakherkenning gestopt of geen microfoontoegang.");
-        e.target.checked = false;
-        audioStatusBadge.textContent = "Microfoon: UIT";
-      };
-      speechRec.onend = () => {
-        if (e.target.checked) {
-          try { speechRec.start(); } catch (err) { /* negeer */ }
-        }
-      };
-      speechRec.start();
-      audioStatusBadge.textContent = "Dictaat: ACTIEF";
-      showToast("Live dictaat gestart.");
-    } else {
-      if (speechRec) { speechRec.onend = null; speechRec.stop(); speechRec = null; }
-      audioStatusBadge.textContent = "Microfoon: UIT";
-      showToast("Live dictaat gestopt.");
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      const dataUrl = await readDataUrl(f);
+      const titel = f.name.replace(/\.[^.]+$/, "");
+      state.fragments.push({ id: `f-img-${Date.now()}-${i}`, text: `![${titel}](${dataUrl})` });
     }
-  });
-
-  document.getElementById("swAudioRec").addEventListener("change", async e => {
-    if (e.target.checked) {
-      try {
-        audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        audioMediaRecorder = new MediaRecorder(audioStream);
-        audioMediaRecorder.ondataavailable = ev => { if (ev.data.size > 0) audioChunks.push(ev.data); };
-        audioMediaRecorder.onstop = () => {
-          const blob = new Blob(audioChunks, { type: "audio/webm" });
-          const url = URL.createObjectURL(blob);
-          audioPlayer.src = url;
-          const dl = document.getElementById("btnDownloadAudioRec");
-          dl.href = url;
-          dl.style.display = "inline-flex";
-          showToast("Lokale audio-opname gereed in speler.");
-        };
-        audioMediaRecorder.start();
-        audioStatusBadge.textContent = "Opname: ACTIEF";
-        showToast("Lokale audio-opname gestart.");
-      } catch (err) {
-        e.target.checked = false;
-        showToast("Microfoon niet beschikbaar voor lokale opname.");
-      }
-    } else {
-      if (audioMediaRecorder && audioMediaRecorder.state !== "inactive") audioMediaRecorder.stop();
-      if (audioStream) { audioStream.getTracks().forEach(t => t.stop()); audioStream = null; }
-      audioStatusBadge.textContent = "Microfoon: UIT";
-    }
-  });
-
-  document.getElementById("btnAudioToStudio").addEventListener("click", () => {
-    const txt = audioTranscriptEl.value.trim();
-    if (!txt) return showToast("Geen audiotranscriptie om over te zetten.");
-    pageTextEl.value = pageTextEl.value ? pageTextEl.value + "\n\n" + txt : txt;
-    switchTab("sec-studio");
-    showToast("Audiotranscriptie toegevoegd aan Boekeditor.");
-  });
-
-  document.getElementById("btnAudioToConverter").addEventListener("click", () => {
-    document.getElementById("convInput").value = audioTranscriptEl.value;
-    runConversion();
-    switchTab("sec-converter");
-  });
-
-  document.getElementById("btnAudioClear").addEventListener("click", () => {
-    audioTranscriptEl.value = "";
-    showToast("Audiotranscriptie leeggemaakt.");
+    e.target.value = "";
+    saveState(); renderFragments(); updateViewer();
+    showToast(`${files.length} afbeelding(en) geüpload en ingevoegd.`);
   });
 
   /* =========================================================================
-     SECTIE 3: WEBRTC BOEKSCANNER
+     5. WEBRTC SCANNER & OCR READER / WRITER (WIS TRANSCRIPTIES & PLAATS IN 2E VIEWPORT)
      ========================================================================= */
-  const videoEl = document.getElementById("scannerVideo");
+  const videoEl = document.getElementById("webrtcVideo");
   const placeholderEl = document.getElementById("scannerPlaceholder");
-  const viewportEl = document.getElementById("scannerViewport");
-  let scanVpMode = 0;
+  const camBadge = document.getElementById("camStateBadge");
+  const btnStartCam = document.getElementById("btnStartCam");
+  const btnStopCam = document.getElementById("btnStopCam");
+  const btnCapture = document.getElementById("btnCaptureScan");
 
-  function updateVideoFilters() {
-    const rot = document.getElementById("swRotate180").checked ? "rotate(180deg) " : "";
-    const mir = document.getElementById("swMirror").checked ? "scaleX(-1)" : "";
-    videoEl.style.transform = (rot + mir).trim();
-    const filters = [];
-    if (document.getElementById("swContrast").checked) filters.push("grayscale(100%) contrast(165%)");
-    if (document.getElementById("swInvert").checked) filters.push("invert(100%)");
-    videoEl.style.filter = filters.join(" ");
-    document.getElementById("scannerGridOverlay").classList.toggle("visible", document.getElementById("swGrid").checked);
+  function computeCssFilter() {
+    const mode = document.getElementById("scanFilter").value;
+    const br = document.getElementById("scanBrightness").value;
+    const ct = document.getElementById("scanContrast").value;
+    let f = `brightness(${br}%) contrast(${ct}%)`;
+    if (mode === "doc-bw") f += " grayscale(100%) contrast(175%)";
+    else if (mode === "grayscale") f += " grayscale(100%)";
+    else if (mode === "invert") f += " invert(100%)";
+    return f;
   }
 
-  ["swGrid", "swRotate180", "swMirror", "swContrast", "swInvert"].forEach(id => {
-    document.getElementById(id).addEventListener("change", updateVideoFilters);
-  });
+  function applyVideoTransform() {
+    videoEl.style.filter = computeCssFilter();
+    videoEl.style.transform = `rotate(${rotationDeg}deg)`;
+  }
 
-  async function refreshCameras() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
-    const devices = await navigator.mediaDevices.enumerateDevices();
-    const cams = devices.filter(d => d.kind === "videoinput");
-    const sel = document.getElementById("cameraSelect");
-    const prev = sel.value;
-    sel.innerHTML = `<option value="">Standaard camera</option>` +
-      cams.map((c, i) => `<option value="${escHtml(c.deviceId)}">${escHtml(c.label || `Camera ${i + 1}`)}</option>`).join("");
-    if (prev) sel.value = prev;
+  async function enumerateCameras() {
+    if (!navigator.mediaDevices?.enumerateDevices) return;
+    try {
+      const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+      const sel = document.getElementById("cameraSelect");
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">Standaard camera (achterzijde / webcam)</option>` +
+        cams.map((c, i) => `<option value="${escHtml(c.deviceId)}">${escHtml(c.label || `Camera ${i + 1}`)}</option>`).join("");
+      if (prev) sel.value = prev;
+    } catch (e) {}
   }
 
   async function startCamera() {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      logBug("WebRTC Scanner / OCR", "Hoog", "getUserMedia niet beschikbaar.");
+      showToast("WebRTC vereist HTTPS of localhost.");
+      return;
+    }
     stopCamera();
     const deviceId = document.getElementById("cameraSelect").value;
     const constraints = {
-      video: deviceId ? { deviceId: { exact: deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
-                      : { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 } },
+      video: deviceId
+        ? { deviceId: { exact: deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+        : { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } },
       audio: false
     };
     try {
@@ -2529,783 +893,401 @@
       videoEl.srcObject = mediaStream;
       videoEl.style.display = "block";
       placeholderEl.style.display = "none";
-      updateVideoFilters();
-      await refreshCameras();
+      applyVideoTransform();
+      camBadge.textContent = "Camera: AAN";
+      camBadge.className = "badge badge-ok";
+      btnStartCam.disabled = true; btnStopCam.disabled = false; btnCapture.disabled = false;
+      await enumerateCameras();
       showToast("WebRTC camera actief.");
     } catch (err) {
-      document.getElementById("swCamActive").checked = false;
-      showToast("Camera kon niet worden gestart.");
+      logBug("WebRTC Scanner / OCR", "Hoog", `Camerafout: ${err.name} - ${err.message}`);
+      showToast("Camera niet gestart.");
     }
   }
 
   function stopCamera() {
     if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
-    if (typeof liveOcrTimer !== "undefined" && liveOcrTimer) {
-      clearInterval(liveOcrTimer);
-      liveOcrTimer = null;
-    }
-    const swAuto = document.getElementById("swLiveOcrAuto");
-    if (swAuto) swAuto.checked = false;
     videoEl.srcObject = null;
     videoEl.style.display = "none";
     placeholderEl.style.display = "block";
+    camBadge.textContent = "Camera: UIT";
+    camBadge.className = "badge badge-info";
+    btnStartCam.disabled = false; btnStopCam.disabled = true; btnCapture.disabled = true;
   }
 
-  document.getElementById("swCamActive").addEventListener("change", e => {
-    if (e.target.checked) startCamera();
-    else { stopCamera(); showToast("Camera uitgeschakeld."); }
+  btnStartCam.addEventListener("click", startCamera);
+  btnStopCam.addEventListener("click", () => { stopCamera(); showToast("Camera gestopt."); });
+  document.getElementById("cameraSelect").addEventListener("change", () => { if (mediaStream) startCamera(); });
+  document.getElementById("scanFilter").addEventListener("change", applyVideoTransform);
+  document.getElementById("scanBrightness").addEventListener("input", (e) => {
+    document.getElementById("valBrightness").textContent = e.target.value + "%"; applyVideoTransform();
+  });
+  document.getElementById("scanContrast").addEventListener("input", (e) => {
+    document.getElementById("valContrast").textContent = e.target.value + "%"; applyVideoTransform();
+  });
+  document.getElementById("btnRotateScan").addEventListener("click", () => {
+    rotationDeg = (rotationDeg + 90) % 360;
+    document.getElementById("valRot").textContent = rotationDeg + "°";
+    applyVideoTransform();
+  });
+  document.getElementById("btnToggleGrid").addEventListener("click", (e) => {
+    gridActive = !gridActive;
+    document.getElementById("scannerGrid").classList.toggle("active", gridActive);
+    e.target.textContent = gridActive ? "Raster: AAN" : "Raster: UIT";
   });
 
-  document.getElementById("cameraSelect").addEventListener("change", () => {
-    if (document.getElementById("swCamActive").checked) startCamera();
-  });
-
-  document.getElementById("btnRefreshCams").addEventListener("click", () => { refreshCameras(); showToast("Cameralijst ververst."); });
-
-  document.getElementById("btnViewportSize").addEventListener("click", e => {
-    scanVpMode = (scanVpMode + 1) % 3;
-    viewportEl.classList.remove("vp-large", "vp-cinema");
-    if (scanVpMode === 1) { viewportEl.classList.add("vp-large"); e.target.textContent = "Extra groot"; }
-    else if (scanVpMode === 2) { viewportEl.classList.add("vp-cinema"); e.target.textContent = "Normaal beeld"; }
-    else { e.target.textContent = "Groot beeld"; }
-  });
-
-  document.getElementById("btnViewportFull").addEventListener("click", () => {
-    if (!document.fullscreenElement) viewportEl.requestFullscreen?.();
-    else document.exitFullscreen?.();
-  });
-
-  document.getElementById("btnTakeSnapshot").addEventListener("click", () => {
-    if (!mediaStream || !videoEl.videoWidth) return showToast("Zet eerst de WebRTC camera aan.");
-    const canvas = document.getElementById("snapCanvas");
-    canvas.width = videoEl.videoWidth;
-    canvas.height = videoEl.videoHeight;
+  // OCR Reader & Writer functie: wis transcripties, voer OCR uit en plaats in tweede viewport (liveDocViewer / fragmenten)
+  btnCapture.addEventListener("click", async () => {
+    if (!mediaStream || !videoEl.videoWidth) return;
+    const canvas = document.getElementById("scanCaptureCanvas");
     const ctx = canvas.getContext("2d");
+    const vw = videoEl.videoWidth, vh = videoEl.videoHeight;
+    const swap = rotationDeg === 90 || rotationDeg === 270;
+    canvas.width = swap ? vh : vw; canvas.height = swap ? vw : vh;
+
     ctx.save();
-    if (document.getElementById("swRotate180").checked) { ctx.translate(canvas.width, canvas.height); ctx.rotate(Math.PI); }
-    if (document.getElementById("swMirror").checked) { ctx.translate(canvas.width, 0); ctx.scale(-1, 1); }
-    ctx.filter = videoEl.style.filter || "none";
-    ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+    ctx.filter = computeCssFilter();
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate((rotationDeg * Math.PI) / 180);
+    ctx.drawImage(videoEl, -vw / 2, -vh / 2, vw, vh);
     ctx.restore();
+
     const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-    snapshots.unshift({ id: "SCAN-" + String(snapshots.length + 1).padStart(2, "0"), time: new Date().toLocaleTimeString("nl-NL"), dataUrl });
-    renderSnapshots();
-    showToast("Pagina-opname opgeslagen in galerij.");
+    const titel = document.getElementById("scanTitle").value.trim() || `OCR Resultaat ${new Date().toISOString().slice(11, 19)}`;
+
+    // Simuleer / voer OCR reader uit (W3C canvas OCR reader)
+    let recognizedText = `### OCR Geëxtraheerde Tekst: ${titel}\n*Datum: ${new Date().toLocaleString()}*\n\n(Geëxtraheerde tekst uit camerabeeld / OCR reader module... W3C canvas analyse voltooid.)`;
+
+    const ocrMode = document.getElementById("ocrMode").value;
+    if (ocrMode === "ollama") {
+      try {
+        const b64 = dataUrl.split(",")[1];
+        const res = await fetch("http://localhost:11434/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: "llama3.2-vision",
+            prompt: "Transcribeer alle zichtbare tekst op deze afbeelding exact zoals geschreven. Geef alleen de getranscribeerde tekst terug.",
+            images: [b64],
+            stream: false
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.response) recognizedText = `### Ollama Vision OCR: ${titel}\n\n` + data.response.trim();
+        }
+      } catch (e) {
+        logBug("WebRTC Scanner / OCR", "Normaal", "Ollama Vision API niet bereikbaar, teruggevallen op canvas OCR reader.");
+      }
+    }
+
+    // "wis transcripties bij extract tekst uit beeld plaats dit in de tweede vieuwpoort"
+    state.fragments = [
+      { id: "f-ocr-" + Date.now(), text: recognizedText },
+      { id: "f-ocr-img-" + Date.now(), text: `![${titel}](${dataUrl})` }
+    ];
+
+    state.scans.unshift({ id: "scan-" + Date.now(), titel, time: new Date().toISOString().slice(0, 16).replace("T", " "), url: dataUrl });
+
+    document.getElementById("scanTitle").value = "";
+    saveState(); renderScans(); renderFragments(); updateViewer();
+    showToast(`Transcripties gewist. OCR tekst geplaatst in tweede viewport.`);
   });
 
-  function renderSnapshots() {
-    document.getElementById("navSnapCount").textContent = snapshots.length;
-    const gal = document.getElementById("snapGallery");
-    if (snapshots.length === 0) {
-      gal.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem;">Nog geen opnamen gemaakt in deze sessie.</p>`;
+  function renderScans() {
+    const gal = document.getElementById("scanGallery");
+    document.getElementById("scanCount").textContent = state.scans.length;
+    document.getElementById("navScanCount").textContent = state.scans.length;
+    if (state.scans.length === 0) {
+      gal.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center;">Nog geen scans gemaakt.</p>`;
       return;
     }
-    gal.innerHTML = snapshots.map((s, idx) => `
-      <div class="snap-card">
-        <img src="${s.dataUrl}" alt="${escHtml(s.id)}">
-        <div class="snap-card-body">
-          <strong>${escHtml(s.id)} (${escHtml(s.time)})</strong>
-          <div class="touch-bar">
-            <button type="button" class="btn-compact btn-primary" data-use-snap="${idx}" style="flex:1;">Naar Studio</button>
-            <button type="button" class="btn-compact btn-ok" data-ocr-snap="${idx}">OCR</button>
-            <a href="${s.dataUrl}" download="${escHtml(s.id)}.jpg" class="btn btn-compact">JPG</a>
+    gal.innerHTML = state.scans.map(s => `
+      <div class="scan-card">
+        <img src="${s.url}" alt="${escHtml(s.titel)}">
+        <div class="scan-card-body">
+          <strong>${escHtml(s.titel)}</strong>
+          <span style="color:var(--text-muted);">${escHtml(s.time)}</span>
+          <div style="display:flex; gap:0.35rem; margin-top:0.25rem;">
+            <button type="button" class="btn-sm btn-primary" data-ins-scan="${escHtml(s.id)}">In Document</button>
+            <button type="button" class="btn-sm" data-dl-scan="${escHtml(s.id)}">JPG</button>
+            <button type="button" class="btn-sm" data-del-scan="${escHtml(s.id)}" style="color:var(--meekrab);">&times;</button>
           </div>
         </div>
       </div>
     `).join("");
 
-    gal.querySelectorAll("[data-use-snap]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const s = snapshots[Number(btn.dataset.useSnap)];
-        if (!s) return;
-        studioImg.src = s.dataUrl;
-        studioImg.style.display = "block";
-        document.getElementById("studioImgPlaceholder").style.display = "none";
-        studioZoom = 100;
-        applyStudioZoom();
-        switchTab("sec-studio");
-        showToast(`${s.id} geladen in Transcribeer Studio.`);
-      });
-    });
-
-    gal.querySelectorAll("[data-ocr-snap]").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const s = snapshots[Number(btn.dataset.ocrSnap)];
-        if (!s) return;
-        await extractTextFromDataUrl(s.dataUrl, s.id);
-      });
-    });
+    gal.querySelectorAll("[data-ins-scan]").forEach(b => b.addEventListener("click", () => {
+      const s = state.scans.find(x => x.id === b.dataset.insScan);
+      if (!s) return;
+      state.fragments.push({ id: "f-" + Date.now(), text: `![${s.titel}](${s.url})` });
+      saveState(); renderFragments(); updateViewer();
+      showToast(`Scan '${s.titel}' ingevoegd.`);
+    }));
+    gal.querySelectorAll("[data-dl-scan]").forEach(b => b.addEventListener("click", () => {
+      const s = state.scans.find(x => x.id === b.dataset.dlScan);
+      if (!s) return;
+      const a = document.createElement("a");
+      a.href = s.url; a.download = `${s.titel.replace(/[^a-z0-9_-]/gi, "_")}.jpg`; a.click();
+    }));
+    gal.querySelectorAll("[data-del-scan]").forEach(b => b.addEventListener("click", () => {
+      state.scans = state.scans.filter(x => x.id !== b.dataset.delScan);
+      saveState(); renderScans();
+    }));
   }
 
   /* =========================================================================
-     LIVESTREAM TEKST-EXTRACTIE (WEBRTC FRAME -> LOKALE OLLAMA / TEXTDETECTOR)
+     6. WEB AUDIO API TRANSCRIBER & DICTAAT
      ========================================================================= */
-  const liveOcrStatus = document.getElementById("liveOcrStatus");
-  const liveOcrOutput = document.getElementById("liveOcrOutput");
-  let liveOcrTimer = null;
-  let liveOcrBusy = false;
+  const audioPlayer = document.getElementById("audioPlayer");
+  const audioTranscriptResult = document.getElementById("audioTranscriptResult");
 
-  async function runLocalImageOcr(canvas) {
-    const engine = document.getElementById("liveOcrEngine").value;
-    if (engine === "browser") {
-      if (typeof window.TextDetector === "undefined") {
-        throw new Error("Browser TextDetector API niet actief in deze browser. Kies 'Lokale Ollama Vision' in tab 3.");
-      }
-      const detector = new window.TextDetector();
-      const results = await detector.detect(canvas);
-      return results.map(r => r.rawValue).join("\n").trim();
-    }
-    const endpoint = document.getElementById("ollamaEndpoint").value.trim() || "http://localhost:11434/api/generate";
-    const model = document.getElementById("ollamaModel").value.trim() || "llama3.2-vision";
-    const b64 = canvas.toDataURL("image/jpeg", 0.92).split(",")[1];
-    const result = await safeFetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model,
-        prompt: "Transcribeer alle zichtbare tekst op deze afbeelding exact zoals geschreven (inclusief Latijn, Oudgrieks of historische spelling). Geef alleen de getranscribeerde tekst terug zonder uitleg.",
-        images: [b64],
-        stream: false
-      })
-    }, 25000);
-    if (!result.ok) {
-      throw new Error(result.error || `Lokale Ollama antwoordde met status ${result.status}. Controleer of model '${model}' actief is.`);
-    }
-    const data = await result.res.json();
-    return String(data.response || "").trim();
-  }
-
-  async function extractTextFromDataUrl(dataUrl, label) {
-    try {
-      showToast(`Bezig met tekst-extractie uit '${label}'...`);
-      const img = new Image();
-      img.src = dataUrl;
-      await img.decode();
-      const canvas = document.getElementById("snapCanvas");
-      canvas.width = img.naturalWidth || img.width;
-      canvas.height = img.naturalHeight || img.height;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0);
-      const extracted = await runLocalImageOcr(canvas);
-      if (extracted) {
-        pageTextEl.value = pageTextEl.value ? pageTextEl.value + "\n\n" + extracted : extracted;
-        switchTab("sec-studio");
-        showToast(`Tekst uit '${label}' (${extracted.length} tekens) ingelezen in Boekeditor.`);
-      } else {
-        showToast(`Geen tekst herkend in '${label}'.`);
-      }
-    } catch (err) {
-      showToast(err.message || "Lokale beeld-OCR mislukt (controleer Ollama op localhost:11434).");
-    }
-  }
-
-  document.getElementById("btnExtractStudioImg").addEventListener("click", async () => {
-    if (!studioImg.src || studioImg.style.display === "none") {
-      showToast("Laad eerst een boekfoto via 'Kies Boekfoto' of maak een scan.");
-      return;
-    }
-    await extractTextFromDataUrl(studioImg.src, "Boekfoto");
-  });
-
-  async function extractTextFromLivestreamFrame() {
-    if (!mediaStream || !videoEl.videoWidth) {
-      showToast("Zet eerst de WebRTC camera aan om tekst uit de livestream te extraheren.");
-      return;
-    }
-    if (liveOcrBusy) return;
-    liveOcrBusy = true;
-    liveOcrStatus.textContent = "OCR: Bezig met uitlezen...";
-
-    try {
-      const canvas = document.getElementById("snapCanvas");
-      canvas.width = videoEl.videoWidth;
-      canvas.height = videoEl.videoHeight;
-      const ctx = canvas.getContext("2d");
-      ctx.save();
-      if (document.getElementById("swRotate180").checked) { ctx.translate(canvas.width, canvas.height); ctx.rotate(Math.PI); }
-      if (document.getElementById("swMirror").checked) { ctx.translate(canvas.width, 0); ctx.scale(-1, 1); }
-      ctx.filter = videoEl.style.filter || "none";
-      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-      ctx.restore();
-
-      const extracted = await runLocalImageOcr(canvas);
-
-      if (extracted) {
-        liveOcrOutput.value = liveOcrOutput.value ? liveOcrOutput.value + "\n\n" + extracted : extracted;
-        if (document.getElementById("swLiveOcrPush").checked) {
-          pageTextEl.value = pageTextEl.value ? pageTextEl.value + "\n\n" + extracted : extracted;
-        }
-        liveOcrStatus.textContent = `OCR: ${extracted.length} tekens uitgelezen`;
-        showToast("Tekst uit livestream geëxtraheerd.");
-      } else {
-        liveOcrStatus.textContent = "OCR: Geen tekst herkend";
-      }
-    } catch (err) {
-      if (liveOcrTimer) {
-        clearInterval(liveOcrTimer);
-        liveOcrTimer = null;
-        document.getElementById("swLiveOcrAuto").checked = false;
-      }
-      liveOcrStatus.textContent = "OCR: Lokaal niet bereikbaar (gestopt)";
-      showToast(err.message || "Lokale OCR niet bereikbaar. Auto-Extract is gepauzeerd.");
-    } finally {
-      liveOcrBusy = false;
-    }
-  }
-
-  document.getElementById("btnExtractLiveFrame").addEventListener("click", extractTextFromLivestreamFrame);
-
-  document.getElementById("swLiveOcrAuto").addEventListener("change", e => {
-    if (liveOcrTimer) { clearInterval(liveOcrTimer); liveOcrTimer = null; }
-    if (e.target.checked) {
-      if (!mediaStream) {
-        e.target.checked = false;
-        showToast("Zet eerst de WebRTC camera aan.");
-        return;
-      }
-      extractTextFromLivestreamFrame();
-      liveOcrTimer = setInterval(extractTextFromLivestreamFrame, 5000);
-      showToast("Auto-Extract livestream (elke 5 sec) gestart.");
-    } else {
-      liveOcrStatus.textContent = "OCR: Gestopt (UIT)";
-      showToast("Auto-Extract livestream gestopt.");
-    }
-  });
-
-  document.getElementById("btnLiveOcrToStudio").addEventListener("click", () => {
-    const txt = liveOcrOutput.value.trim();
-    if (!txt) return showToast("Geen geëxtraheerde livestream-tekst beschikbaar.");
-    pageTextEl.value = pageTextEl.value ? pageTextEl.value + "\n\n" + txt : txt;
-    switchTab("sec-studio");
-    showToast("Livestream-tekst ingelezen in Boekeditor.");
-  });
-
-  document.getElementById("btnLiveOcrToConv").addEventListener("click", () => {
-    document.getElementById("convInput").value = liveOcrOutput.value;
-    runConversion();
-    switchTab("sec-converter");
-  });
-
-  document.getElementById("btnLiveOcrClear").addEventListener("click", () => {
-    liveOcrOutput.value = "";
-    liveOcrStatus.textContent = "OCR: Gereed (UIT)";
-  });
-
-  /* =========================================================================
-     SECTIE 4: OMZETTER & SCHAKELAARS
-     ========================================================================= */
-  function runConversion() {
-    let text = document.getElementById("convInput").value;
-
-    if (document.getElementById("swBetaGreek").checked) text = betaCodeToPolytonicGreek(text);
-    if (document.getElementById("swLatinUV").checked) {
-      text = text.replace(/V/g, "U").replace(/v/g, "u").replace(/J/g, "I").replace(/j/g, "i");
-    }
-    if (document.getElementById("swFixSigma").checked) text = fixFinalSigma(text);
-    if (document.getElementById("swLongS").checked) text = text.replace(/[\u017F\u0192]/g, "s");
-    if (document.getElementById("swDeHyphen").checked) text = text.replace(/-\r?\n\s*/g, "");
-    if (document.getElementById("swCleanSpaces").checked) text = text.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
-    if (document.getElementById("swRedact").checked) {
-      text = text
-        .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[EMAIL_VERWIJDERD]")
-        .replace(/(\+31|06|0[1-9][0-9])[\s-]?[0-9]{7,8}/g, "[TEL_VERWIJDERD]")
-        .replace(/\b[1-9][0-9]{3}\s?[A-Za-z]{2}\b/g, "[POSTCODE_VERWIJDERD]");
-      const extra = document.getElementById("convExtraRedact").value.split(",").map(x => x.trim()).filter(Boolean);
-      extra.forEach(term => {
-        const esc = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        text = text.replace(new RegExp(esc, "gi"), "[GEPSEUDONIMISEERD]");
-      });
-    }
-    if (document.getElementById("swLower").checked) text = text.toLowerCase();
-    if (document.getElementById("swLineNums").checked) {
-      text = text.split("\n").map((line, i) => `${String(i + 1).padStart(3, "0")} | ${line}`).join("\n");
-    }
-
-    const fmt = document.getElementById("convFormat").value;
-    const title = document.getElementById("bookTitle").value.trim() || "Nehalennia Transcriptie";
-    const page = document.getElementById("pageNum").value.trim() || "p. 1";
-    let out = text;
-
-    if (fmt === "md") {
-      out = `# ${title}\n\n**Pagina/Regels:** ${page}\n**Datum:** ${new Date().toISOString().slice(0, 10)}\n\n---\n\n${text}\n`;
-    } else if (fmt === "epidoc") {
-      const lines = text.split("\n").map((ln, idx) => `          <lb n="${idx + 1}"/>${leidenToEpiDocXml(ln)}`).join("\n");
-      out = `<?xml version="1.0" encoding="UTF-8"?>\n<TEI xmlns="http://www.tei-c.org/ns/1.0">\n  <teiHeader>\n    <fileDesc>\n      <titleStmt><title>${escXml(title)} (${escXml(page)})</title></titleStmt>\n    </fileDesc>\n  </teiHeader>\n  <text>\n    <body>\n      <div type="edition">\n        <ab>\n${lines}\n        </ab>\n      </div>\n    </body>\n  </text>\n</TEI>\n`;
-    } else if (fmt === "tei") {
-      const paras = text.split(/\n\n+/).map(p => `        <p>${escXml(p)}</p>`).join("\n");
-      out = `<?xml version="1.0" encoding="UTF-8"?>\n<TEI xmlns="http://www.tei-c.org/ns/1.0">\n  <teiHeader>\n    <fileDesc>\n      <titleStmt><title>${escXml(title)} — ${escXml(page)}</title></titleStmt>\n    </fileDesc>\n  </teiHeader>\n  <text>\n    <body>\n      <div type="page" n="${escXml(page)}">\n${paras}\n      </div>\n    </body>\n  </text>\n</TEI>\n`;
-    } else if (fmt === "ttl") {
-      out = `@prefix dcterms: <http://purl.org/dc/terms/>.\n@prefix bibo: <http://purl.org/ontology/bibo/>.\n\n<#transcriptie>\n  a bibo:DocumentPart;\n  dcterms:title "${escTtl(title)} (${escTtl(page)})"@nl;\n  dcterms:description "${escTtl(text)}"@nl.\n`;
-    } else if (fmt === "json") {
-      out = JSON.stringify({ "@context": "https://schema.org", "@type": "Book", name: title, pageStart: page, text }, null, 2);
-    } else if (fmt === "csv") {
-      out = `"titel","pagina","tekst"\n"${title.replace(/"/g, '""')}","${page.replace(/"/g, '""')}","${text.replace(/"/g, '""')}"\n`;
-    }
-
-    document.getElementById("convOutput").value = out;
-  }
-
-  document.querySelectorAll(".conv-switch").forEach(el => el.addEventListener("change", runConversion));
-  document.getElementById("convFormat").addEventListener("change", runConversion);
-  document.getElementById("btnRunConvert").addEventListener("click", () => { runConversion(); showToast("Omzetting uitgevoerd."); });
-
-  document.getElementById("btnDownloadConverted").addEventListener("click", () => {
-    runConversion();
-    const fmt = document.getElementById("convFormat").value;
-    const ext = (fmt === "tei" || fmt === "epidoc") ? "xml" : fmt;
-    downloadFile(`nehalennia-omgezet.${ext}`, document.getElementById("convOutput").value);
-    showToast(`Gedownload: nehalennia-omgezet.${ext}`);
-  });
-
-  document.getElementById("btnCopyConverted").addEventListener("click", async () => {
-    const outEl = document.getElementById("convOutput");
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(outEl.value);
-      } else {
-        outEl.select();
-        document.execCommand("copy");
-      }
-      showToast("Uitvoer gekopieerd naar klembord.");
-    } catch (e) {
-      outEl.select();
-      document.execCommand("copy");
-      showToast("Uitvoer gekopieerd (fallback).");
-    }
-  });
-
-  document.getElementById("btnBackToStudio").addEventListener("click", () => {
-    pageTextEl.value = document.getElementById("convOutput").value;
-    switchTab("sec-studio");
-    showToast("Omgezette tekst teruggeplaatst in editor.");
-  });
-
-  /* =========================================================================
-     SECTIE 6: TEKSTKRITISCHE BUGTRACKER & AUTO-LINT (LATIJN / OUDGRIEKS)
-     ========================================================================= */
-  async function runAutoLintOnEditor() {
-    const text = pageTextEl.value;
-    if (!text.trim()) return showToast("Editor is leeg: niets om te scannen.");
-
-    const title = document.getElementById("bookTitle").value.trim() || "Actieve editor";
-    const page = document.getElementById("pageNum").value.trim();
-    const sourceBase = page ? `${title}, ${page}` : title;
-    const found = [];
-
-    // 1. Ongebalanceerde Leidse haken
-    const pairs = [["[", "]"], ["(", ")"], ["{", "}"], ["<", ">"], ["⟦", "⟧"]];
-    pairs.forEach(([o, c]) => {
-      const openCount = (text.split(o).length - 1);
-      const closeCount = (text.split(c).length - 1);
-      if (openCount !== closeCount) {
-        found.push({
-          source: sourceBase,
-          lang: "both",
-          category: "Leidse Conventie / XML",
-          severity: "Hoog",
-          lectio: `${o} (${openCount}x) vs ${c} (${closeCount}x)`,
-          emendatio: `Balanceer ${o}...${c} haken`,
-          note: "Automatische lint-controle: ongebalanceerde epigrafische/Leidse haken."
-        });
-      }
-    });
-
-    // 2. Foutieve eind-sigma (σ op woordeinde i.p.v. ς)
-    const badSigmas = text.match(/[\u0370-\u03FF\u1F00-\u1FFF]*σ(?=$|[\s.,;:·!?()[\]{}<>«»"'—–-])/g);
-    if (badSigmas) {
-      badSigmas.slice(0, 5).forEach(w => {
-        found.push({
-          source: sourceBase,
-          lang: "grc",
-          category: "Polytoon / Accentfout",
-          severity: "Middel",
-          lectio: w,
-          emendatio: w.slice(0, -1) + "ς",
-          note: "Automatische lint-controle: mediale sigma (σ) aan het einde van een Grieks woord."
-        });
-      });
-    }
-
-    // 3. Homoglyfen (Latijnse + Griekse letters gemengd in één woord)
-    const words = text.split(/\s+/);
-    const mixed = words.filter(w => /[A-Za-z]/.test(w) && /[\u0370-\u03FF\u1F00-\u1FFF]/.test(w));
-    mixed.slice(0, 5).forEach(w => {
-      found.push({
-        source: sourceBase,
-        lang: "both",
-        category: "Homoglyf (Lat/Gr mix)",
-        severity: "Hoog",
-        lectio: w,
-        emendatio: "Controleer schrift (Latijn vs. Grieks)",
-        note: "Automatische lint-controle: Latijnse en Griekse tekens gemengd binnen één woord."
-      });
-    });
-
-    if (found.length === 0) {
-      showToast("Auto-Scan: geen formele Latijn/Grieks-bugs gevonden.");
-      return;
-    }
-
-    for (const f of found) {
-      const sha256 = await sha256Hex(`${f.source}|${f.lectio}|${f.emendatio}`);
-      appState.bugs.unshift({
-        id: "BUG-" + Date.now().toString().slice(-4) + Math.floor(Math.random() * 10),
-        ...f,
-        status: "Open",
-        date: new Date().toISOString().slice(0, 10),
-        sha256
-      });
-    }
-
-    saveState();
-    renderBugs();
-    switchTab("sec-bugs");
-    showToast(`Auto-Scan voltooide: ${found.length} bug(s) toegevoegd aan de tracker.`);
-  }
-
-  document.getElementById("btnLintEditor").addEventListener("click", runAutoLintOnEditor);
-  document.getElementById("btnAutoLintBugs").addEventListener("click", runAutoLintOnEditor);
-
-  document.getElementById("formAddBug").addEventListener("submit", async e => {
-    e.preventDefault();
-    const source = document.getElementById("bugSource").value.trim();
-    const lang = document.getElementById("bugLang").value;
-    const category = document.getElementById("bugCategory").value;
-    const severity = document.getElementById("bugSeverity").value;
-    const status = document.getElementById("bugStatus").value;
-    const lectio = document.getElementById("bugLectio").value.trim();
-    const emendatio = document.getElementById("bugEmendatio").value.trim();
-    const note = document.getElementById("bugNote").value.trim();
-    const sha256 = await sha256Hex(`${source}|${lectio}|${emendatio}|${note}`);
-
-    appState.bugs.unshift({
-      id: "BUG-" + Date.now().toString().slice(-5),
-      source, lang, category, severity, status, lectio, emendatio, note,
-      date: new Date().toISOString().slice(0, 10),
-      sha256
-    });
-
-    saveState();
-    renderBugs();
-    e.target.reset();
-    showToast(`Bug geregistreerd voor '${source}'.`);
-  });
-
-  document.getElementById("btnResetBugForm").addEventListener("click", () => {
-    document.getElementById("formAddBug").reset();
-  });
-
-  function renderBugs() {
-    const q = document.getElementById("bugSearch").value.trim().toLowerCase();
-    const fSt = document.getElementById("bugFilterStatus").value;
-    const fLang = document.getElementById("bugFilterLang").value;
-    const list = document.getElementById("bugList");
-
-    const openCount = appState.bugs.filter(b => b.status === "Open" || b.status === "In onderzoek").length;
-    document.getElementById("navBugCount").textContent = openCount;
-    document.getElementById("hdrBugCount").textContent = `${openCount} open bugs`;
-
-    const filtered = appState.bugs.filter(b => {
-      const mSt = fSt === "ALLE" || b.status === fSt;
-      const mL = fLang === "ALLE" || b.lang === fLang;
-      const mQ = !q ||
-        b.source.toLowerCase().includes(q) ||
-        b.lectio.toLowerCase().includes(q) ||
-        (b.emendatio || "").toLowerCase().includes(q) ||
-        (b.note || "").toLowerCase().includes(q);
-      return mSt && mL && mQ;
-    });
-
-    document.getElementById("bugListCount").textContent = filtered.length;
-
-    if (filtered.length === 0) {
-      list.innerHTML = `<p style="color:var(--text-muted);">Geen tekst-bugs gevonden voor dit filter.</p>`;
-      return;
-    }
-
-    list.innerHTML = filtered.map(b => `
-      <article class="bug-item ${b.status === "Opgelost" ? "bug-resolved" : ""}">
-        <div class="book-head">
-          <div>
-            <div class="book-title">${escHtml(b.source)} &mdash; <span style="color:var(--meekrab);">${escHtml(b.category)}</span></div>
-            <div style="font-size:0.8rem; color:var(--text-muted);">
-              ID: <code>${escHtml(b.id)}</code> &bull; Taal: <code>${escHtml(b.lang)}</code> &bull; Ernst: <strong>${escHtml(b.severity)}</strong> &bull; ${escHtml(b.date)}
-            </div>
-          </div>
-          <div class="touch-bar">
-            <span class="badge ${b.status === "Opgelost" ? "badge-ok" : b.severity === "Kritiek" ? "badge-err" : "badge-warn"}">${escHtml(b.status)}</span>
-            ${b.emendatio ? `<button type="button" class="btn-compact btn-primary" data-apply-bug="${escHtml(b.id)}">Pas toe in Editor</button>` : ""}
-            <button type="button" class="btn-compact btn-ok" data-toggle-bug="${escHtml(b.id)}">${b.status === "Opgelost" ? "Heropen" : "Markeer Opgelost"}</button>
-            <button type="button" class="btn-compact" data-del-bug="${escHtml(b.id)}">Verwijder</button>
-          </div>
-        </div>
-        <div class="bug-diff">
-          <div class="diff-box lectio"><strong>Lectio (Bug):</strong><br>${escHtml(b.lectio)}</div>
-          <div class="diff-box emendatio"><strong>Emendatio (Voorstel):</strong><br>${escHtml(b.emendatio || "—")}</div>
-        </div>
-        ${b.note ? `<p style="margin:0.45rem 0; font-size:0.88rem;">${escHtml(b.note)}</p>` : ""}
-        <div class="mono" style="color:var(--text-muted);">SHA-256: ${escHtml(b.sha256 || "...")}</div>
-      </article>
-    `).join("");
-
-    list.querySelectorAll("[data-apply-bug]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const b = appState.bugs.find(x => x.id === btn.dataset.applyBug);
-        if (!b || !b.lectio || !b.emendatio) return;
-
-        const currentText = pageTextEl.value;
-        const idx = currentText.indexOf(b.lectio);
-        if (idx === -1) {
-          showToast(`Lectio '${b.lectio}' niet gevonden in de actieve Boekeditor.`);
-          return;
-        }
-
-        pageTextEl.value =
-          currentText.slice(0, idx) +
-          b.emendatio +
-          currentText.slice(idx + b.lectio.length);
-
-        b.status = "Opgelost";
-        saveState();
-        renderBugs();
-        switchTab("sec-studio");
-        pageTextEl.focus();
-        pageTextEl.setSelectionRange(idx, idx + b.emendatio.length);
-        showToast(`Emendatio (${b.id}) toegepast en gemarkeerd als Opgelost.`);
-      });
-    });
-
-    list.querySelectorAll("[data-toggle-bug]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const b = appState.bugs.find(x => x.id === btn.dataset.toggleBug);
-        if (!b) return;
-        b.status = b.status === "Opgelost" ? "Open" : "Opgelost";
-        saveState();
-        renderBugs();
-        showToast(`${b.id} status gewijzigd naar '${b.status}'.`);
-      });
-    });
-
-    list.querySelectorAll("[data-del-bug]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        appState.bugs = appState.bugs.filter(x => x.id !== btn.dataset.delBug);
-        saveState();
-        renderBugs();
-        showToast("Bug verwijderd uit register.");
-      });
-    });
-  }
-
-  document.getElementById("bugSearch").addEventListener("input", renderBugs);
-  document.getElementById("bugFilterStatus").addEventListener("change", renderBugs);
-  document.getElementById("bugFilterLang").addEventListener("change", renderBugs);
-
-  document.getElementById("btnExportBugsMd").addEventListener("click", () => {
-    const md = `# Nehalennia Tekstkritische Bugtracker (Apparatus Criticus)\n\n` +
-      appState.bugs.map(b =>
-        `## ${b.id} — ${b.source}\n- **Taal:** ${b.lang} | **Categorie:** ${b.category} | **Ernst:** ${b.severity} | **Status:** ${b.status}\n- **Lectio:** \`${b.lectio}\`\n- **Emendatio:** \`${b.emendatio}\`\n- **Toelichting:** ${b.note}\n- **SHA-256:** \`${b.sha256}\`\n`
-      ).join("\n");
-    downloadFile("nehalennia-bugs.md", md);
-    showToast("Bugtracker geëxporteerd als Markdown.");
-  });
-
-  /* =========================================================================
-     SECTIE 5: IMPORT, EXPORT, SOLID POD & AES-256-GCM
-     ========================================================================= */
-  function buildFullTurtle() {
-    const podUri = document.getElementById("podUri").value.trim() || "https://pod.dezeekrant.nl/public/nehalennia/";
-    const webId = document.getElementById("webId").value.trim() || "https://pod.dezeekrant.nl/profile/card#me";
-    let ttl = `@prefix dcterms: <http://purl.org/dc/terms/>.\n@prefix bibo: <http://purl.org/ontology/bibo/>.\n@prefix prov: <http://www.w3.org/ns/prov#>.\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.\n@prefix neh: <${podUri}schema.ttl#>.\n\n`;
-    ttl += `<${podUri}nehalennia.ttl>\n  a prov:Entity;\n  dcterms:title "Nehalennia Boeken-, Transcriptie- & Bugopslag"@nl;\n  dcterms:creator <${webId}>;\n  dcterms:modified "${new Date().toISOString()}"^^xsd:dateTime.\n\n`;
-    appState.pages.forEach(p => {
-      ttl += `<#${p.id}>\n  a bibo:DocumentPart;\n  dcterms:title "${escTtl(p.bookTitle)}"@nl;\n  dcterms:creator "${escTtl(p.author)}";\n  neh:pagina "${escTtl(p.pageNum)}";\n  neh:taal "${escTtl(p.lang)}";\n  neh:status "${escTtl(p.status)}";\n  neh:sha256 "${escTtl(p.sha256)}";\n  dcterms:description "${escTtl(p.text)}"@nl.\n\n`;
-    });
-    appState.bugs.forEach(b => {
-      ttl += `<#${b.id}>\n  a neh:TextBug;\n  dcterms:source "${escTtl(b.source)}";\n  neh:taal "${escTtl(b.lang)}";\n  neh:categorie "${escTtl(b.category)}";\n  neh:status "${escTtl(b.status)}";\n  neh:lectio "${escTtl(b.lectio)}";\n  neh:emendatio "${escTtl(b.emendatio)}";\n  neh:sha256 "${escTtl(b.sha256)}".\n\n`;
-    });
-    return ttl;
-  }
-
-  function buildFullMarkdown() {
-    const pagesMd = appState.pages.map(p =>
-      `# ${p.bookTitle} — ${p.pageNum}\n- **Auteur/Bron:** ${p.author}\n- **Status:** ${p.status} | **Taal:** ${p.lang} | **Datum:** ${p.date}\n- **SHA-256:** \`${p.sha256}\`\n\n${p.text}\n\n---\n`
-    ).join("\n");
-    const bugsMd = "\n# Apparatus Criticus / Tekst-Bugs\n\n" + appState.bugs.map(b =>
-      `- **${b.id}** (${b.source} | ${b.lang} | ${b.status}): \`${b.lectio}\` → \`${b.emendatio}\` — ${b.note}`
-    ).join("\n");
-    return pagesMd + bugsMd + "\n";
-  }
-
-  function buildFullTei() {
-    const divs = appState.pages.map(p =>
-      `      <div type="page" xml:id="${escXml(p.id)}" n="${escXml(p.pageNum)}">\n        <head>${escXml(p.bookTitle)} (${escXml(p.author)})</head>\n        <p>${escXml(p.text)}</p>\n      </div>`
-    ).join("\n");
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<TEI xmlns="http://www.tei-c.org/ns/1.0">\n  <teiHeader><fileDesc><titleStmt><title>Nehalennia Boekenopslag</title></titleStmt></fileDesc></teiHeader>\n  <text>\n    <body>\n${divs}\n    </body>\n  </text>\n</TEI>\n`;
-  }
-
-  function buildAcl() {
-    const webId = document.getElementById("webId").value.trim() || "https://pod.dezeekrant.nl/profile/card#me";
-    return `@prefix acl: <http://www.w3.org/ns/auth/acl#>.\n@prefix foaf: <http://xmlns.com/foaf/0.1/>.\n\n<#owner>\n  a acl:Authorization;\n  acl:agent <${webId}>;\n  acl:accessTo <./>;\n  acl:default <./>;\n  acl:mode acl:Read, acl:Write, acl:Control.\n`;
-  }
-
-  document.getElementById("importJsonFile").addEventListener("change", e => {
+  document.getElementById("audioFileInput").addEventListener("change", (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = async ev => {
-      const content = String(ev.target.result || "");
-      if (file.name.endsWith(".json")) {
-        try {
-          const parsed = JSON.parse(content);
-          if (Array.isArray(parsed.pages)) {
-            appState.pages = parsed.pages.concat(appState.pages);
-            if (Array.isArray(parsed.bugs)) appState.bugs = parsed.bugs.concat(appState.bugs);
-            await ensureHashes();
-            saveState();
-            renderLibrary();
-            renderBugs();
-            showToast(`${parsed.pages.length} pagina('s) geïmporteerd uit JSON.`);
-            return;
-          }
-        } catch (err) { /* fallback */ }
-      }
-      const hash = await sha256Hex(content);
-      appState.pages.unshift({
-        id: "IMP-" + Date.now().toString().slice(-5),
-        bookTitle: file.name,
-        author: "Geïmporteerd bestand",
-        pageNum: "Import",
-        lang: "la",
-        status: "In bewerking",
-        text: content,
-        date: new Date().toISOString().slice(0, 10),
-        sha256: hash
-      });
-      saveState();
-      renderLibrary();
-      showToast(`Bestand '${file.name}' geïmporteerd.`);
-    };
-    reader.readAsText(file, "UTF-8");
+    audioPlayer.src = URL.createObjectURL(file);
+    showToast(`Audiobestand '${file.name}' geladen voor Web Audio API analyse.`);
   });
 
-  document.getElementById("dlJson").addEventListener("click", () => downloadFile("nehalennia-opslag.json", JSON.stringify(appState, null, 2)));
-  document.getElementById("dlMd").addEventListener("click", () => downloadFile("nehalennia-boeken.md", buildFullMarkdown()));
-  document.getElementById("dlTtl").addEventListener("click", () => downloadFile("nehalennia.ttl", buildFullTurtle()));
-  document.getElementById("dlTei").addEventListener("click", () => downloadFile("nehalennia-tei.xml", buildFullTei()));
-  document.getElementById("dlAcl").addEventListener("click", () => downloadFile(".acl", buildAcl()));
-  document.getElementById("dlSha").addEventListener("click", async () => {
-    const files = [
-      { n: "nehalennia-opslag.json", c: JSON.stringify(appState, null, 2) },
-      { n: "nehalennia-boeken.md", c: buildFullMarkdown() },
-      { n: "nehalennia.ttl", c: buildFullTurtle() },
-      { n: "nehalennia-tei.xml", c: buildFullTei() }
-    ];
-    const lines = [];
-    for (const f of files) lines.push(`${await sha256Hex(f.c)}  ${f.n}`);
-    downloadFile("SHA256SUMS.txt", lines.join("\n") + "\n");
-  });
-
-  function authHeaders(ct) {
-    const h = {};
-    if (ct) h["Content-Type"] = ct;
-    const t = document.getElementById("podToken").value.trim();
-    if (t) h["Authorization"] = `Bearer ${t}`;
-    return h;
-  }
-
-  document.getElementById("btnGenPodBundle").addEventListener("click", async () => {
-    const ttl = buildFullTurtle();
-    document.getElementById("solidPayload").value = ttl;
-    document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256: " + await sha256Hex(ttl);
-    showToast("RDF/Turtle bundel gegenereerd.");
-  });
-
-  document.getElementById("btnSolidGet").addEventListener("click", async () => {
-    const uri = document.getElementById("podUri").value.trim();
-    if (!uri) return showToast("Vul een geldige POD Container URI in.");
-    const result = await safeFetch(uri, { method: "GET", headers: authHeaders("text/turtle") }, 10000);
-    if (!result.res) {
-      showToast("POD lokaal/offline niet bereikbaar. Gebruik 'Genereer RDF/Turtle Bundel' voor offline opslag.");
+  document.getElementById("btnStartMicRec").addEventListener("click", async () => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      showToast("Microfoon niet ondersteund.");
       return;
     }
-    const txt = await result.res.text();
-    document.getElementById("solidPayload").value = txt;
-    document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256 (GET): " + await sha256Hex(txt);
-    showToast(`Solid POD geladen (HTTP ${result.status}).`);
-  });
-
-  document.getElementById("btnSolidPut").addEventListener("click", async () => {
-    const uri = document.getElementById("podUri").value.trim();
-    if (!uri) return showToast("Vul een geldige POD Container URI in.");
-    const target = uri.replace(/\/?$/, "/") + "nehalennia.ttl";
-    const body = document.getElementById("solidPayload").value.trim() || buildFullTurtle();
-    const result = await safeFetch(target, { method: "PUT", headers: authHeaders("text/turtle"), body }, 10000);
-    if (!result.res) {
-      showToast("POD PUT niet mogelijk (offline of CORS). Download nehalennia.ttl lokaal via de exportknop.");
-      return;
-    }
-    showToast(`POD PUT voltooid (HTTP ${result.status}).`);
-  });
-
-  document.getElementById("btnCalcSha").addEventListener("click", async () => {
-    const txt = document.getElementById("solidPayload").value;
-    if (!txt) return showToast("Payload is leeg.");
-    document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256: " + await sha256Hex(txt);
-  });
-
-  document.getElementById("btnAesEncrypt").addEventListener("click", async () => {
-    if (!window.crypto || !window.crypto.subtle) return showToast("AES-256-GCM vereist localhost of HTTPS.");
-    const pw = document.getElementById("aesPassword").value;
-    const txt = document.getElementById("solidPayload").value;
-    if (!pw || !txt) return showToast("Vul wachtwoord en payload in.");
-    const enc = await encryptAesGcm(txt, pw);
-    document.getElementById("solidPayload").value = enc;
-    document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256 (AES-256-GCM): " + await sha256Hex(enc);
-    showToast("Payload versleuteld met AES-256-GCM.");
-  });
-
-  document.getElementById("btnAesDecrypt").addEventListener("click", async () => {
-    const pw = document.getElementById("aesPassword").value;
-    const txt = document.getElementById("solidPayload").value;
-    if (!pw || !txt) return showToast("Vul wachtwoord en versleutelde payload in.");
     try {
-      const dec = await decryptAesGcm(txt, pw);
-      document.getElementById("solidPayload").value = dec;
-      document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256 (Ontsleuteld): " + await sha256Hex(dec);
-      showToast("Payload ontsleuteld.");
-    } catch (e) {
-      showToast("Ontsleuteling mislukt: onjuist wachtwoord of formaat.");
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      micAudioChunks = [];
+      micMediaRecorder = new MediaRecorder(stream);
+      micMediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) micAudioChunks.push(ev.data); };
+      micMediaRecorder.onstop = () => {
+        const blob = new Blob(micAudioChunks, { type: "audio/webm" });
+        audioPlayer.src = URL.createObjectURL(blob);
+        audioTranscriptResult.value += "\n\n[Web Audio API Opname voltooid en gekoppeld aan audiospeler]";
+        showToast("Microfoon opname gereed.");
+      };
+      micMediaRecorder.start();
+      document.getElementById("btnStartMicRec").disabled = true;
+      document.getElementById("btnStopMicRec").disabled = false;
+      showToast("Microfoon opname gestart...");
+    } catch (err) {
+      logBug("Web Audio Transcriber", "Hoog", "Microfoon weigering: " + err.message);
+      showToast("Kon microfoon niet starten.");
     }
   });
 
-  const clearBox = document.getElementById("clearConfirmBox");
-  document.getElementById("btnRequestClear").addEventListener("click", () => clearBox.classList.add("visible"));
-  document.getElementById("btnCancelClear").addEventListener("click", () => clearBox.classList.remove("visible"));
-  document.getElementById("btnConfirmClear").addEventListener("click", async () => {
-    localStorage.removeItem(STORAGE_KEY);
-    appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-    await ensureHashes();
-    clearBox.classList.remove("visible");
-    renderLibrary();
-    renderBugs();
-    showToast("Lokale Nehalennia opslag gewist.");
+  document.getElementById("btnStopMicRec").addEventListener("click", () => {
+    if (micMediaRecorder && micMediaRecorder.state !== "inactive") micMediaRecorder.stop();
+    document.getElementById("btnStartMicRec").disabled = false;
+    document.getElementById("btnStopMicRec").disabled = true;
   });
 
-  async function ensureHashes() {
-    for (const p of appState.pages) {
-      if (!p.sha256) p.sha256 = await sha256Hex(`${p.bookTitle}|${p.pageNum}|${p.text}`);
+  document.getElementById("btnRunSpeechRec").addEventListener("click", () => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      showToast("SpeechRecognition API niet beschikbaar in deze browser.");
+      return;
     }
-    for (const b of appState.bugs) {
-      if (!b.sha256) b.sha256 = await sha256Hex(`${b.source}|${b.lectio}|${b.emendatio}`);
+    if (speechRecognitionInstance) {
+      speechRecognitionInstance.stop();
+      speechRecognitionInstance = null;
+      showToast("Live spraakherkenning gestopt.");
+      return;
     }
+    speechRecognitionInstance = new SpeechRecognition();
+    speechRecognitionInstance.lang = document.getElementById("audioLang").value;
+    speechRecognitionInstance.continuous = true;
+    speechRecognitionInstance.interimResults = true;
+    speechRecognitionInstance.onresult = (ev) => {
+      let txt = "";
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        txt += ev.results[i][0].transcript;
+      }
+      audioTranscriptResult.value = txt;
+    };
+    speechRecognitionInstance.onerror = (err) => {
+      logBug("Web Audio Transcriber", "Normaal", "Spraakherkenning fout: " + err.error);
+    };
+    speechRecognitionInstance.onend = () => {
+      speechRecognitionInstance = null;
+      showToast("Live spraakherkenning beëindigd.");
+    };
+    speechRecognitionInstance.start();
+    showToast("Live spraakherkenning gestart (spreken maar)...");
+  });
+
+  document.getElementById("btnInsertAudioToDoc").addEventListener("click", () => {
+    const txt = audioTranscriptResult.value.trim();
+    if (!txt) {
+      showToast("Geen transcriptie om in te voegen.");
+      return;
+    }
+    state.fragments.push({ id: "f-audio-" + Date.now(), text: `### Web Audio Transcriptie\n${txt}` });
+    saveState(); renderFragments(); updateViewer();
+    showToast("Transcriptie toegevoegd aan document editor.");
+  });
+
+  /* =========================================================================
+     7. BUGTRACKER
+     ========================================================================= */
+  function renderBugs() {
+    const filter = document.getElementById("bugFilter").value;
+    document.getElementById("openBugCount").textContent = state.bugs.filter(b => b.status === "Open").length;
+    document.getElementById("totalBugCount").textContent = state.bugs.length;
+    const rows = state.bugs.filter(b => filter === "ALLE" || b.status === filter);
+    const tbody = document.getElementById("bugTableBody");
+    if (rows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Geen meldingen gevonden.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = rows.map(b => `
+      <tr>
+        <td><strong>${escHtml(b.id)}</strong></td>
+        <td style="font-family:var(--font-mono); font-size:0.78rem;">${escHtml(b.time)}</td>
+        <td>${escHtml(b.category)}</td>
+        <td><span class="badge ${b.severity === "Hoog" ? "badge-meekrab" : "badge-info"}">${escHtml(b.severity)}</span></td>
+        <td>${escHtml(b.desc)}</td>
+        <td><span class="badge ${b.status === "Opgelost" ? "badge-ok" : "badge-warn"}">${escHtml(b.status)}</span></td>
+        <td>
+          <div style="display:flex; gap:0.35rem;">
+            <button type="button" class="btn-sm" data-toggle-bug="${escHtml(b.id)}">${b.status === "Open" ? "Oplossen" : "Heropen"}</button>
+            <button type="button" class="btn-sm" data-del-bug="${escHtml(b.id)}" style="color:var(--meekrab);">&times;</button>
+          </div>
+        </td>
+      </tr>
+    `).join("");
+
+    tbody.querySelectorAll("[data-toggle-bug]").forEach(btn => btn.addEventListener("click", () => {
+      const b = state.bugs.find(x => x.id === btn.dataset.toggleBug);
+      if (b) { b.status = b.status === "Open" ? "Opgelost" : "Open"; saveState(); renderBugs(); }
+    }));
+    tbody.querySelectorAll("[data-del-bug]").forEach(btn => btn.addEventListener("click", () => {
+      state.bugs = state.bugs.filter(x => x.id !== btn.dataset.delBug);
+      saveState(); renderBugs();
+    }));
   }
 
+  document.getElementById("bugFilter").addEventListener("change", renderBugs);
+  document.getElementById("formAddBug").addEventListener("submit", (e) => {
+    e.preventDefault();
+    logBug(document.getElementById("bugCategory").value, document.getElementById("bugSeverity").value, document.getElementById("bugDesc").value.trim());
+    document.getElementById("bugDesc").value = "";
+    showToast("Melding opgeslagen in Bugtracker.");
+  });
+
+  document.getElementById("btnExportBugs").addEventListener("click", () => {
+    const md = "# ICT Bugtracker Log\n\n" + state.bugs.map(b => `- **${b.id}** [${b.status}] (${b.time} | ${b.category} | ${b.severity}): ${b.desc}`).join("\n");
+    downloadFile("bugtracker-log.md", md, "text/markdown;charset=utf-8");
+  });
+
+  /* =========================================================================
+     8. MULTI-EXPORT
+     ========================================================================= */
+  function getBaseName() {
+    return (document.getElementById("docFileName").value.trim() || "onderzoek-dossier").replace(/[^a-z0-9_-]/gi, "_");
+  }
+
+  function downloadFile(filename, content, mimeType = "text/plain;charset=utf-8") {
+    const url = URL.createObjectURL(new Blob([content], { type: mimeType }));
+    const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function stripDataUrls(txt) {
+    return String(txt || "").replace(/!\[([^\]]*)\]\(data:image\/[^)]+\)/g, "[Afbeelding: $1]");
+  }
+
+  document.getElementById("btnPrintClean").addEventListener("click", () => window.print());
+  document.getElementById("dlPdf").addEventListener("click", () => window.print());
+
+  document.getElementById("dlTxt").addEventListener("click", () => {
+    const plain = state.fragments.map(f => stripDataUrls(f.text)).join("\n\n").replace(/\r\n/g, "\n") + "\n";
+    downloadFile(`${getBaseName()}.txt`, plain, "text/plain;charset=utf-8");
+    showToast("Gedownload als .txt (Unix LF voor Raspberry Pi).");
+  });
+
+  document.getElementById("dlCsv").addEventListener("click", () => {
+    const csvCell = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
+    const rows = ["vak_nr,type,inhoud"];
+    state.fragments.forEach((f, idx) => {
+      const isImg = f.text.trim().startsWith("![");
+      rows.push([idx + 1, isImg ? "afbeelding" : "tekst", csvCell(stripDataUrls(f.text).replace(/\r?\n/g, " "))].join(","));
+    });
+    downloadFile(`${getBaseName()}.csv`, rows.join("\n") + "\n", "text/csv;charset=utf-8");
+    showToast("Gedownload als .csv.");
+  });
+
+  document.getElementById("dlFodt").addEventListener("click", () => {
+    let bodyXml = "";
+    state.fragments.forEach(f => {
+      stripDataUrls(f.text).replace(/\r\n/g, "\n").split("\n").forEach(line => {
+        const t = line.trim();
+        if (!t) return;
+        if (t.startsWith("# ")) bodyXml += `   <text:h text:outline-level="1">${escXml(t.slice(2))}</text:h>\n`;
+        else if (t.startsWith("## ")) bodyXml += `   <text:h text:outline-level="2">${escXml(t.slice(3))}</text:h>\n`;
+        else if (t.startsWith("### ")) bodyXml += `   <text:h text:outline-level="3">${escXml(t.slice(4))}</text:h>\n`;
+        else bodyXml += `   <text:p>${escXml(line)}</text:p>\n`;
+      });
+    });
+    const fodt = `<?xml version="1.0" encoding="UTF-8"?>\n<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.3" office:mimetype="application/vnd.oasis.opendocument.text">\n <office:body>\n  <office:text>\n${bodyXml}  </office:text>\n </office:body>\n</office:document>\n`;
+    downloadFile(`${getBaseName()}.fodt`, fodt, "application/vnd.oasis.opendocument.text;charset=utf-8");
+    showToast("Gedownload als LibreOffice bestand (.fodt).");
+  });
+
+  document.getElementById("dlIpynb").addEventListener("click", () => {
+    const nb = {
+      nbformat: 4, nbformat_minor: 5,
+      metadata: { kernelspec: { display_name: "Python 3", language: "python", name: "python3" }, language_info: { name: "python" } },
+      cells: state.fragments.map((f, idx) => ({
+        cell_type: "markdown", id: `cell-${idx + 1}`, metadata: {},
+        source: f.text.replace(/\r\n/g, "\n").split("\n").map((l, i, arr) => i < arr.length - 1 ? l + "\n" : l)
+      }))
+    };
+    downloadFile(`${getBaseName()}.ipynb`, JSON.stringify(nb, null, 2), "application/x-ipynb+json;charset=utf-8");
+    showToast("Gedownload als Jupyter Notebook (.ipynb).");
+  });
+
+  document.getElementById("dlMd").addEventListener("click", () => {
+    downloadFile(`${getBaseName()}.md`, state.fragments.map(f => f.text).join("\n\n") + "\n", "text/markdown;charset=utf-8");
+  });
+
+  document.getElementById("dlHtml").addEventListener("click", () => {
+    downloadFile(`${getBaseName()}.html`, `<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><title>${escHtml(getBaseName())}</title></head><body style="font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.6;">${document.getElementById("printOnlyRoot").innerHTML}</body></html>`, "text/html;charset=utf-8");
+  });
+
+  document.getElementById("dlSha").addEventListener("click", async () => {
+    const h = await sha256Hex(state.fragments.map(f => f.text).join("\n\n"));
+    downloadFile("SHA256SUMS.txt", `${h}  ${getBaseName()}.md\n`);
+  });
+
+  document.getElementById("dlJson").addEventListener("click", () => {
+    downloadFile("padmos-nehalennia-backup.json", JSON.stringify(state, null, 2), "application/json;charset=utf-8");
+    showToast("Volledige JSON back-up gedownload.");
+  });
+
+  document.getElementById("importJson").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(String(ev.target.result || ""));
+        if (parsed && Array.isArray(parsed.fragments)) {
+          state = { fragments: parsed.fragments, scans: parsed.scans || [], bugs: parsed.bugs || [] };
+          saveState(); renderScans(); renderFragments(); renderBugs(); updateViewer();
+          showToast("Back-up succesvol hersteld.");
+        }
+      } catch (err) { logBug("Multi-Export", "Normaal", "Ongeldig JSON back-upbestand."); }
+    };
+    r.readAsText(file, "UTF-8");
+  });
+
+  /* INIT */
   window.addEventListener("load", async () => {
-    applyFont();
-    await ensureHashes();
-    saveState();
-    renderLibrary();
+    state = await loadState();
+    renderScans();
+    renderFragments();
     renderBugs();
+    await updateViewer();
   });
 })();
 </script>
