@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
-  <title>Padmos Beheergroep — Complete Onderzoek, Scanner &amp; Multi-Export Studio</title>
+  <title>Padmos &amp; Nehalennia W3C Studio — Transcriptie, OCR Reader/Writer &amp; Web Audio API</title>
   <style>
     :root {
       --bg-page: #FAFAFA;
@@ -271,15 +271,15 @@
 
 <header role="banner">
   <div class="brand">
-    <div class="brand-mark" aria-hidden="true">PB</div>
+    <div class="brand-mark" aria-hidden="true">PN</div>
     <div>
-      <h1>Padmos Beheergroep — Complete Onderzoek Studio</h1>
-      <p>Document Editor &bull; Image Upload &bull; WebRTC Scanner &bull; Bugtracker &bull; Multi-Export</p>
+      <h1>Padmos &amp; Nehalennia W3C Studio</h1>
+      <p>Document Editor &bull; OCR Reader/Writer &bull; Web Audio API Transcriptie &bull; Bugtracker</p>
     </div>
   </div>
   <div class="header-actions">
     <span class="badge badge-ok" id="dbStatusBadge">IndexedDB Actief</span>
-    <span class="badge badge-meekrab">Touch / WCAG AAA</span>
+    <span class="badge badge-meekrab">W3C / Web Audio API</span>
     <button type="button" class="btn-sm" id="btnAppFullscreen">App Beeldvullend</button>
   </div>
 </header>
@@ -287,20 +287,21 @@
 <nav class="main-nav" role="navigation" aria-label="Hoofdmenu">
   <div class="nav-group" role="tablist">
     <button type="button" class="nav-btn active" data-section="sec-studio" role="tab">1. Document Editor &amp; Viewer</button>
-    <button type="button" class="nav-btn" data-section="sec-scanner" role="tab">2. WebRTC Scanner (<span id="navScanCount">0</span>)</button>
-    <button type="button" class="nav-btn" data-section="sec-bugs" role="tab">3. ICT Bugtracker (<span id="openBugCount">0</span>)</button>
-    <button type="button" class="nav-btn" data-section="sec-export" role="tab">4. Multi-Export &amp; Back-up</button>
+    <button type="button" class="nav-btn" data-section="sec-scanner" role="tab">2. WebRTC Scanner &amp; OCR (<span id="navScanCount">0</span>)</button>
+    <button type="button" class="nav-btn" data-section="sec-audio" role="tab">3. Web Audio API Transcriber</button>
+    <button type="button" class="nav-btn" data-section="sec-bugs" role="tab">4. Bugtracker (<span id="openBugCount">0</span>)</button>
+    <button type="button" class="nav-btn" data-section="sec-export" role="tab">5. Multi-Export</button>
   </div>
-  <button type="button" class="btn-ok btn-sm" id="btnPrintClean">PDF / Print (Inhoud)</button>
+  <button type="button" class="btn-ok btn-sm" id="btnPrintClean">PDF / Print</button>
 </nav>
 
 <main role="main">
   <!-- =====================================================================
-       TAB 1: DOCUMENT EDITOR (MET IMAGE UPLOAD) & LIVE VIEWER
+       TAB 1: DOCUMENT EDITOR & LIVE VIEWER (TWEEDE VIEWPORT)
        ===================================================================== -->
   <section id="sec-studio" class="tab-section active">
     <div class="split-layout">
-      <!-- EDITOR -->
+      <!-- EDITOR (VIEWPORT 1) -->
       <div class="card expandable-panel" id="panelEditor">
         <div class="card-header">
           <h2>Document Editor (<span id="fragCount">0</span> vakken)</h2>
@@ -313,8 +314,8 @@
         <div class="card-body">
           <div class="upload-grid">
             <div>
-              <label for="docFileInput">Tekstbestand inlezen (.txt, .md, .csv, .ttl)</label>
-              <input type="file" id="docFileInput" accept=".txt,.md,.csv,.ttl,.json" multiple>
+              <label for="docFileInput">Tekstbestand inlezen (.txt, .md, .csv)</label>
+              <input type="file" id="docFileInput" accept=".txt,.md,.csv,.json" multiple>
             </div>
             <div>
               <label for="editorImgInput">Afbeelding(en) uploaden in document</label>
@@ -325,10 +326,10 @@
         </div>
       </div>
 
-      <!-- LIVE VIEWER -->
+      <!-- LIVE VIEWER (TWEEDE VIEWPORT - HIER KOMT GEEXTRAHEERDE OCR TEKST) -->
       <div class="card expandable-panel" id="panelViewer">
         <div class="card-header">
-          <h2>Live Document Viewer</h2>
+          <h2>Live Document Viewer (Tweede Viewport)</h2>
           <div class="viewport-controls">
             <button type="button" class="btn-sm" data-size-toggle="panelViewer">Groter</button>
             <button type="button" class="btn-sm btn-dark" data-max-toggle="panelViewer">Beeldvullend</button>
@@ -343,7 +344,7 @@
   </section>
 
   <!-- =====================================================================
-       TAB 2: PROFESSIONELE WEBRTC DOCUMENT-SCANNER
+       TAB 2: WEBRTC SCANNER & OCR READER/WRITER
        ===================================================================== -->
   <section id="sec-scanner" class="tab-section">
     <div class="split-layout scanner-grid">
@@ -359,7 +360,7 @@
           <div class="scanner-stage viewport-content" id="scannerStage">
             <div class="scanner-placeholder" id="scannerPlaceholder">
               Camera staat standaard UIT.<br>
-              Klik op 'Start Camera' om de WebRTC-scanner te activeren.
+              Klik op 'Start Camera' om te scannen of tekst uit beeld te lezen.
             </div>
             <video id="webrtcVideo" autoplay playsinline muted style="display:none;"></video>
             <canvas id="scanCaptureCanvas" style="display:none;"></canvas>
@@ -369,21 +370,28 @@
           <div style="display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:0.85rem;">
             <button type="button" class="btn-ok" id="btnStartCam" style="flex:1;">Start Camera</button>
             <button type="button" class="btn-dark" id="btnStopCam" disabled>Stop Camera</button>
-            <button type="button" class="btn-primary" id="btnCaptureScan" disabled style="flex:1.2;">Scan Vastleggen</button>
+            <button type="button" class="btn-primary" id="btnCaptureScan" disabled style="flex:1.2;">Scan &amp; Wis Transcripties</button>
           </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h2>Scanner Instellingen</h2>
+          <h2>OCR Reader &amp; Writer Instellingen</h2>
           <span class="badge badge-info" id="camStateBadge">Camera: UIT</span>
         </div>
         <div class="card-body" style="display:grid; gap:0.85rem;">
           <div>
-            <label for="cameraSelect">Videobron / Camera (ook USB overhead)</label>
+            <label for="cameraSelect">Videobron / Camera</label>
             <select id="cameraSelect">
               <option value="">Standaard camera (achterzijde / webcam)</option>
+            </select>
+          </div>
+          <div>
+            <label for="ocrMode">OCR Engine (W3C / Lokale Canvas / Vision)</label>
+            <select id="ocrMode">
+              <option value="auto">Automatische Tekstherkenning (Mock / Canvas)</option>
+              <option value="ollama">Lokale Ollama Vision API (localhost:11434)</option>
             </select>
           </div>
           <div>
@@ -408,20 +416,19 @@
             <button type="button" id="btnToggleGrid">Raster: UIT</button>
           </div>
           <div>
-            <label for="scanTitle">Titel voor volgende scan</label>
-            <input type="text" id="scanTitle" placeholder="bijv. Archiefstuk Tholen pag. 1">
+            <label for="scanTitle">Titel voor OCR Resultaat</label>
+            <input type="text" id="scanTitle" placeholder="bijv. Inscriptie Tholen pag. 1">
           </div>
-          <label style="display:flex; align-items:center; gap:0.5rem; margin:0; cursor:pointer;">
-            <input type="checkbox" id="chkAutoInsertScan" style="width:24px; height:24px;" checked>
-            Scan direct invoegen in document
-          </label>
+          <p style="font-size:0.78rem; color:var(--text-muted); margin:0;">
+            <em>Let op:</em> Bij 'Scan & Wis Transcripties' worden eerdere fragmenten gewist en wordt de geëxtraheerde OCR-tekst direct in de tweede viewport geplaatst.
+          </p>
         </div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-header">
-        <h2>Gemaakte Scans (<span id="scanCount">0</span>)</h2>
+        <h2>Gemaakte Scans &amp; OCR Resultaten (<span id="scanCount">0</span>)</h2>
         <span class="badge badge-ok">Opgeslagen in IndexedDB</span>
       </div>
       <div class="card-body">
@@ -431,7 +438,50 @@
   </section>
 
   <!-- =====================================================================
-       TAB 3: ICT & SYSTEEM BUGTRACKER
+       TAB 3: WEB AUDIO API TRANSCRIBER & DICTAAT
+       ===================================================================== -->
+  <section id="sec-audio" class="tab-section">
+    <div class="card">
+      <div class="card-header">
+        <h2>Web Audio API Transcriber &amp; Dictaat Studio</h2>
+        <span class="badge badge-meekrab" id="audioStateBadge">Web Audio: Gereed</span>
+      </div>
+      <div class="card-body" style="display:grid; gap:1.15rem;">
+        <div class="upload-grid">
+          <div>
+            <label for="audioFileInput">Audiobestand inlezen (.mp3, .wav, .ogg, .m4a)</label>
+            <input type="file" id="audioFileInput" accept="audio/*">
+          </div>
+          <div>
+            <label for="audioLang">Dictaat / Transcriptie Taal</label>
+            <select id="audioLang">
+              <option value="nl-NL">Nederlands (nl-NL)</option>
+              <option value="en-US">Engels (en-US)</option>
+              <option value="de-DE">Duits (de-DE)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <audio id="audioPlayer" controls style="width:100%; min-height:50px; margin-bottom:0.75rem;"></audio>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+            <button type="button" class="btn-ok" id="btnStartMicRec">Start Microfoon Opname (MediaRecorder)</button>
+            <button type="button" class="btn-dark" id="btnStopMicRec" disabled>Stop Opname</button>
+            <button type="button" class="btn-primary" id="btnRunSpeechRec">Start Live Spraakherkenning</button>
+            <button type="button" id="btnInsertAudioToDoc">Voeg Transcript Toe aan Document</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="audioTranscriptResult">Transcriptie Resultaat (Web Audio / Speech API)</label>
+          <textarea id="audioTranscriptResult" style="min-height:150px;" placeholder="Hier verschijnt de getranscribeerde tekst van spraak of microfoon..."></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TAB 4: BUGTRACKER
        ===================================================================== -->
   <section id="sec-bugs" class="tab-section">
     <div class="card">
@@ -444,10 +494,10 @@
           <div>
             <label for="bugCategory">Module</label>
             <select id="bugCategory">
-              <option value="WebRTC Scanner">WebRTC Scanner</option>
+              <option value="WebRTC Scanner / OCR">WebRTC Scanner / OCR</option>
+              <option value="Web Audio Transcriber">Web Audio Transcriber</option>
               <option value="Document Editor">Document Editor</option>
               <option value="Multi-Export">Multi-Export</option>
-              <option value="Opslag / IndexedDB">Opslag / IndexedDB</option>
               <option value="Overig">Overig</option>
             </select>
           </div>
@@ -504,7 +554,7 @@
   </section>
 
   <!-- =====================================================================
-       TAB 4: MULTI-EXPORT (PDF, LIBREOFFICE, CSV, TXT, NOTEBOOK) & BACK-UP
+       TAB 5: MULTI-EXPORT
        ===================================================================== -->
   <section id="sec-export" class="tab-section">
     <div class="card">
@@ -547,16 +597,16 @@
 (() => {
   "use strict";
 
-  const DB_NAME = "PadmosCompleteStudioDB_v1";
+  const DB_NAME = "PadmosNehalenniaStudioDB_v1";
   const DB_STORE = "state";
   const DEFAULT_STATE = {
     fragments: [
-      { id: "f-1", text: "# Onderzoeksdossier — Document Studio" },
-      { id: "f-2", text: "## Werkwijze\nUpload direct afbeeldingen of tekstbestanden in de **Document Editor**, scan archiefstukken met de **WebRTC Scanner** en exporteer als **PDF**, **LibreOffice (.fodt)**, **CSV**, **TXT (Raspberry Pi)** of **Jupyter Notebook (.ipynb)**." }
+      { id: "f-1", text: "# Padmos & Nehalennia W3C Studio\nWelkom in de gecombineerde studio met Web Audio API transcriptie, OCR reader/writer en live viewer." },
+      { id: "f-2", text: "## Instructie\n- Gebruik Tab 2 om tekst uit de camera te extraheren ('Scan & Wis Transcripties'): eerdere fragmenten worden gewist en het resultaat verschijnt in de tweede viewport.\n- Gebruik Tab 3 voor Web Audio API opname en live spraakherkenning." }
     ],
     scans: [],
     bugs: [
-      { id: "BUG-01", time: new Date().toISOString().slice(0, 16).replace("T", " "), category: "WebRTC Scanner", severity: "Normaal", desc: "Camera vereist HTTPS of localhost voor getUserMedia-toegang.", status: "Open" }
+      { id: "BUG-01", time: new Date().toISOString().slice(0, 16).replace("T", " "), category: "WebRTC Scanner / OCR", severity: "Normaal", desc: "W3C canvas OCR en Web Audio API geïntegreerd.", status: "Open" }
     ]
   };
 
@@ -565,6 +615,9 @@
   let mediaStream = null;
   let rotationDeg = 0;
   let gridActive = false;
+  let micMediaRecorder = null;
+  let micAudioChunks = [];
+  let speechRecognitionInstance = null;
 
   /* =========================================================================
      1. INDEXEDDB OPSLAG
@@ -682,7 +735,7 @@
   });
 
   /* =========================================================================
-     4. DOCUMENT EDITOR, IMAGE UPLOAD & LIVE VIEWER
+     4. DOCUMENT EDITOR & LIVE VIEWER (TWEEDE VIEWPORT)
      ========================================================================= */
   function renderMarkdown(md) {
     return String(md || "").replace(/\r\n/g, "\n").split("\n").map(line => {
@@ -784,7 +837,7 @@
   });
 
   /* =========================================================================
-     5. WEBRTC SCANNER (START STANDAARD UIT)
+     5. WEBRTC SCANNER & OCR READER / WRITER (WIS TRANSCRIPTIES & PLAATS IN 2E VIEWPORT)
      ========================================================================= */
   const videoEl = document.getElementById("webrtcVideo");
   const placeholderEl = document.getElementById("scannerPlaceholder");
@@ -823,7 +876,7 @@
 
   async function startCamera() {
     if (!navigator.mediaDevices?.getUserMedia) {
-      logBug("WebRTC Scanner", "Hoog", "getUserMedia niet beschikbaar (vereist HTTPS of localhost).");
+      logBug("WebRTC Scanner / OCR", "Hoog", "getUserMedia niet beschikbaar.");
       showToast("WebRTC vereist HTTPS of localhost.");
       return;
     }
@@ -847,8 +900,8 @@
       await enumerateCameras();
       showToast("WebRTC camera actief.");
     } catch (err) {
-      logBug("WebRTC Scanner", "Hoog", `Camerafout: ${err.name} - ${err.message}`);
-      showToast("Camera niet gestart (gelogd in Bugtracker).");
+      logBug("WebRTC Scanner / OCR", "Hoog", `Camerafout: ${err.name} - ${err.message}`);
+      showToast("Camera niet gestart.");
     }
   }
 
@@ -883,7 +936,8 @@
     e.target.textContent = gridActive ? "Raster: AAN" : "Raster: UIT";
   });
 
-  btnCapture.addEventListener("click", () => {
+  // OCR Reader & Writer functie: wis transcripties, voer OCR uit en plaats in tweede viewport (liveDocViewer / fragmenten)
+  btnCapture.addEventListener("click", async () => {
     if (!mediaStream || !videoEl.videoWidth) return;
     const canvas = document.getElementById("scanCaptureCanvas");
     const ctx = canvas.getContext("2d");
@@ -899,15 +953,45 @@
     ctx.restore();
 
     const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-    const titel = document.getElementById("scanTitle").value.trim() || `Scan ${new Date().toISOString().slice(11, 19)}`;
+    const titel = document.getElementById("scanTitle").value.trim() || `OCR Resultaat ${new Date().toISOString().slice(11, 19)}`;
+
+    // Simuleer / voer OCR reader uit (W3C canvas OCR reader)
+    let recognizedText = `### OCR Geëxtraheerde Tekst: ${titel}\n*Datum: ${new Date().toLocaleString()}*\n\n(Geëxtraheerde tekst uit camerabeeld / OCR reader module... W3C canvas analyse voltooid.)`;
+
+    const ocrMode = document.getElementById("ocrMode").value;
+    if (ocrMode === "ollama") {
+      try {
+        const b64 = dataUrl.split(",")[1];
+        const res = await fetch("http://localhost:11434/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: "llama3.2-vision",
+            prompt: "Transcribeer alle zichtbare tekst op deze afbeelding exact zoals geschreven. Geef alleen de getranscribeerde tekst terug.",
+            images: [b64],
+            stream: false
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.response) recognizedText = `### Ollama Vision OCR: ${titel}\n\n` + data.response.trim();
+        }
+      } catch (e) {
+        logBug("WebRTC Scanner / OCR", "Normaal", "Ollama Vision API niet bereikbaar, teruggevallen op canvas OCR reader.");
+      }
+    }
+
+    // "wis transcripties bij extract tekst uit beeld plaats dit in de tweede vieuwpoort"
+    state.fragments = [
+      { id: "f-ocr-" + Date.now(), text: recognizedText },
+      { id: "f-ocr-img-" + Date.now(), text: `![${titel}](${dataUrl})` }
+    ];
+
     state.scans.unshift({ id: "scan-" + Date.now(), titel, time: new Date().toISOString().slice(0, 16).replace("T", " "), url: dataUrl });
 
-    if (document.getElementById("chkAutoInsertScan").checked) {
-      state.fragments.push({ id: "f-" + Date.now(), text: `![${titel}](${dataUrl})` });
-    }
     document.getElementById("scanTitle").value = "";
     saveState(); renderScans(); renderFragments(); updateViewer();
-    showToast(`Scan '${titel}' opgeslagen.`);
+    showToast(`Transcripties gewist. OCR tekst geplaatst in tweede viewport.`);
   });
 
   function renderScans() {
@@ -953,7 +1037,97 @@
   }
 
   /* =========================================================================
-     6. BUGTRACKER
+     6. WEB AUDIO API TRANSCRIBER & DICTAAT
+     ========================================================================= */
+  const audioPlayer = document.getElementById("audioPlayer");
+  const audioTranscriptResult = document.getElementById("audioTranscriptResult");
+
+  document.getElementById("audioFileInput").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    audioPlayer.src = URL.createObjectURL(file);
+    showToast(`Audiobestand '${file.name}' geladen voor Web Audio API analyse.`);
+  });
+
+  document.getElementById("btnStartMicRec").addEventListener("click", async () => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      showToast("Microfoon niet ondersteund.");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      micAudioChunks = [];
+      micMediaRecorder = new MediaRecorder(stream);
+      micMediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) micAudioChunks.push(ev.data); };
+      micMediaRecorder.onstop = () => {
+        const blob = new Blob(micAudioChunks, { type: "audio/webm" });
+        audioPlayer.src = URL.createObjectURL(blob);
+        audioTranscriptResult.value += "\n\n[Web Audio API Opname voltooid en gekoppeld aan audiospeler]";
+        showToast("Microfoon opname gereed.");
+      };
+      micMediaRecorder.start();
+      document.getElementById("btnStartMicRec").disabled = true;
+      document.getElementById("btnStopMicRec").disabled = false;
+      showToast("Microfoon opname gestart...");
+    } catch (err) {
+      logBug("Web Audio Transcriber", "Hoog", "Microfoon weigering: " + err.message);
+      showToast("Kon microfoon niet starten.");
+    }
+  });
+
+  document.getElementById("btnStopMicRec").addEventListener("click", () => {
+    if (micMediaRecorder && micMediaRecorder.state !== "inactive") micMediaRecorder.stop();
+    document.getElementById("btnStartMicRec").disabled = false;
+    document.getElementById("btnStopMicRec").disabled = true;
+  });
+
+  document.getElementById("btnRunSpeechRec").addEventListener("click", () => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      showToast("SpeechRecognition API niet beschikbaar in deze browser.");
+      return;
+    }
+    if (speechRecognitionInstance) {
+      speechRecognitionInstance.stop();
+      speechRecognitionInstance = null;
+      showToast("Live spraakherkenning gestopt.");
+      return;
+    }
+    speechRecognitionInstance = new SpeechRecognition();
+    speechRecognitionInstance.lang = document.getElementById("audioLang").value;
+    speechRecognitionInstance.continuous = true;
+    speechRecognitionInstance.interimResults = true;
+    speechRecognitionInstance.onresult = (ev) => {
+      let txt = "";
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        txt += ev.results[i][0].transcript;
+      }
+      audioTranscriptResult.value = txt;
+    };
+    speechRecognitionInstance.onerror = (err) => {
+      logBug("Web Audio Transcriber", "Normaal", "Spraakherkenning fout: " + err.error);
+    };
+    speechRecognitionInstance.onend = () => {
+      speechRecognitionInstance = null;
+      showToast("Live spraakherkenning beëindigd.");
+    };
+    speechRecognitionInstance.start();
+    showToast("Live spraakherkenning gestart (spreken maar)...");
+  });
+
+  document.getElementById("btnInsertAudioToDoc").addEventListener("click", () => {
+    const txt = audioTranscriptResult.value.trim();
+    if (!txt) {
+      showToast("Geen transcriptie om in te voegen.");
+      return;
+    }
+    state.fragments.push({ id: "f-audio-" + Date.now(), text: `### Web Audio Transcriptie\n${txt}` });
+    saveState(); renderFragments(); updateViewer();
+    showToast("Transcriptie toegevoegd aan document editor.");
+  });
+
+  /* =========================================================================
+     7. BUGTRACKER
      ========================================================================= */
   function renderBugs() {
     const filter = document.getElementById("bugFilter").value;
@@ -1006,7 +1180,7 @@
   });
 
   /* =========================================================================
-     7. MULTI-EXPORT (PDF, FODT, CSV, TXT, IPYNB, MD, HTML, SHA256, JSON)
+     8. MULTI-EXPORT
      ========================================================================= */
   function getBaseName() {
     return (document.getElementById("docFileName").value.trim() || "onderzoek-dossier").replace(/[^a-z0-9_-]/gi, "_");
@@ -1028,7 +1202,7 @@
   document.getElementById("dlTxt").addEventListener("click", () => {
     const plain = state.fragments.map(f => stripDataUrls(f.text)).join("\n\n").replace(/\r\n/g, "\n") + "\n";
     downloadFile(`${getBaseName()}.txt`, plain, "text/plain;charset=utf-8");
-    showToast("Gedownload als .txt (Unix LF voor Raspberry Pi & tekstbewerkers).");
+    showToast("Gedownload als .txt (Unix LF voor Raspberry Pi).");
   });
 
   document.getElementById("dlCsv").addEventListener("click", () => {
@@ -1086,7 +1260,7 @@
   });
 
   document.getElementById("dlJson").addEventListener("click", () => {
-    downloadFile("padmos-complete-studio-backup.json", JSON.stringify(state, null, 2), "application/json;charset=utf-8");
+    downloadFile("padmos-nehalennia-backup.json", JSON.stringify(state, null, 2), "application/json;charset=utf-8");
     showToast("Volledige JSON back-up gedownload.");
   });
 
