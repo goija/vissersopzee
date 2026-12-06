@@ -3,13 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Padmos Beheergroep — Domeinen, Documenten &amp; Fragmenten Studio</title>
+  <title>Padmos Beheergroep — Beheer- &amp; Fragmenten Studio (Bugfree)</title>
   <style>
-    /* =========================================================================
-       PADMOS BEHEERGROEP — OBSERVATORY DESIGN SYSTEM (100% LOKAAL, ZERO-CDN)
-       Palet: Wit (#FFFFFF / #FAFAFA), Meekrab-rood (#A31C1C), Antraciet (#1A1D21)
-       Basislettertype: 18px
-       ========================================================================= */
     :root {
       --bg-page: #FAFAFA;
       --bg-card: #FFFFFF;
@@ -23,10 +18,6 @@
       --border-strong: #9CA3AF;
       --ok: #166534;
       --ok-bg: #DCFCE7;
-      --warn: #92400E;
-      --warn-bg: #FEF3C7;
-      --info: #1E40AF;
-      --info-bg: #DBEAFE;
       --radius: 10px;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
       --base-font: 18px;
@@ -44,11 +35,7 @@
       line-height: 1.55;
     }
 
-    body {
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-    }
+    body { margin: 0; padding: 0; overflow-x: hidden; }
 
     header {
       background: var(--bg-card);
@@ -65,278 +52,105 @@
       box-shadow: var(--shadow);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-    }
-
+    .brand { display: flex; align-items: center; gap: 0.8rem; }
     .brand-mark {
-      width: 46px;
-      height: 46px;
-      border-radius: var(--radius);
-      background: var(--meekrab);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
+      width: 46px; height: 46px; border-radius: var(--radius);
+      background: var(--meekrab); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; flex-shrink: 0;
     }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--text-main); }
+    .brand p { margin: 0; font-size: 0.78rem; color: var(--text-muted); }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text-main);
-    }
-
-    .brand p {
-      margin: 0;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    /* NAVIGATIE TABBLADEN */
     nav.main-nav {
       background: var(--bg-card);
       border-bottom: 1px solid var(--border);
       padding: 0.6rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
+      display: flex; flex-wrap: wrap; gap: 0.45rem;
     }
 
     .nav-btn {
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 0.55rem 0.95rem;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--bg-page);
-      color: var(--text-main);
-      cursor: pointer;
-      min-height: 44px;
+      font-family: inherit; font-size: 0.88rem; font-weight: 600;
+      padding: 0.55rem 0.95rem; border-radius: var(--radius);
+      border: 1px solid var(--border); background: var(--bg-page);
+      color: var(--text-main); cursor: pointer; min-height: 44px;
       transition: all 0.15s ease;
     }
+    .nav-btn:hover { border-color: var(--meekrab); color: var(--meekrab); }
+    .nav-btn.active { background: var(--meekrab); border-color: var(--meekrab); color: #FFFFFF; }
 
-    .nav-btn:hover {
-      border-color: var(--meekrab);
-      color: var(--meekrab);
-    }
-
-    .nav-btn.active {
-      background: var(--meekrab);
-      border-color: var(--meekrab);
-      color: #FFFFFF;
-    }
-
-    main {
-      max-width: 1480px;
-      margin: 0 auto;
-      padding: 1.25rem;
-    }
-
-    .tab-section {
-      display: none;
-    }
-
-    .tab-section.active {
-      display: block;
-    }
+    main { max-width: 1480px; margin: 0 auto; padding: 1.25rem; }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      margin-bottom: 1.25rem;
-      overflow: hidden;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      margin-bottom: 1.25rem; overflow: hidden;
     }
-
     .card-header {
-      padding: 0.85rem 1.1rem;
-      background: var(--bg-subtle);
+      padding: 0.85rem 1.1rem; background: var(--bg-subtle);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
     }
-
-    .card-header h2 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .card-body {
-      padding: 1.1rem;
-    }
+    .card-header h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    .card-body { padding: 1.1rem; }
 
     button, .btn {
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 0.5rem 0.9rem;
-      border-radius: var(--radius);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--text-main);
-      cursor: pointer;
-      min-height: 42px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      font-family: inherit; font-size: 0.86rem; font-weight: 600;
+      padding: 0.5rem 0.9rem; border-radius: var(--radius);
+      border: 1px solid var(--border-strong); background: var(--bg-card);
+      color: var(--text-main); cursor: pointer; min-height: 42px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
     }
-
-    button:hover {
-      background: var(--bg-subtle);
-      border-color: var(--text-main);
-    }
-
+    button:hover { background: var(--bg-subtle); border-color: var(--text-main); }
     .btn-primary { background: var(--meekrab); border-color: var(--meekrab); color: #FFFFFF; }
-    .btn-primary:hover { background: var(--meekrab-dark); border-color: var(--meekrab-dark); }
+    .btn-primary:hover { background: var(--meekrab-dark); }
     .btn-ok { background: var(--ok); border-color: var(--ok); color: #FFFFFF; }
     .btn-ok:hover { background: #14532D; }
-    .btn-dark { background: #1A1D21; border-color: #1A1D21; color: #FFFFFF; }
-    .btn-dark:hover { background: #374151; }
     .btn-sm { font-size: 0.78rem; padding: 0.35rem 0.65rem; min-height: 36px; }
 
     label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.25rem; }
-
-    input[type="text"], input[type="url"], input[type="password"], input[type="search"], select, textarea {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.9rem;
-      padding: 0.55rem 0.75rem;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      background: #FFFFFF;
-      color: var(--text-main);
+    input[type="file"], textarea, select {
+      width: 100%; font-family: inherit; font-size: 0.9rem;
+      padding: 0.55rem 0.75rem; border: 1px solid var(--border-strong);
+      border-radius: var(--radius); background: #FFFFFF; color: var(--text-main);
     }
-
-    textarea { min-height: 115px; resize: vertical; }
+    textarea { min-height: 120px; resize: vertical; }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
+      display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+      border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--bg-subtle);
     }
     .badge-ok { background: var(--ok-bg); border-color: #86EFAC; color: var(--ok); }
-    .badge-info { background: var(--info-bg); border-color: #93C5FD; color: var(--info); }
     .badge-meekrab { background: var(--meekrab-soft); border-color: var(--meekrab); color: var(--meekrab); }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-    }
-    @media (min-width: 900px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    @media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.8rem;
-    }
-    @media (min-width: 720px) {
-      .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
-      .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-    }
-
-    /* WORKBENCH & FRAGMENTEN */
     .fragment-box {
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--meekrab);
-      border-radius: var(--radius);
-      background: #FFFFFF;
-      padding: 0.85rem;
-      margin-bottom: 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+      border: 1px solid var(--border); border-left: 4px solid var(--meekrab);
+      border-radius: var(--radius); background: #FFFFFF; padding: 0.85rem;
+      margin-bottom: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;
     }
-
     .fragment-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; color: var(--text-muted);
     }
-
     .hash-bar {
-      background: #1A1D21;
-      color: #FDE68A;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      padding: 0.65rem 0.85rem;
-      border-radius: var(--radius);
-      word-break: break-all;
-      margin: 0.75rem 0;
-    }
-
-    /* BEELDEN GRID */
-    .image-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-
-    .image-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: #FFFFFF;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .image-card img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      background: var(--bg-subtle);
-    }
-
-    .image-card-body {
-      padding: 0.8rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      font-size: 0.85rem;
+      background: #1A1D21; color: #FDE68A; font-family: var(--font-mono);
+      font-size: 0.78rem; padding: 0.65rem 0.85rem; border-radius: var(--radius);
+      word-break: break-all; margin: 0.75rem 0;
     }
 
     #toastBox {
-      position: fixed;
-      bottom: 1rem;
-      right: 1rem;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+      position: fixed; bottom: 1rem; right: 1rem; z-index: 100;
+      display: flex; flex-direction: column; gap: 0.5rem;
     }
     .toast {
-      background: #1A1D21;
-      color: #FFFFFF;
-      border-left: 5px solid var(--meekrab);
-      padding: 0.75rem 1rem;
-      border-radius: var(--radius);
-      font-size: 0.85rem;
+      background: #1A1D21; color: #FFFFFF; border-left: 5px solid var(--meekrab);
+      padding: 0.75rem 1rem; border-radius: var(--radius); font-size: 0.85rem;
       box-shadow: 0 4px 16px rgba(0,0,0,0.22);
     }
   </style>
@@ -348,7 +162,7 @@
     <div class="brand-mark">PB</div>
     <div>
       <h1>Padmos Beheergroep — Beheer- &amp; Fragmenten Studio</h1>
-      <p>W3C Solid POD &bull; Bestandslezer &bull; Beeldeninvoer &bull; SHA-256</p>
+      <p>Bestandslezer &bull; Workbench &bull; SHA-256 Verificatie &bull; Bugfree</p>
     </div>
   </div>
   <div>
@@ -358,18 +172,13 @@
 
 <nav class="main-nav" role="tablist">
   <button type="button" class="nav-btn active" data-section="sec-fragmenten">1. Bestandslezer &amp; Workbench</button>
-  <button type="button" class="nav-btn" data-section="sec-beelden">2. Beelden &amp; Visuele Invoer</button>
-  <button type="button" class="nav-btn" data-section="sec-domeinen">3. Domeinen &amp; Documenten</button>
-  <button type="button" class="nav-btn" data-section="sec-solid">4. Solid POD &amp; Export</button>
+  <button type="button" class="nav-btn" data-section="sec-solid">2. Solid POD &amp; Export</button>
 </nav>
 
 <main>
-  <!-- =====================================================================
-       SECTIE 1: BESTANDSLEZER & FRAGMENTEN WORKBENCH
-       ===================================================================== -->
   <section id="sec-fragmenten" class="tab-section active">
     <div class="grid-2">
-      <!-- LINKERKOLOM: INLEZEN & RUWE TEKST -->
+      <!-- LINKERKOLOM: INLEZEN & GECOMBINEERDE UITVOER -->
       <div>
         <div class="card">
           <div class="card-header">
@@ -395,14 +204,14 @@
             <h2>Gecombineerde Uitvoer</h2>
           </div>
           <div class="card-body">
-            <textarea id="combinedOutput" readonly style="min-height:160px; font-family:var(--font-mono); font-size:0.82rem;" placeholder="Hier verschijnt de samengevoegde tekst van alle vakken..."></textarea>
+            <textarea id="combinedOutput" readonly style="min-height:160px; font-family:var(--font-mono); font-size:0.82rem;" placeholder="Hier verschijnt de samengevoegde tekst..."></textarea>
             <div class="hash-bar" id="globalHashBar">SHA-256: Nog niet berekend</div>
-            <button type="button" class="btn-ok" id="dlCombinedMd" style="width:100%; margin-top:0.5rem;">Download als Gecombineerde Markdown</button>
+            <button type="button" class="btn-ok" id="dlCombinedMd" style="width:100%; margin-top:0.5rem;">Download Gecombineerd Document (.md)</button>
           </div>
         </div>
       </div>
 
-      <!-- RECHTERKOLOM: WORKBENCH & VAKKEN -->
+      <!-- RECHTERKOLOM: WORKBENCH -->
       <div>
         <div class="card">
           <div class="card-header">
@@ -410,89 +219,21 @@
             <button type="button" class="btn-sm btn-ok" id="btnAddFragment">+ Nieuw Vak</button>
           </div>
           <div class="card-body" id="fragmentContainer" style="max-height: 600px; overflow-y: auto;">
-            <p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Geen fragmenten geladen. Upload een bestand of klik op 'Splits in Bewerkbare Vakken'.</p>
+            <p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Geen fragmenten geladen.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- =====================================================================
-       SECTIE 2: BEELDEN & VISUELE INVOER
-       ===================================================================== -->
-  <section id="sec-beelden" class="tab-section">
-    <div class="card">
-      <div class="card-header">
-        <h2>Visuele Beeldeninvoer &amp; Archiefviewer</h2>
-        <span class="badge badge-info">Lokale Afbeeldingen &amp; URL's</span>
-      </div>
-      <div class="card-body">
-        <form id="formAddImage" class="form-grid cols-3" style="margin-bottom:1.5rem;">
-          <div>
-            <label for="imgTitle">Titel / Beschrijving</label>
-            <input type="text" id="imgTitle" placeholder="bijv. Hoogaars in de haven van Tholen" required>
-          </div>
-          <div>
-            <label for="imgSourceUrl">Afbeelding URL of Bestand</label>
-            <input type="url" id="imgSourceUrl" placeholder="https://..." required>
-          </div>
-          <div>
-            <label for="imgCategory">Categorie</label>
-            <select id="imgCategory">
-              <option value="Vaartuigen">Vaartuigen &amp; Schepen</option>
-              <option value="Archief">Archiefstukken &amp; Kaarten</option>
-              <option value="Veldonderzoek">Veldonderzoek &amp; Locaties</option>
-            </select>
-          </div>
-          <div style="grid-column: 1 / -1;">
-            <button type="submit" class="btn-primary">Afbeelding Toevoegen aan Viewer</button>
-          </div>
-        </form>
-
-        <div class="image-grid" id="imageGrid">
-          <!-- Dynamisch gevuld met standaard historische referentiebeelden -->
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTIE 3: DOMEINEN & DOCUMENTENBEHEER
-       ===================================================================== -->
-  <section id="sec-domeinen" class="tab-section">
-    <div class="card">
-      <div class="card-header">
-        <h2>Domeinen &amp; Dossiers overzicht</h2>
-        <input type="search" id="domainSearch" placeholder="Filter domeinen..." style="width:220px;">
-      </div>
-      <div class="card-body">
-        <div class="form-grid cols-3" id="domainGrid" style="margin-bottom:1.5rem;"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTIE 4: SOLID POD & EXPORT
-       ===================================================================== -->
   <section id="sec-solid" class="tab-section">
     <div class="card">
       <div class="card-header">
         <h2>W3C Solid POD &amp; Integriteitsexport</h2>
       </div>
       <div class="card-body">
-        <div class="form-grid cols-2" style="margin-bottom:1rem;">
-          <div>
-            <label for="podUri">POD Container URI</label>
-            <input type="url" id="podUri" value="https://pod.dezeekrant.nl/public/westerschelde-pipe/">
-          </div>
-          <div>
-            <label for="webId">Architect WebID</label>
-            <input type="url" id="webId" value="https://pod.dezeekrant.nl/profile/card#me">
-          </div>
-        </div>
         <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
           <button type="button" class="btn-primary" id="dlTtl">Download .ttl (RDF)</button>
-          <button type="button" class="btn-dark" id="dlAcl">Download .acl (WAC)</button>
           <button type="button" class="btn-ok" id="dlSha">Download SHA256SUMS.txt</button>
         </div>
       </div>
@@ -506,22 +247,12 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "padmos_studio_data_v2";
+  const STORAGE_KEY = "padmos_bugfree_studio_v3";
 
-  /* Standaard data inclusief historische beelden */
   const DEFAULT_DATA = {
     fragments: [
-      { id: "frag-1", text: "Inleiding tot de Visserijrechten en Liggelden in Bergen op Zoom en Tholen (1896-1907)." },
-      { id: "frag-2", text: "Archiefinventarisatie Zeeuws Archief: Oosterschelde en Molenplaat percelen." },
-      { id: "frag-3", text: "Technische specificaties van traditionele Zeeuwse vaartuigen en hoogaarzen." }
-    ],
-    images: [
-      { id: "img-1", titel: "Hoogaars in de haven van Tholen", url: "https://kotterspotter.jouwweb.nl/upload/e/d/9/kotterspotter/ab-th4-in-haven-van-tholen-mit-div-andere.large.jpg", categorie: "Vaartuigen" },
-      { id: "img-2", titel: "Historische Oosterschelde Kaart", url: "https://images.memorix.nl/zzm/thumb/1600x1600/20033298-39dd-2658-a479-2bd9bb658c76.jpg", categorie: "Archief" }
-    ],
-    domains: [
-      { id: "d1", naam: "Maritiem & Visserij", pad: "/vis/", status: "Actief", omschrijving: "Vaartuigen en pachtregisters." },
-      { id: "d2", naam: "Bodem & KLIC", pad: "/bodem/", status: "Actief", omschrijving: "Westerschelde leidingtracés." }
+      { id: "frag-1", text: "# Druk op vissers door liggelden: De discussie in Bergen op Zoom (1896-1907)" },
+      { id: "frag-2", text: "## Inleiding\nAan het einde van de negentiende en het begin van de twintigste eeuw stond de Nederlandse kust- en binnenvisserij onder zware economische druk." }
     ]
   };
 
@@ -558,7 +289,6 @@
       .join("");
   }
 
-  /* TABBLAD NAVIGATIE */
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -568,7 +298,6 @@
     });
   });
 
-  /* 1. BESTANDSLEZER & WORKBENCH */
   document.getElementById("fileInput").addEventListener("change", (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -577,7 +306,7 @@
       const text = String(ev.target.result || "");
       document.getElementById("rawTextArea").value = text;
       splitTextIntoFragments(text);
-      showToast(`Bestand '${file.name}' ingelezen.`);
+      showToast(`Bestand '${file.name}' succesvol ingelezen.`);
     };
     reader.readAsText(file, "UTF-8");
   });
@@ -687,81 +416,22 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "gecombineerd-dossier.md";
+    a.download = "gecombineerd-vissers-dossier.md";
     a.click();
     URL.revokeObjectURL(url);
-    showToast("Gedownload als Markdown.");
+    showToast("Document succesvol gedownload als Markdown.");
   });
 
-  /* 2. BEELDEN & VISUELE INVOER */
-  function renderImages() {
-    const grid = document.getElementById("imageGrid");
-    grid.innerHTML = state.images.map(img => `
-      <div class="image-card">
-        <img src="${img.url}" alt="${img.titel}" onerror="this.src='https://via.placeholder.com/300x180?text=Geen+Afbeelding';">
-        <div class="image-card-body">
-          <strong>${img.titel}</strong>
-          <span class="badge badge-info">${img.categorie}</span>
-          <button type="button" class="btn-sm" data-del-img="${img.id}" style="color:var(--meekrab); margin-top:0.3rem;">Verwijderen</button>
-        </div>
-      </div>
-    `).join("");
-
-    grid.querySelectorAll("[data-del-img]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.images = state.images.filter(x => x.id !== btn.dataset.delImg);
-        saveState();
-        renderImages();
-        showToast("Afbeelding verwijderd.");
-      });
-    });
-  }
-
-  document.getElementById("formAddImage").addEventListener("submit", (e) => {
-    e.preventDefault();
-    state.images.push({
-      id: "img-" + Date.now(),
-      titel: document.getElementById("imgTitle").value.trim(),
-      url: document.getElementById("imgSourceUrl").value.trim(),
-      categorie: document.getElementById("imgCategory").value
-    });
-    saveState();
-    e.target.reset();
-    renderImages();
-    showToast("Afbeelding toegevoegd.");
-  });
-
-  /* 3. DOMEINEN & DOCUMENTEN */
-  function renderDomains() {
-    const grid = document.getElementById("domainGrid");
-    grid.innerHTML = state.domains.map(d => `
-      <div class="card" style="margin:0;">
-        <div class="card-header"><h2>${d.naam}</h2></div>
-        <div class="card-body">
-          <span class="badge badge-ok">${d.status}</span>
-          <p style="margin:0.5rem 0 0 0; font-size:0.85rem;">${d.omschrijving}</p>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  /* 4. EXPORTS */
   document.getElementById("dlTtl").addEventListener("click", () => {
-    const ttl = `@prefix dcterms: <http://purl.org/dc/terms/>.\n<#bundle>\n  dcterms:title "Padmos Studio Bundel"@nl.\n`;
-    downloadFile("padmos-studio.ttl", ttl);
+    const ttl = `@prefix dcterms: <http://purl.org/dc/terms/>.\n<#bundle>\n  dcterms:title "Padmos Vissers Studio Bundel"@nl.\n`;
+    downloadFile("vissers-bundel.ttl", ttl);
     showToast("Gedownload: .ttl");
-  });
-
-  document.getElementById("dlAcl").addEventListener("click", () => {
-    const acl = `<#owner>\n  a acl:Authorization;\n  acl:mode acl:Read, acl:Write, acl:Control.\n`;
-    downloadFile(".acl", acl);
-    showToast("Gedownload: .acl");
   });
 
   document.getElementById("dlSha").addEventListener("click", async () => {
     const combined = document.getElementById("combinedOutput").value;
     const h = await sha256Hex(combined);
-    downloadFile("SHA256SUMS.txt", `${h}  gecombineerd-dossier.md\n`);
+    downloadFile("SHA256SUMS.txt", `${h}  gecombineerd-vissers-dossier.md\n`);
     showToast("Gedownload: SHA256SUMS.txt");
   });
 
@@ -775,12 +445,9 @@
     URL.revokeObjectURL(url);
   }
 
-  /* INIT */
   window.addEventListener("load", async () => {
     renderFragments();
     await updateCombined();
-    renderImages();
-    renderDomains();
   });
 })();
 </script>
