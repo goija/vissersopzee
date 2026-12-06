@@ -968,8 +968,8 @@
                 <label for="pageText" style="margin:0;">Transcriptietekst</label>
                 <div class="touch-bar">
                   <button type="button" class="btn-compact" id="btnLintEditor">Scan op Bugs (Lat/Gr)</button>
-                  <label for="studioTextInput" class="btn btn-compact" style="margin:0;">Lees .txt/.md in</label>
-                  <input type="file" id="studioTextInput" accept=".txt,.md,.xml,.ttl,.csv" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">
+                  <label for="studioTextInput" class="btn btn-compact btn-ok" style="margin:0;">Extract Boek/Doc (PDF/DOCX/EPUB/ODT/TXT)</label>
+                  <input type="file" id="studioTextInput" accept=".pdf,.docx,.epub,.odt,.rtf,.html,.htm,.txt,.md,.xml,.ttl,.csv,.json" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">
                 </div>
               </div>
               <textarea id="pageText" style="min-height:240px;" placeholder="Typ de transcriptie over (ook Beta-Code mogelijk via Omzetter), gebruik de Latijn/Grieks-balk of lees een bestand in..." required></textarea>
@@ -1163,7 +1163,55 @@
 
         <div class="touch-bar" style="margin-top:0.95rem;">
           <button type="button" class="btn-primary btn-xl" id="btnTakeSnapshot">Maak Pagina-opname (Snapshot)</button>
+          <button type="button" class="btn-ok btn-xl" id="btnExtractLiveFrame">Extract Tekst uit Livestream</button>
           <button type="button" id="btnRefreshCams">Ververs cameralijst</button>
+        </div>
+
+        <div class="audio-deck" style="margin-top:1.1rem;" role="region" aria-label="Livestream tekst-extractie instellingen">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+            <h3 style="margin:0; font-size:0.98rem;">Livestream Tekst-Extractie (Zero-Cloud OCR &rarr; Boekeditor)</h3>
+            <span class="badge badge-info" id="liveOcrStatus">OCR: Gereed (UIT)</span>
+          </div>
+          <div class="switch-grid" style="margin-bottom:0.8rem;">
+            <label class="switch-item">
+              <span class="switch-label">Auto-Extract elke 5 sec (Livestream)</span>
+              <span class="toggle-switch">
+                <input type="checkbox" id="swLiveOcrAuto">
+                <span class="toggle-slider"></span>
+              </span>
+            </label>
+            <label class="switch-item">
+              <span class="switch-label">Direct doorzetten naar Boekeditor</span>
+              <span class="toggle-switch">
+                <input type="checkbox" id="swLiveOcrPush">
+                <span class="toggle-slider"></span>
+              </span>
+            </label>
+          </div>
+          <div class="form-grid cols-3" style="margin-bottom:0.75rem;">
+            <div>
+              <label for="liveOcrEngine">Lokale OCR-engine</label>
+              <select id="liveOcrEngine">
+                <option value="ollama">Lokale Ollama Vision (localhost:11434)</option>
+                <option value="browser">Browser TextDetector API (indien aanwezig)</option>
+              </select>
+            </div>
+            <div>
+              <label for="ollamaEndpoint">Lokale Ollama URL</label>
+              <input type="url" id="ollamaEndpoint" value="http://localhost:11434/api/generate">
+            </div>
+            <div>
+              <label for="ollamaModel">Ollama Vision Model</label>
+              <input type="text" id="ollamaModel" value="llama3.2-vision" placeholder="bijv. llama3.2-vision, llava, minicpm-v">
+            </div>
+          </div>
+          <label for="liveOcrOutput">Geëxtraheerde tekst uit livestream</label>
+          <textarea id="liveOcrOutput" style="min-height:130px;" placeholder="Klik op 'Extract Tekst uit Livestream' om het huidige camerabeeld lokaal uit te lezen..."></textarea>
+          <div class="touch-bar" style="margin-top:0.65rem;">
+            <button type="button" class="btn-primary" id="btnLiveOcrToStudio">Lees in Boekeditor &rarr;</button>
+            <button type="button" class="btn-dark" id="btnLiveOcrToConv">Naar Omzetter</button>
+            <button type="button" id="btnLiveOcrClear">Leegmaken</button>
+          </div>
         </div>
 
         <canvas id="snapCanvas" style="display:none;"></canvas>
@@ -1518,7 +1566,7 @@
         category: "Leidse Conventie / XML",
         severity: "Laag",
         status: "Open",
-        lectio: "SECVNDVS SILVANI F",
+        lectio: "SECVNDVS · SILVANI · F(ilius)",
         emendatio: "Secundus Silvani f(ilius)",
         note: "Afkorting F opgelost volgens Leidse conventies met ronde haken.",
         date: new Date().toISOString().slice(0, 10),
@@ -1717,7 +1765,7 @@
     xml = xml.replace(/\[([^\]]+)\]/g, '<supplied reason="lost">$1</supplied>');
     xml = xml.replace(/\(([^)]+)\)/g, "<ex>$1</ex>");
     xml = xml.replace(/\{([^}]+)\}/g, "<surplus>$1</surplus>");
-    xml = xml.replace(/⟦([^⟧]+)⟧/g, "<del rend=\"erasure\">$1</del>");
+    xml = xml.replace(/⟦([^⟧]+)⟧/g, '<del rend="erasure">$1</del>');
     return xml;
   }
 
@@ -1869,18 +1917,231 @@
     reader.readAsDataURL(file);
   });
 
-  document.getElementById("studioTextInput").addEventListener("change", e => {
+  /* =========================================================================
+     ZERO-CDN DOCUMENT & BOEKEN EXTRACTOR (PDF, DOCX, EPUB, ODT, RTF, HTML, TXT)
+     ========================================================================= */
+  async function inflateBytes(bytes, format) {
+    if (typeof DecompressionStream === "undefined") {
+      throw new Error("DecompressionStream wordt niet ondersteund in deze browser.");
+    }
+    const ds = new DecompressionStream(format);
+    const writer = ds.writable.getWriter();
+    writer.write(bytes);
+    writer.close();
+    const chunks = [];
+    const reader = ds.readable.getReader();
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+    }
+    const total = chunks.reduce((acc, c) => acc + c.length, 0);
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) { out.set(c, offset); offset += c.length; }
+    return out;
+  }
+
+  async function readZipEntries(arrayBuffer) {
+    const view = new DataView(arrayBuffer);
+    const bytes = new Uint8Array(arrayBuffer);
+    const entries = {};
+    // Zoek End of Central Directory (0x06054b50)
+    let eocd = -1;
+    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+      if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd === -1) throw new Error("Ongeldig ZIP/DOCX/EPUB/ODT-archief.");
+    const cdOffset = view.getUint32(eocd + 16, true);
+    const totalEntries = view.getUint16(eocd + 10, true);
+    let ptr = cdOffset;
+    const dec = new TextDecoder("utf-8");
+
+    for (let n = 0; n < totalEntries; n++) {
+      if (view.getUint32(ptr, true) !== 0x02014b50) break;
+      const method = view.getUint16(ptr + 10, true);
+      const compSize = view.getUint32(ptr + 20, true);
+      const nameLen = view.getUint16(ptr + 28, true);
+      const extraLen = view.getUint16(ptr + 30, true);
+      const commentLen = view.getUint16(ptr + 32, true);
+      const localOffset = view.getUint32(ptr + 42, true);
+      const name = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+      ptr += 46 + nameLen + extraLen + commentLen;
+
+      if (name.endsWith("/")) continue;
+      const lNameLen = view.getUint16(localOffset + 26, true);
+      const lExtraLen = view.getUint16(localOffset + 28, true);
+      const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+      const compData = bytes.subarray(dataStart, dataStart + compSize);
+
+      if (method === 0) {
+        entries[name] = compData;
+      } else if (method === 8) {
+        try { entries[name] = await inflateBytes(compData, "deflate-raw"); } catch (e) { /* sla over */ }
+      }
+    }
+    return entries;
+  }
+
+  function unescapePdfString(s) {
+    let out = "";
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] === "\\" && i + 1 < s.length) {
+        const nxt = s[++i];
+        if (nxt === "n") out += "\n";
+        else if (nxt === "r") out += "\r";
+        else if (nxt === "t") out += "\t";
+        else if (nxt === "(" || nxt === ")" || nxt === "\\") out += nxt;
+        else if (/[0-7]/.test(nxt)) {
+          let oct = nxt;
+          if (i + 1 < s.length && /[0-7]/.test(s[i + 1])) oct += s[++i];
+          if (i + 1 < s.length && /[0-7]/.test(s[i + 1])) oct += s[++i];
+          out += String.fromCharCode(parseInt(oct, 8));
+        } else {
+          out += nxt;
+        }
+      } else {
+        out += s[i];
+      }
+    }
+    if (out.length >= 2 && out.charCodeAt(0) === 0xFE && out.charCodeAt(1) === 0xFF) {
+      let u16 = "";
+      for (let j = 2; j + 1 < out.length; j += 2) {
+        u16 += String.fromCharCode((out.charCodeAt(j) << 8) | out.charCodeAt(j + 1));
+      }
+      return u16;
+    }
+    return out;
+  }
+
+  function extractPdfTextFromContent(str) {
+    const blocks = str.match(/BT[\s\S]*?ET/g) || [];
+    const lines = [];
+    for (const blk of blocks) {
+      const parts = [];
+      const re = /\(((?:\\.|[^\\()])*)\)\s*Tj|\[([\s\S]*?)\]\s*TJ/g;
+      let m;
+      while ((m = re.exec(blk)) !== null) {
+        if (m[1] !== undefined) {
+          parts.push(unescapePdfString(m[1]));
+        } else if (m[2] !== undefined) {
+          const inner = m[2].match(/\((?:\\.|[^\\()])*\)/g) || [];
+          parts.push(inner.map(x => unescapePdfString(x.slice(1, -1))).join(""));
+        }
+      }
+      if (parts.length) lines.push(parts.join(" ").replace(/\s+/g, " ").trim());
+    }
+    return lines.join("\n");
+  }
+
+  async function extractTextFromPdf(arrayBuffer) {
+    const bytes = new Uint8Array(arrayBuffer);
+    const latin1 = new TextDecoder("latin1").decode(bytes);
+    const extracted = [];
+
+    // Directe ongecomprimeerde tekstblokken
+    const direct = extractPdfTextFromContent(latin1);
+    if (direct.trim()) extracted.push(direct);
+
+    // Gecomprimeerde FlateDecode streams
+    const streamRe = /stream\r?\n/g;
+    let match;
+    while ((match = streamRe.exec(latin1)) !== null) {
+      const start = match.index + match[0].length;
+      const end = latin1.indexOf("endstream", start);
+      if (end === -1) break;
+      const rawStream = bytes.subarray(start, end);
+      // Trim trailing CR/LF
+      let trimEnd = rawStream.length;
+      while (trimEnd > 0 && (rawStream[trimEnd - 1] === 10 || rawStream[trimEnd - 1] === 13)) trimEnd--;
+      const slice = rawStream.subarray(0, trimEnd);
+      try {
+        const inflated = await inflateBytes(slice, "deflate");
+        const contentStr = new TextDecoder("latin1").decode(inflated);
+        const txt = extractPdfTextFromContent(contentStr);
+        if (txt.trim()) extracted.push(txt);
+      } catch (e) { /* geen FlateDecode stream of afbeelding */ }
+    }
+    return extracted.join("\n\n").trim();
+  }
+
+  function stripRtf(rtf) {
+    return rtf
+      .replace(/\{\\\*[^{}]+\}/g, "")
+      .replace(/\\par[d]?\b/g, "\n")
+      .replace(/\\'[0-9a-fA-F]{2}/g, m => String.fromCharCode(parseInt(m.slice(2), 16)))
+      .replace(/\\[a-z]+-?\d* ?/gi, "")
+      .replace(/[{}]/g, "")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
+
+  async function extractTextFromFile(file) {
+    const name = file.name.toLowerCase();
+    const dec = new TextDecoder("utf-8");
+
+    if (name.endsWith(".pdf")) {
+      const buf = await file.arrayBuffer();
+      const txt = await extractTextFromPdf(buf);
+      if (!txt) {
+        throw new Error("Geen tekstlaag gevonden in PDF (mogelijk een gescande afbeelding-PDF). Gebruik de scanner/OCR of laad als foto.");
+      }
+      return txt;
+    }
+
+    if (name.endsWith(".docx")) {
+      const entries = await readZipEntries(await file.arrayBuffer());
+      const docXml = entries["word/document.xml"];
+      if (!docXml) throw new Error("word/document.xml niet gevonden in DOCX.");
+      const xmlDoc = new DOMParser().parseFromString(dec.decode(docXml), "application/xml");
+      const paras = Array.from(xmlDoc.getElementsByTagName("w:p")).map(p => p.textContent.trim()).filter(Boolean);
+      return paras.join("\n\n");
+    }
+
+    if (name.endsWith(".odt")) {
+      const entries = await readZipEntries(await file.arrayBuffer());
+      const contentXml = entries["content.xml"];
+      if (!contentXml) throw new Error("content.xml niet gevonden in ODT.");
+      const xmlDoc = new DOMParser().parseFromString(dec.decode(contentXml), "application/xml");
+      const paras = Array.from(xmlDoc.getElementsByTagName("text:p")).map(p => p.textContent.trim()).filter(Boolean);
+      return paras.join("\n\n");
+    }
+
+    if (name.endsWith(".epub")) {
+      const entries = await readZipEntries(await file.arrayBuffer());
+      const htmlKeys = Object.keys(entries).filter(k => /\.(xhtml|html|htm)$/i.test(k)).sort();
+      const parts = [];
+      for (const k of htmlKeys) {
+        const doc = new DOMParser().parseFromString(dec.decode(entries[k]), "text/html");
+        const txt = (doc.body ? doc.body.textContent : "").replace(/\s+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+        if (txt) parts.push(txt);
+      }
+      return parts.join("\n\n---\n\n");
+    }
+
+    const rawText = await file.text();
+    if (name.endsWith(".rtf")) return stripRtf(rawText);
+    if (name.endsWith(".html") || name.endsWith(".htm")) {
+      const doc = new DOMParser().parseFromString(rawText, "text/html");
+      return (doc.body ? doc.body.textContent : rawText).replace(/\n{3,}/g, "\n\n").trim();
+    }
+    return rawText;
+  }
+
+  document.getElementById("studioTextInput").addEventListener("change", async e => {
     const file = e.target.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      pageTextEl.value = String(ev.target.result || "");
+    try {
+      showToast(`Bezig met extraheren van '${file.name}'...`);
+      const extracted = await extractTextFromFile(file);
+      pageTextEl.value = extracted;
       if (!document.getElementById("bookTitle").value.trim()) {
         document.getElementById("bookTitle").value = file.name.replace(/\.[^.]+$/, "");
       }
-      showToast(`Tekstbestand '${file.name}' ingelezen.`);
-    };
-    reader.readAsText(file, "UTF-8");
+      showToast(`Tekst geëxtraheerd uit '${file.name}' (${extracted.length} tekens).`);
+    } catch (err) {
+      showToast(err.message || "Extractie mislukt.");
+    }
   });
 
   document.getElementById("formSavePage").addEventListener("submit", async e => {
@@ -2282,6 +2543,120 @@
   }
 
   /* =========================================================================
+     LIVESTREAM TEKST-EXTRACTIE (WEBRTC FRAME -> LOKALE OLLAMA / TEXTDETECTOR)
+     ========================================================================= */
+  const liveOcrStatus = document.getElementById("liveOcrStatus");
+  const liveOcrOutput = document.getElementById("liveOcrOutput");
+  let liveOcrTimer = null;
+  let liveOcrBusy = false;
+
+  async function extractTextFromLivestreamFrame() {
+    if (!mediaStream || !videoEl.videoWidth) {
+      showToast("Zet eerst de WebRTC camera aan om tekst uit de livestream te extraheren.");
+      return;
+    }
+    if (liveOcrBusy) return;
+    liveOcrBusy = true;
+    liveOcrStatus.textContent = "OCR: Bezig met uitlezen...";
+
+    try {
+      const canvas = document.getElementById("snapCanvas");
+      canvas.width = videoEl.videoWidth;
+      canvas.height = videoEl.videoHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.save();
+      if (document.getElementById("swRotate180").checked) { ctx.translate(canvas.width, canvas.height); ctx.rotate(Math.PI); }
+      if (document.getElementById("swMirror").checked) { ctx.translate(canvas.width, 0); ctx.scale(-1, 1); }
+      ctx.filter = videoEl.style.filter || "none";
+      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+      ctx.restore();
+
+      const engine = document.getElementById("liveOcrEngine").value;
+      let extracted = "";
+
+      if (engine === "browser") {
+        if (typeof window.TextDetector === "undefined") {
+          throw new Error("Browser TextDetector API niet actief. Kies 'Lokale Ollama Vision'.");
+        }
+        const detector = new window.TextDetector();
+        const results = await detector.detect(canvas);
+        extracted = results.map(r => r.rawValue).join("\n").trim();
+      } else {
+        const endpoint = document.getElementById("ollamaEndpoint").value.trim() || "http://localhost:11434/api/generate";
+        const model = document.getElementById("ollamaModel").value.trim() || "llama3.2-vision";
+        const b64 = canvas.toDataURL("image/jpeg", 0.9).split(",")[1];
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model,
+            prompt: "Transcribeer alle zichtbare tekst op deze afbeelding exact zoals geschreven (inclusief Latijn, Oudgrieks of historische spelling). Geef alleen de getranscribeerde tekst terug zonder uitleg.",
+            images: [b64],
+            stream: false
+          })
+        });
+        if (!res.ok) throw new Error(`Ollama foutstatus: ${res.status}`);
+        const data = await res.json();
+        extracted = String(data.response || "").trim();
+      }
+
+      if (extracted) {
+        liveOcrOutput.value = liveOcrOutput.value ? liveOcrOutput.value + "\n\n" + extracted : extracted;
+        if (document.getElementById("swLiveOcrPush").checked) {
+          pageTextEl.value = pageTextEl.value ? pageTextEl.value + "\n\n" + extracted : extracted;
+        }
+        liveOcrStatus.textContent = `OCR: ${extracted.length} tekens uitgelezen`;
+        showToast("Tekst uit livestream geëxtraheerd.");
+      } else {
+        liveOcrStatus.textContent = "OCR: Geen tekst herkend";
+      }
+    } catch (err) {
+      liveOcrStatus.textContent = "OCR: Fout / Niet bereikbaar";
+      showToast(err.message || "Lokale livestream OCR mislukt (controleer Ollama CORS/poort 11434).");
+    } finally {
+      liveOcrBusy = false;
+    }
+  }
+
+  document.getElementById("btnExtractLiveFrame").addEventListener("click", extractTextFromLivestreamFrame);
+
+  document.getElementById("swLiveOcrAuto").addEventListener("change", e => {
+    if (liveOcrTimer) { clearInterval(liveOcrTimer); liveOcrTimer = null; }
+    if (e.target.checked) {
+      if (!mediaStream) {
+        e.target.checked = false;
+        showToast("Zet eerst de WebRTC camera aan.");
+        return;
+      }
+      extractTextFromLivestreamFrame();
+      liveOcrTimer = setInterval(extractTextFromLivestreamFrame, 5000);
+      showToast("Auto-Extract livestream (elke 5 sec) gestart.");
+    } else {
+      liveOcrStatus.textContent = "OCR: Gestopt (UIT)";
+      showToast("Auto-Extract livestream gestopt.");
+    }
+  });
+
+  document.getElementById("btnLiveOcrToStudio").addEventListener("click", () => {
+    const txt = liveOcrOutput.value.trim();
+    if (!txt) return showToast("Geen geëxtraheerde livestream-tekst beschikbaar.");
+    pageTextEl.value = pageTextEl.value ? pageTextEl.value + "\n\n" + txt : txt;
+    switchTab("sec-studio");
+    showToast("Livestream-tekst ingelezen in Boekeditor.");
+  });
+
+  document.getElementById("btnLiveOcrToConv").addEventListener("click", () => {
+    document.getElementById("convInput").value = liveOcrOutput.value;
+    runConversion();
+    switchTab("sec-converter");
+  });
+
+  document.getElementById("btnLiveOcrClear").addEventListener("click", () => {
+    liveOcrOutput.value = "";
+    liveOcrStatus.textContent = "OCR: Gereed (UIT)";
+  });
+
+  /* =========================================================================
      SECTIE 4: OMZETTER & SCHAKELAARS
      ========================================================================= */
   function runConversion() {
@@ -2512,6 +2887,7 @@
           </div>
           <div class="touch-bar">
             <span class="badge ${b.status === "Opgelost" ? "badge-ok" : b.severity === "Kritiek" ? "badge-err" : "badge-warn"}">${escHtml(b.status)}</span>
+            ${b.emendatio ? `<button type="button" class="btn-compact btn-primary" data-apply-bug="${escHtml(b.id)}">Pas toe in Editor</button>` : ""}
             <button type="button" class="btn-compact btn-ok" data-toggle-bug="${escHtml(b.id)}">${b.status === "Opgelost" ? "Heropen" : "Markeer Opgelost"}</button>
             <button type="button" class="btn-compact" data-del-bug="${escHtml(b.id)}">Verwijder</button>
           </div>
@@ -2524,6 +2900,33 @@
         <div class="mono" style="color:var(--text-muted);">SHA-256: ${escHtml(b.sha256 || "...")}</div>
       </article>
     `).join("");
+
+    list.querySelectorAll("[data-apply-bug]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const b = appState.bugs.find(x => x.id === btn.dataset.applyBug);
+        if (!b || !b.lectio || !b.emendatio) return;
+
+        const currentText = pageTextEl.value;
+        const idx = currentText.indexOf(b.lectio);
+        if (idx === -1) {
+          showToast(`Lectio '${b.lectio}' niet gevonden in de actieve Boekeditor.`);
+          return;
+        }
+
+        pageTextEl.value =
+          currentText.slice(0, idx) +
+          b.emendatio +
+          currentText.slice(idx + b.lectio.length);
+
+        b.status = "Opgelost";
+        saveState();
+        renderBugs();
+        switchTab("sec-studio");
+        pageTextEl.focus();
+        pageTextEl.setSelectionRange(idx, idx + b.emendatio.length);
+        showToast(`Emendatio (${b.id}) toegepast en gemarkeerd als Opgelost.`);
+      });
+    });
 
     list.querySelectorAll("[data-toggle-bug]").forEach(btn => {
       btn.addEventListener("click", () => {
