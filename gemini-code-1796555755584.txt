@@ -1,0 +1,37 @@
+pod-root/
+├── .acl                                 # Root Web Access Control (alleen eigenaar: Control/Read/Write)
+├── profile/
+│   ├── card.ttl                         # WebID-profiel (zonder persoonsgegevens)
+│   └── .acl                             # Publiek leesbaar profiel (foaf:Agent -> Read)
+├── settings/
+│   ├── publicTypeIndex.ttl              # W3C Type Index voor gepseudonimiseerde publieke containers
+│   └── privateTypeIndex.ttl             # W3C Type Index voor afgeschermde bron- en sleutelkluis
+├── milieu/
+│   ├── .acl
+│   ├── schema.ttl                       # W3C SOSA/SSN + DCAT-AP milieu-ontologie
+│   └── observaties.ttl                  # Metingen (water, stikstof, Natura 2000, emissies)
+├── vis/
+│   ├── .acl
+│   ├── schema.ttl                       # Visserij, vaartuigen, percelen, tonnage/BRT
+│   └── dossiers.ttl                     # Gekoppelde vangst-, perceel- en vaartuigrecords
+├── bodem/
+│   ├── .acl
+│   ├── schema.ttl                       # Kadaster KLIC (IMKL), BRO, GeoSPARQL (WKT)
+│   └── klic-meldingen.ttl               # Graafmeldingen, kabels/leidingen, bodemkwaliteit
+├── rechtspraak/
+│   ├── .acl
+│   ├── schema.ttl                       # ELI / ECLI, zaaknummers, instanties, rechtsgebieden
+│   └── uitspraken.ttl                   # Gepseudonimiseerde uitspraken & zaaknummers
+├── nieuws/
+│   ├── .acl
+│   ├── schema.ttl                       # schema:NewsArticle + PROV-O + SHA-256 hash
+│   └── berichten.ttl                    # Gearchiveerde nieuwsberichten gekoppeld aan zaaknummers
+├── beleid/
+│   └── pseudonimisering/
+│       ├── .acl
+│       ├── richtlijn.ttl                # Anonimiseringsrichtlijn Rechtspraak + AVG (W3C DPV + ODRL)
+│       └── validatie.shacl.ttl          # SHACL-regels die publicatie van PII blokkeren
+└── private/
+    └── pseudonym-vault/
+        ├── .acl                         # Strikt afgeschermd (geen publieke toegang)
+        └── mapping.ttl                  # Lokale koppeltabel (alleen voor eigenaar)
