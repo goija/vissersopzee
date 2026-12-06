@@ -3,13 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Padmos Beheergroep — Domeinen &amp; Documenten Beheerinterface (W3C Solid POD)</title>
+  <title>Padmos Beheergroep — Tekst- &amp; Bestandslezer Studio</title>
   <style>
-    /* =========================================================================
-       PADMOS BEHEERGROEP — ARCHIEF & BEHEERINTERFACE (ZERO-CDN, 100% LOKAAL)
-       Palet: Helder wit (#FFFFFF / #FAFAFA), Zeeuws meekrab-rood (#A31C1C),
-              Antraciet typografie (#1A1D21), Basislettertype 18px/19px
-       ========================================================================= */
     :root {
       --bg-page: #FAFAFA;
       --bg-card: #FFFFFF;
@@ -23,17 +18,11 @@
       --border-strong: #9CA3AF;
       --ok: #166534;
       --ok-bg: #DCFCE7;
-      --warn: #92400E;
-      --warn-bg: #FEF3C7;
-      --info: #1E40AF;
-      --info-bg: #DBEAFE;
-      --err: #991B1B;
-      --err-bg: #FEE2E2;
       --radius: 10px;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
       --base-font: 18px;
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
@@ -48,116 +37,36 @@
 
     body {
       margin: 0;
-      padding: 0;
-      overflow-x: hidden;
+      padding: 1.25rem;
+      max-width: 1480px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    /* HEADER */
     header {
       background: var(--bg-card);
       border-bottom: 3px solid var(--meekrab);
-      padding: 0.9rem 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: var(--shadow);
+      gap: 1rem;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-    }
+    h1 { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
+    p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
 
-    .brand-mark {
-      width: 46px;
-      height: 46px;
-      border-radius: var(--radius);
-      background: var(--meekrab);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
     }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text-main);
-    }
-
-    .brand p {
-      margin: 0;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    /* NAVIGATIE TABBLADEN */
-    nav.main-nav {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      padding: 0.6rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .nav-btn {
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 0.55rem 0.95rem;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--bg-page);
-      color: var(--text-main);
-      cursor: pointer;
-      min-height: 44px;
-      transition: all 0.15s ease;
-    }
-
-    .nav-btn:hover {
-      border-color: var(--meekrab);
-      color: var(--meekrab);
-    }
-
-    .nav-btn.active {
-      background: var(--meekrab);
-      border-color: var(--meekrab);
-      color: #FFFFFF;
-    }
-
-    /* CONTAINER & SECTIES */
-    main {
-      max-width: 1480px;
-      margin: 0 auto;
-      padding: 1.25rem;
-    }
-
-    .tab-section {
-      display: none;
-    }
-
-    .tab-section.active {
-      display: block;
+    @media (min-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
     }
 
     .card {
@@ -174,23 +83,13 @@
       background: var(--bg-subtle);
       border-bottom: 1px solid var(--border);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
     }
 
-    .card-header h2 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
+    .card-header h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    .card-body { padding: 1.1rem; }
 
-    .card-body {
-      padding: 1.1rem;
-    }
-
-    /* KNOPPEN & FORMULIERELEMENTEN */
     button, .btn {
       font-family: inherit;
       font-size: 0.86rem;
@@ -209,241 +108,45 @@
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    button:hover {
-      background: var(--bg-subtle);
-      border-color: var(--text-main);
-    }
+    button:hover { background: var(--bg-subtle); border-color: var(--text-main); }
+    .btn-primary { background: var(--meekrab); border-color: var(--meekrab); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--meekrab-dark); border-color: var(--meekrab-dark); }
+    .btn-ok { background: var(--ok); border-color: var(--ok); color: #FFFFFF; }
+    .btn-ok:hover { background: #14532D; }
 
-    .btn-primary {
-      background: var(--meekrab);
-      border-color: var(--meekrab);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover {
-      background: var(--meekrab-dark);
-      border-color: var(--meekrab-dark);
-    }
-
-    .btn-ok {
-      background: var(--ok);
-      border-color: var(--ok);
-      color: #FFFFFF;
-    }
-
-    .btn-ok:hover {
-      background: #14532D;
-    }
-
-    .btn-dark {
-      background: #1A1D21;
-      border-color: #1A1D21;
-      color: #FFFFFF;
-    }
-
-    .btn-dark:hover {
-      background: #374151;
-    }
-
-    .btn-sm {
-      font-size: 0.78rem;
-      padding: 0.35rem 0.65rem;
-      min-height: 36px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-      color: var(--text-main);
-    }
-
-    input[type="text"],
-    input[type="url"],
-    input[type="password"],
-    input[type="search"],
-    input[type="file"],
-    select,
-    textarea {
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.25rem; }
+    input[type="file"], textarea {
       width: 100%;
       font-family: inherit;
       font-size: 0.9rem;
-      padding: 0.55rem 0.75rem;
+      padding: 0.65rem;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       background: #FFFFFF;
       color: var(--text-main);
     }
+    textarea { min-height: 180px; resize: vertical; font-family: var(--font-mono); font-size: 0.82rem; }
 
-    textarea {
-      min-height: 115px;
-      resize: vertical;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--meekrab);
-      outline-offset: 1px;
-      border-color: var(--meekrab);
-    }
-
-    /* BADGES */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-    }
-
-    .badge-ok { background: var(--ok-bg); border-color: #86EFAC; color: var(--ok); }
-    .badge-warn { background: var(--warn-bg); border-color: #FCD34D; color: var(--warn); }
-    .badge-info { background: var(--info-bg); border-color: #93C5FD; color: var(--info); }
-    .badge-meekrab { background: var(--meekrab-soft); border-color: var(--meekrab); color: var(--meekrab); }
-
-    /* GRIDS */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    @media (min-width: 900px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.8rem;
-    }
-
-    @media (min-width: 720px) {
-      .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
-      .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-    }
-
-    /* DOMEIN TEGELS */
-    .domain-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1rem;
-    }
-
-    .domain-card {
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--meekrab);
-      border-radius: var(--radius);
-      padding: 1rem;
-      background: #FFFFFF;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
-      box-shadow: var(--shadow);
-    }
-
-    .domain-card h3 {
-      margin: 0 0 0.25rem 0;
-      font-size: 1rem;
-    }
-
-    .domain-path {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--meekrab);
-      background: var(--meekrab-soft);
-      padding: 0.15rem 0.45rem;
-      border-radius: 6px;
-      display: inline-block;
-    }
-
-    .domain-meta {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin: 0.35rem 0 0 0;
-    }
-
-    .domain-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding-top: 0.6rem;
-      border-top: 1px solid var(--border);
-    }
-
-    /* TABELLEN */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 0.65rem 0.75rem;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    th {
-      background: var(--bg-subtle);
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      word-break: break-all;
-    }
-
-    /* DOCUMENTEN LIJST */
-    .doc-item {
+    .fragment-box {
       border: 1px solid var(--border);
       border-left: 4px solid var(--meekrab);
       border-radius: var(--radius);
-      padding: 0.9rem;
-      margin-bottom: 0.8rem;
       background: #FFFFFF;
-    }
-
-    .doc-head {
+      padding: 0.85rem;
+      margin-bottom: 0.75rem;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
+      flex-direction: column;
       gap: 0.5rem;
-      margin-bottom: 0.4rem;
     }
 
-    .doc-title {
-      font-weight: 700;
-      font-size: 0.98rem;
+    .fragment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
-    .doc-content {
-      font-size: 0.88rem;
-      white-space: pre-wrap;
-      margin: 0.5rem 0;
-      padding: 0.65rem;
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    /* CODE & STATUS BALK */
     .hash-bar {
       background: #1A1D21;
       color: #FDE68A;
@@ -452,25 +155,9 @@
       padding: 0.65rem 0.85rem;
       border-radius: var(--radius);
       word-break: break-all;
-      margin: 0.75rem 0;
+      margin-top: 0.75rem;
     }
 
-    .bug-list {
-      list-style: none;
-      padding: 0;
-      margin: 0.65rem 0 0 0;
-      font-size: 0.84rem;
-    }
-
-    .bug-list li {
-      padding: 0.4rem 0.6rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    /* TOAST & INLINE BEVESTIGING */
     #toastBox {
       position: fixed;
       bottom: 1rem;
@@ -479,9 +166,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
-      max-width: 92vw;
     }
-
     .toast {
       background: #1A1D21;
       color: #FFFFFF;
@@ -489,302 +174,78 @@
       padding: 0.75rem 1rem;
       border-radius: var(--radius);
       font-size: 0.85rem;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
-    }
-
-    .inline-confirm {
-      display: none;
-      padding: 0.75rem;
-      background: var(--err-bg);
-      border: 1px solid #FCA5A5;
-      border-radius: var(--radius);
-      margin-top: 0.75rem;
-      font-size: 0.86rem;
-      color: var(--err);
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .inline-confirm.visible {
-      display: flex;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.22);
     }
   </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <header>
-  <div class="brand">
-    <div class="brand-mark" aria-hidden="true">PB</div>
-    <div>
-      <h1>Padmos Beheergroep — Domeinen &amp; Documenten Beheerinterface</h1>
-      <p>W3C Solid POD &bull; Zero-Cloud Lokaal &bull; SHA-256 &amp; AES-256-GCM Integriteit</p>
-    </div>
+  <div>
+    <h1>Padmos Beheergroep — Tekst- &amp; Bestandslezer Studio</h1>
+    <p>Lees lokale bestanden in (.txt, .md, .ttl), bewerk losse fragmenten en combineer ze met SHA-256 integriteit.</p>
   </div>
-  <div class="header-actions">
-    <span class="badge badge-ok">100% Lokaal / Zero-Cloud</span>
-    <div style="display:flex; gap:0.25rem;" aria-label="Lettergrootte">
-      <button type="button" class="btn-sm" id="fontDec">A-</button>
-      <button type="button" class="btn-sm" id="fontReset">18px</button>
-      <button type="button" class="btn-sm" id="fontInc">A+</button>
-    </div>
+  <div>
+    <button type="button" class="btn-primary" id="btnExportCombined">Exporteer Gecombineerde Bundel</button>
   </div>
 </header>
 
-<!-- HOOFDNAVIGATIE -->
-<nav class="main-nav" role="tablist" aria-label="Hoofdsecties">
-  <button type="button" class="nav-btn active" data-section="sec-domeinen" role="tab">1. Domeinenbeheer</button>
-  <button type="button" class="nav-btn" data-section="sec-documenten" role="tab">2. Documenten &amp; Dossiers</button>
-  <button type="button" class="nav-btn" data-section="sec-solid" role="tab">3. Solid Connector &amp; Hash/Crypto</button>
-  <button type="button" class="nav-btn" data-section="sec-export" role="tab">4. Export &amp; Integriteit</button>
-</nav>
-
-<main>
-  <!-- =====================================================================
-       SECTIE 1: DOMEINENBEHEER (PADMOS BEHEERGROEP)
-       ===================================================================== -->
-  <section id="sec-domeinen" class="tab-section active">
+<div class="grid-2">
+  <!-- LINKER KOLOM: BESTANDSLEZER & RUWE TEKST -->
+  <div>
     <div class="card">
       <div class="card-header">
-        <h2>Domeinen binnen Padmos Beheergroep</h2>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-          <input type="search" id="domainSearch" placeholder="Filter domeinen..." style="width:220px;">
-          <select id="domainStatusFilter" style="width:190px;">
-            <option value="ALLE">Alle statussen</option>
-            <option value="Concept">Concept</option>
-            <option value="Gepseudonimiseerd">Gepseudonimiseerd</option>
-            <option value="Actief">Actief</option>
-          </select>
-        </div>
+        <h2>1. Bestand Inlezen</h2>
       </div>
       <div class="card-body">
-        <div class="domain-grid" id="domainGrid"></div>
+        <label for="fileInput">Selecteer lokaal bestand (.txt, .md, .ttl, .json, .csv)</label>
+        <input type="file" id="fileInput" accept=".txt,.md,.ttl,.json,.csv" style="margin-bottom:1rem;">
+        
+        <label for="rawTextArea">Of plak/bewerk ruwe tekst hier:</label>
+        <textarea id="rawTextArea" placeholder="Plak hier uw documenttekst..."></textarea>
+        
+        <div style="display:flex; gap:0.5rem; margin-top:0.75rem;">
+          <button type="button" class="btn-primary" id="btnSplitFragments">Splits in Bewerkbare Vakken</button>
+          <button type="button" id="btnClearAll">Alles Wissen</button>
+        </div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-header">
-        <h2>Nieuw Domein Toevoegen</h2>
+        <h2>Metadata &amp; SHA-256 Integriteit</h2>
       </div>
       <div class="card-body">
-        <form id="formAddDomain" class="form-grid cols-3">
-          <div>
-            <label for="newDomName">Domeinnaam</label>
-            <input type="text" id="newDomName" placeholder="bijv. Haven &amp; Ligplaatsen" required>
-          </div>
-          <div>
-            <label for="newDomPath">POD Pad</label>
-            <input type="text" id="newDomPath" placeholder="bijv. /haven/" required>
-          </div>
-          <div>
-            <label for="newDomStatus">POD Status</label>
-            <select id="newDomStatus">
-              <option value="Concept">Concept</option>
-              <option value="Gepseudonimiseerd">Gepseudonimiseerd</option>
-              <option value="Actief">Actief</option>
-            </select>
-          </div>
-          <div style="grid-column: 1 / -1;">
-            <label for="newDomDesc">Korte omschrijving / Beheerpartner</label>
-            <input type="text" id="newDomDesc" placeholder="bijv. Padmos Werf / Kade-infrastructuur" required>
-          </div>
-          <div style="grid-column: 1 / -1;">
-            <button type="submit" class="btn-primary">Domein Toevoegen</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTIE 2: DOCUMENTEN & DOSSIERS
-       ===================================================================== -->
-  <section id="sec-documenten" class="tab-section">
-    <div class="card">
-      <div class="card-header">
-        <h2>Nieuw Document / Dossier Registreren</h2>
-        <span class="badge badge-meekrab">Automatische SHA-256 &amp; Zwart-lakken</span>
-      </div>
-      <div class="card-body">
-        <form id="formAddDoc" class="form-grid cols-2">
-          <div>
-            <label for="docTitle">Titel</label>
-            <input type="text" id="docTitle" placeholder="bijv. Inspectierapport Vaartuig [VAARTUIG_C]" required>
-          </div>
-          <div>
-            <label for="docDomain">Domein</label>
-            <select id="docDomain" required></select>
-          </div>
-          <div>
-            <label for="docCase">Zaaknummer / Kenmerk</label>
-            <input type="text" id="docCase" placeholder="bijv. 2026-PAD-014 of ECLI:NL:...">
-          </div>
-          <div>
-            <label for="docKlic">KLIC / IMKL Referentie</label>
-            <input type="text" id="docKlic" placeholder="bijv. KLIC-26G004512 / hoogspanning">
-          </div>
-          <div>
-            <label for="docSource">Bron / URL</label>
-            <input type="url" id="docSource" placeholder="https://klicviewer.nl/klic-viewer/">
-          </div>
-          <div>
-            <label for="docFileInput">Lokaal bestand inlezen (.txt, .md, .ttl, .json, .csv)</label>
-            <input type="file" id="docFileInput" accept=".txt,.md,.ttl,.json,.csv">
-          </div>
-          <div style="grid-column: 1 / -1;">
-            <label for="docSensitiveTerms">Extra gevoelige termen om zwart te lakken (kommagescheiden)</label>
-            <input type="text" id="docSensitiveTerms" placeholder="bijv. naam, adres, kenmerk">
-          </div>
-          <div style="grid-column: 1 / -1;">
-            <label for="docContent">Inhoud / Samenvatting</label>
-            <textarea id="docContent" placeholder="Typ of lees een lokaal bestand in. Gebruik 'Zwart lakken (Pseudonimiseer)' vóór opslag..." required></textarea>
-          </div>
-          <div style="grid-column: 1 / -1; display:flex; flex-wrap:wrap; gap:0.6rem;">
-            <button type="button" class="btn-dark" id="btnRedactDoc">Zwart lakken (Pseudonimiseer)</button>
-            <button type="submit" class="btn-primary">Bereken SHA-256 &amp; Opslaan</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h2>Documentenregister (<span id="docCount">0</span>)</h2>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <input type="search" id="docSearch" placeholder="Zoek op titel, zaaknummer, hash..." style="width:240px;">
-          <select id="docDomainFilter" style="width:240px;"></select>
-        </div>
-      </div>
-      <div class="card-body" id="docList"></div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTIE 3: SOLID CONNECTOR & HASH/CRYPTO (GOIJA-IT POD UI)
-       ===================================================================== -->
-  <section id="sec-solid" class="tab-section">
-    <div class="grid-2">
-      <!-- LINKERKOLOM: SOLID CONNECTOR & BUGTRACKER -->
-      <div class="card">
-        <div class="card-header">
-          <h2>GOIJA-IT Infrastructure Architect — Solid Connector</h2>
-        </div>
-        <div class="card-body">
-          <div class="form-grid">
-            <div>
-              <label for="podUri">POD Container URI (POD ID)</label>
-              <input type="url" id="podUri" value="https://pod.dezeekrant.nl/public/westerschelde-pipe/">
-            </div>
-            <div>
-              <label for="webId">Architect WebID</label>
-              <input type="url" id="webId" value="https://pod.dezeekrant.nl/profile/card#me">
-            </div>
-            <div>
-              <label for="podToken">Optionele DPoP / Bearer Access Token</label>
-              <input type="password" id="podToken" placeholder="Leeg laten bij lokale of openbare POD...">
-            </div>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
-              <button type="button" class="btn-dark" id="btnSolidGet">1. Laad Solid Data (GET)</button>
-              <button type="button" class="btn-ok" id="btnSolidPut">2. Sync naar POD (PUT)</button>
-              <button type="button" id="btnSolidHead">Controleer POD (HEAD)</button>
-              <button type="button" id="btnGenAcl">Genereer .acl (WAC)</button>
-            </div>
-            <button type="button" class="btn-primary" id="btnGenTtlBundle">Genereer RDF/Turtle Bundel</button>
-          </div>
-
-          <hr style="border:0; border-top:1px solid var(--border); margin:1.1rem 0;">
-
-          <h3 style="margin:0 0 0.5rem 0; font-size:0.95rem;">ICT Bugtracker</h3>
-          <div style="display:flex; gap:0.5rem;">
-            <input type="text" id="bugInput" placeholder="Bijv. Solid POD CORS / 401...">
-            <button type="button" class="btn-dark" id="btnLogBug">Log</button>
-          </div>
-          <ul class="bug-list" id="bugList"></ul>
-        </div>
-      </div>
-
-      <!-- RECHTERKOLOM: POD UI RESOURCES, AES-256-GCM & PAYLOAD -->
-      <div class="card">
-        <div class="card-header">
-          <h2>POD UI — Resources &amp; SHA-256 Integriteit</h2>
-        </div>
-        <div class="card-body">
-          <div class="table-wrap" style="margin-bottom:1rem;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Resource</th>
-                  <th>Grootte</th>
-                  <th>SHA-256</th>
-                </tr>
-              </thead>
-              <tbody id="podResourceTable">
-                <tr>
-                  <td colspan="3" style="text-align:center; color:var(--text-muted);">
-                    Klik op '1. Laad Solid Data (GET)' of 'Genereer RDF/Turtle Bundel'.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3 style="margin:0 0 0.45rem 0; font-size:0.95rem;">AES-256-GCM Sleutel / Wachtwoord</h3>
-          <input type="password" id="aesPassword" placeholder="Wachtwoord voor AES-256-GCM encryptie (PBKDF2)...">
-          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:0.5rem; margin-top:0.55rem;">
-            <button type="button" class="btn-dark" id="btnCalcBundleSha">SHA-256</button>
-            <button type="button" class="btn-primary" id="btnAesEncrypt">Versleutel</button>
-            <button type="button" class="btn-ok" id="btnAesDecrypt">Ontsleutel</button>
-          </div>
-
-          <div class="hash-bar" id="bundleShaBar">BUNDLE SHA-256: Nog niet berekend</div>
-
-          <label for="solidPayload">IT Web UI — Solid Connector Payload</label>
-          <textarea id="solidPayload" class="mono" style="min-height:210px;" placeholder="Hier verschijnt de gegenereerde .ttl, .acl of AES-256-GCM versleutelde payload..."></textarea>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SECTIE 4: EXPORT & INTEGRITEIT
-       ===================================================================== -->
-  <section id="sec-export" class="tab-section">
-    <div class="card">
-      <div class="card-header">
-        <h2>Eén-klik W3C &amp; Archief Exports</h2>
-      </div>
-      <div class="card-body">
-        <p style="margin-top:0; color:var(--text-muted); font-size:0.9rem;">
-          Alle bestanden worden direct in uw browser samengesteld en met echte Web Crypto SHA-256 hashes geverifieerd. Er verlaat geen data uw apparaat.
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.5rem;">
+          Elke bewerking genereert direct een cryptografische SHA-256 hash van het gecombineerde resultaat.
         </p>
-        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
-          <button type="button" class="btn-primary" id="dlTtl">Download padmos-beheergroep.ttl</button>
-          <button type="button" class="btn-dark" id="dlAcl">Download .acl (WAC)</button>
-          <button type="button" id="dlJson">Download beheergroep-documenten.json</button>
-          <button type="button" class="btn-ok" id="dlSha">Download SHA256SUMS.txt</button>
-        </div>
-
-        <hr style="border:0; border-top:1px solid var(--border); margin:1.25rem 0;">
-
-        <h3 style="margin:0 0 0.4rem 0; font-size:0.98rem;">Lokale Browseropslag (localStorage)</h3>
-        <p style="margin:0 0 0.75rem 0; font-size:0.85rem; color:var(--text-muted);">
-          Uw domeinen, documenten en bugtracker-logs worden automatisch lokaal bewaard in deze browser.
-        </p>
-        <button type="button" id="btnRequestClear">Wis lokale opslag</button>
-
-        <div class="inline-confirm" id="clearConfirmBox">
-          <span>Weet u zeker dat u alle lokale wijzigingen wilt wissen en terug wilt naar de standaard gepseudonimiseerde voorbeelddossiers?</span>
-          <div style="display:flex; gap:0.5rem;">
-            <button type="button" class="btn-primary btn-sm" id="btnConfirmClear">Ja, wis lokale opslag</button>
-            <button type="button" class="btn-sm" id="btnCancelClear">Annuleren</button>
-          </div>
-        </div>
+        <div class="hash-bar" id="globalHashBar">SHA-256: Nog niet berekend</div>
       </div>
     </div>
-  </section>
-</main>
+  </div>
+
+  <!-- RECHTER KOLOM: FRAGMENTEN WORKBENCH & COMBINATIE -->
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <h2>2. Fragmenten Workbench (<span id="fragmentCount">0</span>)</h2>
+        <button type="button" class="btn-sm btn-ok" id="btnAddFragment">+ Nieuw Vrij Vak</button>
+      </div>
+      <div class="card-body" id="fragmentContainer" style="max-height: 480px; overflow-y: auto;">
+        <p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Nog geen fragmenten ingeladen. Upload een bestand of klik op 'Splits in Bewerkbare Vakken'.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>3. Gecombineerde Uitvoer</h2>
+      </div>
+      <div class="card-body">
+        <textarea id="combinedOutput" readonly placeholder="Hier verschijnt de samengevoegde tekst van alle vakken..."></textarea>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div id="toastBox" aria-live="polite"></div>
 
@@ -792,156 +253,15 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "padmos_beheergroep_w3c_v1";
+  let fragments = [];
 
-  /* =========================================================================
-     1. STANDAARD DATA (VOLLEDIG GEPSEUDONIMISEERD)
-     ========================================================================= */
-  const DEFAULT_DATA = {
-    domains: [
-      {
-        id: "dom-vis",
-        naam: "Maritiem & Werf (Padmos / Vis & Vaartuigen)",
-        pad: "/vis/",
-        status: "Actief",
-        omschrijving: "Scheepsbouw, vaartuigregistraties (tonnage/GT) en schelpdierpercelen binnen Padmos Beheergroep."
-      },
-      {
-        id: "dom-bodem",
-        naam: "Bodem & KLIC (Westerschelde-pipe / IMKL)",
-        pad: "/bodem/",
-        status: "Actief",
-        omschrijving: "Kadaster KLIC graafmeldingen, IMKL-kabeltracés en BRO-bodemprofielen rond de Westerschelde."
-      },
-      {
-        id: "dom-milieu",
-        naam: "Milieu & Telemetrie (ICT Groep / RWS Waterinfo)",
-        pad: "/milieu/",
-        status: "Gepseudonimiseerd",
-        omschrijving: "W3C SOSA/SSN waterkwaliteit, stikstofmetingen en RDF-synchronisatie met RWS Waterinfo."
-      },
-      {
-        id: "dom-rechtspraak",
-        naam: "Rechtspraak & Zaaknummers (ECLI / Uitspraken)",
-        pad: "/rechtspraak/",
-        status: "Gepseudonimiseerd",
-        omschrijving: "ELI/ECLI rechterlijke uitspraken en zaaknummers conform de Anonimiseringsrichtlijn Rechtspraak."
-      },
-      {
-        id: "dom-nieuws",
-        naam: "Nieuws & Publicaties",
-        pad: "/nieuws/",
-        status: "Actief",
-        omschrijving: "Gearchiveerde nieuwsberichten en perspublicaties voorzien van SHA-256 integriteitshash."
-      },
-      {
-        id: "dom-crypto",
-        naam: "Crypto & Integriteit (CWI / SHA-256 & AES-256-GCM)",
-        pad: "/beleid/crypto/",
-        status: "Actief",
-        omschrijving: "Cryptografische standaarden, SHA-256 manifesten, AES-256-GCM en PQC-richtlijnen (CWI-referentie)."
-      }
-    ],
-    documents: [
-      {
-        id: "DOC-PAD-001",
-        titel: "Vaartuig- & Werfspecificatie [VAARTUIG_A] (Padmos)",
-        domainId: "dom-vis",
-        zaaknummer: "PAD-VIS-2026-01",
-        klicRef: "NVT",
-        bron: "https://pod.dezeekrant.nl/public/westerschelde-pipe/",
-        inhoud: "Gepseudonimiseerd technisch dossier voor kustvisserijvaartuig [VAARTUIG_A] (42 GT). Eigenaar geregistreerd onder [BETROKKENE_A] te [GEPSEUDONIMISEERD].",
-        datum: "2026-11-18",
-        sha256: ""
-      },
-      {
-        id: "DOC-KLIC-002",
-        titel: "Westerschelde-pipe Kabeltracé & KLIC-melding",
-        domainId: "dom-bodem",
-        zaaknummer: "WS-PIPE-2026-04",
-        klicRef: "KLIC-26G001982 / hoogspanning",
-        bron: "https://klicviewer.nl/klic-viewer/",
-        inhoud: "IMKL liggingsgegevens voor hoogspannings- en datatransportleidingen langs de Westerschelde-oever. Gecontroleerd op overlap met schelpdierpercelen.",
-        datum: "2026-11-24",
-        sha256: ""
-      },
-      {
-        id: "DOC-ICT-003",
-        titel: "ICT Groep — RWS Waterinfo Telemetrie & RDF Sync",
-        domainId: "dom-milieu",
-        zaaknummer: "ICT-RWS-2026-09",
-        klicRef: "BRO-BHR-00412",
-        bron: "https://pod.dezeekrant.nl/public/westerschelde-pipe/",
-        inhoud: "Koppelvlakbeschrijving voor automatische synchronisatie van waterstanden, zoutgehalte en stikstofobservaties (W3C SOSA/SSN) naar de lokale Solid POD.",
-        datum: "2026-12-01",
-        sha256: ""
-      },
-      {
-        id: "DOC-CWI-004",
-        titel: "CWI Cryptografisch Integriteitsprofiel (SHA-256 & AES-256-GCM)",
-        domainId: "dom-crypto",
-        zaaknummer: "CWI-SEC-2026-02",
-        klicRef: "NVT",
-        bron: "https://pod.dezeekrant.nl/public/westerschelde-pipe/",
-        inhoud: "Richtlijn voor lokale Web Crypto API hashing (SHA-256), sleutelafleiding (PBKDF2-HMAC-SHA256, 100.000 iteraties) en geauthenticeerde encryptie (AES-256-GCM).",
-        datum: "2026-12-05",
-        sha256: ""
-      }
-    ],
-    bugs: [
-      { id: "#ICT-01", text: "RWS Waterinfo & Uitgeverijen RDF sync", time: "2026-12-06" }
-    ]
-  };
-
-  let appState = loadState();
-  let currentFontSize = 18;
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.domains) && Array.isArray(parsed.documents)) {
-          return parsed;
-        }
-      }
-    } catch (e) { /* fallback naar standaard */ }
-    return JSON.parse(JSON.stringify(DEFAULT_DATA));
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-    } catch (e) {
-      showToast("Waarschuwing: lokale opslag is niet beschikbaar.");
-    }
-  }
-
-  /* =========================================================================
-     2. HULPFUNCTIES: TOAST, ESCAPE, WEB CRYPTO (SHA-256 & AES-256-GCM)
-     ========================================================================= */
   function showToast(msg) {
     const box = document.getElementById("toastBox");
     const el = document.createElement("div");
     el.className = "toast";
     el.textContent = msg;
     box.appendChild(el);
-    setTimeout(() => el.remove(), 3800);
-  }
-
-  function escHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function escTtl(str) {
-    return String(str || "")
-      .replace(/\\/g, "\\\\")
-      .replace(/"/g, '\\"')
-      .replace(/\r?\n/g, " ");
+    setTimeout(() => el.remove(), 3500);
   }
 
   async function sha256Hex(text) {
@@ -952,633 +272,148 @@
       .join("");
   }
 
-  function bytesToBase64(bytes) {
-    let bin = "";
-    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin);
-  }
-
-  function base64ToBytes(b64) {
-    const bin = atob(b64);
-    const out = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-
-  async function deriveAesKey(password, salt) {
-    const enc = new TextEncoder();
-    const keyMaterial = await crypto.subtle.importKey(
-      "raw",
-      enc.encode(password),
-      { name: "PBKDF2" },
-      false,
-      ["deriveKey"]
-    );
-    return crypto.subtle.deriveKey(
-      { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
-      keyMaterial,
-      { name: "AES-GCM", length: 256 },
-      false,
-      ["encrypt", "decrypt"]
-    );
-  }
-
-  async function encryptAesGcm(plaintext, password) {
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const key = await deriveAesKey(password, salt);
-    const cipherBuf = await crypto.subtle.encrypt(
-      { name: "AES-GCM", iv },
-      key,
-      new TextEncoder().encode(plaintext)
-    );
-    return JSON.stringify({
-      alg: "AES-256-GCM",
-      kdf: "PBKDF2-SHA256-100000",
-      salt: bytesToBase64(salt),
-      iv: bytesToBase64(iv),
-      ciphertext: bytesToBase64(new Uint8Array(cipherBuf))
-    }, null, 2);
-  }
-
-  async function decryptAesGcm(jsonPayload, password) {
-    const obj = JSON.parse(jsonPayload);
-    if (!obj.salt || !obj.iv || !obj.ciphertext) {
-      throw new Error("Ongeldig AES-256-GCM formaat.");
-    }
-    const key = await deriveAesKey(password, base64ToBytes(obj.salt));
-    const plainBuf = await crypto.subtle.decrypt(
-      { name: "AES-GCM", iv: base64ToBytes(obj.iv) },
-      key,
-      base64ToBytes(obj.ciphertext)
-    );
-    return new TextDecoder().decode(plainBuf);
-  }
-
-  /* =========================================================================
-     3. NAVIGATIE & LETTERGROOTTE
-     ========================================================================= */
-  function switchTab(sectionId) {
-    document.querySelectorAll(".nav-btn").forEach(b => {
-      b.classList.toggle("active", b.dataset.section === sectionId);
-    });
-    document.querySelectorAll(".tab-section").forEach(s => {
-      s.classList.toggle("active", s.id === sectionId);
-    });
-  }
-
-  document.querySelectorAll(".nav-btn").forEach(btn => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.section));
-  });
-
-  function applyFont() {
-    document.documentElement.style.setProperty("--base-font", currentFontSize + "px");
-    document.getElementById("fontReset").textContent = currentFontSize + "px";
-  }
-  document.getElementById("fontDec").addEventListener("click", () => {
-    currentFontSize = Math.max(15, currentFontSize - 1);
-    applyFont();
-  });
-  document.getElementById("fontReset").addEventListener("click", () => {
-    currentFontSize = 18;
-    applyFont();
-  });
-  document.getElementById("fontInc").addEventListener("click", () => {
-    currentFontSize = Math.min(23, currentFontSize + 1);
-    applyFont();
-  });
-
-  /* =========================================================================
-     4. SECTIE 1: DOMEINENBEHEER
-     ========================================================================= */
-  const STATUS_ORDER = ["Concept", "Gepseudonimiseerd", "Actief"];
-
-  function statusBadgeClass(status) {
-    if (status === "Actief") return "badge-ok";
-    if (status === "Gepseudonimiseerd") return "badge-info";
-    return "badge-warn";
-  }
-
-  function renderDomains() {
-    const q = document.getElementById("domainSearch").value.trim().toLowerCase();
-    const stFilter = document.getElementById("domainStatusFilter").value;
-    const grid = document.getElementById("domainGrid");
-
-    const filtered = appState.domains.filter(d => {
-      const matchText = !q || d.naam.toLowerCase().includes(q) || d.pad.toLowerCase().includes(q) || d.omschrijving.toLowerCase().includes(q);
-      const matchStatus = stFilter === "ALLE" || d.status === stFilter;
-      return matchText && matchStatus;
-    });
-
-    if (filtered.length === 0) {
-      grid.innerHTML = `<p style="color:var(--text-muted);">Geen domeinen gevonden voor dit filter.</p>`;
-      return;
-    }
-
-    grid.innerHTML = filtered.map(d => {
-      const count = appState.documents.filter(doc => doc.domainId === d.id).length;
-      return `
-        <article class="domain-card">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.35rem;">
-              <span class="domain-path">${escHtml(d.pad)}</span>
-              <span class="badge ${statusBadgeClass(d.status)}">${escHtml(d.status)}</span>
-            </div>
-            <h3>${escHtml(d.naam)}</h3>
-            <p class="domain-meta">${escHtml(d.omschrijving)}</p>
-          </div>
-          <div class="domain-footer">
-            <span style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">${count} document(en)</span>
-            <div style="display:flex; gap:0.4rem;">
-              <button type="button" class="btn-sm" data-cycle-status="${escHtml(d.id)}">Wissel status</button>
-              <button type="button" class="btn-sm btn-primary" data-open-domain="${escHtml(d.id)}">Documenten &rarr;</button>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join("");
-
-    grid.querySelectorAll("[data-cycle-status]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const dom = appState.domains.find(x => x.id === btn.dataset.cycleStatus);
-        if (!dom) return;
-        const idx = STATUS_ORDER.indexOf(dom.status);
-        dom.status = STATUS_ORDER[(idx + 1) % STATUS_ORDER.length];
-        saveState();
-        renderDomains();
-        showToast(`Status van '${dom.naam}' gewijzigd naar ${dom.status}.`);
-      });
-    });
-
-    grid.querySelectorAll("[data-open-domain]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.getElementById("docDomainFilter").value = btn.dataset.openDomain;
-        renderDocuments();
-        switchTab("sec-documenten");
-      });
-    });
-
-    populateDomainSelects();
-  }
-
-  function populateDomainSelects() {
-    const docDomain = document.getElementById("docDomain");
-    const docFilter = document.getElementById("docDomainFilter");
-    const prevFilter = docFilter.value || "ALLE";
-
-    docDomain.innerHTML = appState.domains
-      .map(d => `<option value="${escHtml(d.id)}">${escHtml(d.naam)} (${escHtml(d.pad)})</option>`)
-      .join("");
-
-    docFilter.innerHTML = `<option value="ALLE">Alle domeinen</option>` +
-      appState.domains.map(d => `<option value="${escHtml(d.id)}">${escHtml(d.naam)}</option>`).join("");
-    docFilter.value = prevFilter;
-  }
-
-  document.getElementById("domainSearch").addEventListener("input", renderDomains);
-  document.getElementById("domainStatusFilter").addEventListener("change", renderDomains);
-
-  document.getElementById("formAddDomain").addEventListener("submit", e => {
-    e.preventDefault();
-    const naam = document.getElementById("newDomName").value.trim();
-    let pad = document.getElementById("newDomPath").value.trim();
-    if (!pad.startsWith("/")) pad = "/" + pad;
-    if (!pad.endsWith("/")) pad = pad + "/";
-    const status = document.getElementById("newDomStatus").value;
-    const omschrijving = document.getElementById("newDomDesc").value.trim();
-
-    appState.domains.push({
-      id: "dom-" + Date.now().toString(36),
-      naam,
-      pad,
-      status,
-      omschrijving
-    });
-    saveState();
-    e.target.reset();
-    renderDomains();
-    showToast(`Domein '${naam}' toegevoegd.`);
-  });
-
-  /* =========================================================================
-     5. SECTIE 2: DOCUMENTEN & DOSSIERS (FILEREADER + ZWART LAKKEN + SHA-256)
-     ========================================================================= */
-  function redactText(input, extraTermsCsv) {
-    let text = String(input || "");
-    text = text.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[EMAIL_VERWIJDERD]");
-    text = text.replace(/(\+31|06|0[1-9][0-9])[\s-]?[0-9]{7,8}/g, "[TEL_VERWIJDERD]");
-    text = text.replace(/\b[1-9][0-9]{3}\s?[A-Za-z]{2}\b/g, "[POSTCODE_VERWIJDERD]");
-
-    const terms = String(extraTermsCsv || "")
-      .split(",")
-      .map(t => t.trim())
-      .filter(Boolean);
-    terms.forEach(term => {
-      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      text = text.replace(new RegExp(escaped, "gi"), "[GEPSEUDONIMISEERD]");
-    });
-    return text;
-  }
-
-  document.getElementById("docFileInput").addEventListener("change", e => {
+  // Bestand inlezen
+  document.getElementById("fileInput").addEventListener("change", (e) => {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = ev => {
-      document.getElementById("docContent").value = String(ev.target.result || "");
-      if (!document.getElementById("docTitle").value.trim()) {
-        document.getElementById("docTitle").value = file.name;
-      }
-      showToast(`Lokaal bestand '${file.name}' ingelezen (niet geüpload).`);
+    reader.onload = (ev) => {
+      const text = String(ev.target.result || "");
+      document.getElementById("rawTextArea").value = text;
+      splitTextIntoFragments(text);
+      showToast(`Bestand '${file.name}' succesvol ingelezen.`);
     };
     reader.readAsText(file, "UTF-8");
   });
 
-  document.getElementById("btnRedactDoc").addEventListener("click", () => {
-    const contentEl = document.getElementById("docContent");
-    const terms = document.getElementById("docSensitiveTerms").value;
-    contentEl.value = redactText(contentEl.value, terms);
-    showToast("Tekst zwart gelakt en gepseudonimiseerd.");
+  document.getElementById("btnSplitFragments").addEventListener("click", () => {
+    const text = document.getElementById("rawTextArea").value;
+    splitTextIntoFragments(text);
+    showToast("Tekst opgesplitst in bewakingsvakken.");
   });
 
-  document.getElementById("formAddDoc").addEventListener("submit", async e => {
-    e.preventDefault();
-    const titel = document.getElementById("docTitle").value.trim();
-    const domainId = document.getElementById("docDomain").value;
-    const zaaknummer = document.getElementById("docCase").value.trim() || "NVT";
-    const klicRef = document.getElementById("docKlic").value.trim() || "NVT";
-    const bron = document.getElementById("docSource").value.trim() || document.getElementById("podUri").value.trim();
-    const inhoud = document.getElementById("docContent").value.trim();
-    const hash = await sha256Hex(`${titel}|${domainId}|${zaaknummer}|${inhoud}`);
+  function splitTextIntoFragments(text) {
+    // Splits op basis van alinea's of kopteksten (# of \n\n)
+    const rawParts = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+    if (rawParts.length === 0) {
+      fragments = [{ id: "f1", text: text.trim() }];
+    } else {
+      fragments = rawParts.map((part, idx) => ({
+        id: "frag-" + (idx + 1),
+        text: part
+      }));
+    }
+    renderFragments();
+    updateCombined();
+  }
 
-    appState.documents.unshift({
-      id: "DOC-" + Date.now().toString().slice(-5),
-      titel,
-      domainId,
-      zaaknummer,
-      klicRef,
-      bron,
-      inhoud,
-      datum: new Date().toISOString().slice(0, 10),
-      sha256: hash
-    });
+  function renderFragments() {
+    const container = document.getElementById("fragmentContainer");
+    document.getElementById("fragmentCount").textContent = fragments.length;
 
-    saveState();
-    e.target.reset();
-    renderDomains();
-    renderDocuments();
-    showToast("Document opgeslagen met SHA-256 integriteitshash.");
-  });
-
-  function renderDocuments() {
-    const q = document.getElementById("docSearch").value.trim().toLowerCase();
-    const domFilter = document.getElementById("docDomainFilter").value || "ALLE";
-    const list = document.getElementById("docList");
-
-    const filtered = appState.documents.filter(doc => {
-      const matchDom = domFilter === "ALLE" || doc.domainId === domFilter;
-      const matchQ = !q ||
-        doc.titel.toLowerCase().includes(q) ||
-        doc.zaaknummer.toLowerCase().includes(q) ||
-        doc.klicRef.toLowerCase().includes(q) ||
-        doc.inhoud.toLowerCase().includes(q) ||
-        (doc.sha256 || "").toLowerCase().includes(q);
-      return matchDom && matchQ;
-    });
-
-    document.getElementById("docCount").textContent = filtered.length;
-
-    if (filtered.length === 0) {
-      list.innerHTML = `<p style="color:var(--text-muted);">Geen documenten gevonden.</p>`;
+    if (fragments.length === 0) {
+      container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:2rem 0;">Geen fragmenten beschikbaar.</p>`;
       return;
     }
 
-    list.innerHTML = filtered.map(doc => {
-      const dom = appState.domains.find(d => d.id === doc.domainId);
-      const domLabel = dom ? `${dom.naam} (${dom.pad})` : doc.domainId;
-      return `
-        <article class="doc-item">
-          <div class="doc-head">
-            <div>
-              <div class="doc-title">${escHtml(doc.titel)}</div>
-              <div style="font-size:0.78rem; color:var(--text-muted);">
-                <strong>${escHtml(domLabel)}</strong> &bull; Zaak/Kenmerk: <code>${escHtml(doc.zaaknummer)}</code> &bull; KLIC/IMKL: <code>${escHtml(doc.klicRef)}</code> &bull; ${escHtml(doc.datum)}
-              </div>
-            </div>
-            <span class="badge badge-ok">SHA-256 Geverifieerd</span>
+    container.innerHTML = fragments.map((f, idx) => `
+      <div class="fragment-box" data-id="${f.id}">
+        <div class="fragment-header">
+          <span><strong>Vak #${idx + 1}</strong> (${f.id})</span>
+          <div style="display:flex; gap:0.3rem;">
+            <button type="button" class="btn-sm" data-action="up" ${idx === 0 ? 'disabled' : ''}>&uarr;</button>
+            <button type="button" class="btn-sm" data-action="down" ${idx === fragments.length - 1 ? 'disabled' : ''}>&darr;</button>
+            <button type="button" class="btn-sm" data-action="delete" style="color:var(--meekrab);">&times;</button>
           </div>
-          <div class="doc-content">${escHtml(doc.inhoud)}</div>
-          <div class="mono" style="color:var(--text-muted);">
-            SHA-256: ${escHtml(doc.sha256 || "wordt berekend...")}<br>
-            Bron: ${escHtml(doc.bron || "—")}
-          </div>
-        </article>
-      `;
-    }).join("");
-  }
-
-  document.getElementById("docSearch").addEventListener("input", renderDocuments);
-  document.getElementById("docDomainFilter").addEventListener("change", renderDocuments);
-
-  /* =========================================================================
-     6. SECTIE 3: SOLID CONNECTOR, RDF/ACL GENERATOR, AES-256-GCM & BUGTRACKER
-     ========================================================================= */
-  function buildFullTurtle() {
-    const podUri = document.getElementById("podUri").value.trim() || "https://pod.dezeekrant.nl/public/westerschelde-pipe/";
-    const webId = document.getElementById("webId").value.trim() || "https://pod.dezeekrant.nl/profile/card#me";
-    const now = new Date().toISOString();
-
-    let ttl = `@prefix dcterms: <http://purl.org/dc/terms/>.\n`;
-    ttl += `@prefix org: <http://www.w3.org/ns/org#>.\n`;
-    ttl += `@prefix prov: <http://www.w3.org/ns/prov#>.\n`;
-    ttl += `@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.\n`;
-    ttl += `@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.\n`;
-    ttl += `@prefix pb: <${podUri}schema.ttl#>.\n\n`;
-
-    ttl += `<${podUri}padmos-beheergroep.ttl>\n`;
-    ttl += `  a prov:Entity;\n`;
-    ttl += `  dcterms:title "Padmos Beheergroep — Domeinen & Documenten Bundel"@nl;\n`;
-    ttl += `  dcterms:creator <${webId}>;\n`;
-    ttl += `  dcterms:modified "${now}"^^xsd:dateTime.\n\n`;
-
-    appState.domains.forEach(d => {
-      ttl += `<#${d.id}>\n`;
-      ttl += `  a pb:Domein;\n`;
-      ttl += `  rdfs:label "${escTtl(d.naam)}"@nl;\n`;
-      ttl += `  pb:podPad "${escTtl(d.pad)}";\n`;
-      ttl += `  pb:status "${escTtl(d.status)}";\n`;
-      ttl += `  dcterms:description "${escTtl(d.omschrijving)}"@nl.\n\n`;
-    });
-
-    appState.documents.forEach(doc => {
-      ttl += `<#${doc.id}>\n`;
-      ttl += `  a pb:Document;\n`;
-      ttl += `  dcterms:title "${escTtl(doc.titel)}"@nl;\n`;
-      ttl += `  pb:domein <#${doc.domainId}>;\n`;
-      ttl += `  pb:zaaknummer "${escTtl(doc.zaaknummer)}";\n`;
-      ttl += `  pb:klicRef "${escTtl(doc.klicRef)}";\n`;
-      ttl += `  dcterms:issued "${escTtl(doc.datum)}";\n`;
-      ttl += `  pb:sha256 "${escTtl(doc.sha256)}";\n`;
-      ttl += `  dcterms:abstract "${escTtl(doc.inhoud)}"@nl.\n\n`;
-    });
-
-    return ttl;
-  }
-
-  function buildAcl() {
-    const webId = document.getElementById("webId").value.trim() || "https://pod.dezeekrant.nl/profile/card#me";
-    return `@prefix acl: <http://www.w3.org/ns/auth/acl#>.\n@prefix foaf: <http://xmlns.com/foaf/0.1/>.\n\n<#owner>\n  a acl:Authorization;\n  acl:agent <${webId}>;\n  acl:accessTo <./>;\n  acl:default <./>;\n  acl:mode acl:Read, acl:Write, acl:Control.\n\n<#publicRead>\n  a acl:Authorization;\n  acl:agentClass foaf:Agent;\n  acl:accessTo <./>;\n  acl:default <./>;\n  acl:mode acl:Read.\n`;
-  }
-
-  async function updateResourceTable(resources) {
-    const tbody = document.getElementById("podResourceTable");
-    const rows = [];
-    for (const r of resources) {
-      const size = new TextEncoder().encode(r.content).length;
-      const hash = await sha256Hex(r.content);
-      rows.push(`
-        <tr>
-          <td class="mono">${escHtml(r.name)}</td>
-          <td>${size} B</td>
-          <td class="mono">${hash.slice(0, 16)}&hellip;</td>
-        </tr>
-      `);
-    }
-    tbody.innerHTML = rows.join("");
-  }
-
-  function getAuthHeaders(contentType) {
-    const headers = {};
-    if (contentType) headers["Content-Type"] = contentType;
-    const token = document.getElementById("podToken").value.trim();
-    if (token) headers["Authorization"] = `Bearer ${token}`;
-    return headers;
-  }
-
-  document.getElementById("btnGenTtlBundle").addEventListener("click", async () => {
-    const ttl = buildFullTurtle();
-    document.getElementById("solidPayload").value = ttl;
-    const hash = await sha256Hex(ttl);
-    document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256: " + hash;
-    await updateResourceTable([
-      { name: "padmos-beheergroep.ttl", content: ttl },
-      { name: ".acl", content: buildAcl() }
-    ]);
-    showToast("RDF/Turtle bundel gegenereerd en gehasht.");
-  });
-
-  document.getElementById("btnGenAcl").addEventListener("click", async () => {
-    const acl = buildAcl();
-    document.getElementById("solidPayload").value = acl;
-    const hash = await sha256Hex(acl);
-    document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256 (.acl): " + hash;
-    showToast("W3C .acl (WAC) gegenereerd in payload-veld.");
-  });
-
-  document.getElementById("btnSolidHead").addEventListener("click", async () => {
-    const uri = document.getElementById("podUri").value.trim();
-    try {
-      const res = await fetch(uri, { method: "HEAD", headers: getAuthHeaders() });
-      showToast(`POD HEAD status: ${res.status} ${res.statusText}`);
-    } catch (err) {
-      addBugEntry(`HEAD ${uri} geblokkeerd (CORS/offline)`);
-      showToast("POD HEAD mislukt (CORS of offline) — gelogd in ICT Bugtracker.");
-    }
-  });
-
-  document.getElementById("btnSolidGet").addEventListener("click", async () => {
-    const uri = document.getElementById("podUri").value.trim();
-    try {
-      const res = await fetch(uri, { method: "GET", headers: getAuthHeaders("text/turtle") });
-      const text = await res.text();
-      document.getElementById("solidPayload").value = text;
-      const hash = await sha256Hex(text);
-      document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256 (GET): " + hash;
-      await updateResourceTable([{ name: uri, content: text }]);
-      showToast(`Solid Data geladen (${res.status}).`);
-    } catch (err) {
-      addBugEntry(`GET ${uri} niet bereikbaar (CORS/offline) — lokale bundel geladen`);
-      const ttl = buildFullTurtle();
-      document.getElementById("solidPayload").value = ttl;
-      await updateResourceTable([{ name: "lokaal://padmos-beheergroep.ttl", content: ttl }]);
-      showToast("Externe POD niet bereikbaar; lokale RDF-bundel geladen.");
-    }
-  });
-
-  document.getElementById("btnSolidPut").addEventListener("click", async () => {
-    const base = document.getElementById("podUri").value.trim().replace(/\/?$/, "/");
-    const target = base + "padmos-beheergroep.ttl";
-    const payload = document.getElementById("solidPayload").value.trim() || buildFullTurtle();
-    try {
-      const res = await fetch(target, {
-        method: "PUT",
-        headers: getAuthHeaders("text/turtle"),
-        body: payload
-      });
-      if (res.ok) {
-        showToast(`Succesvol gesynchroniseerd naar POD (PUT ${res.status}).`);
-      } else {
-        addBugEntry(`PUT ${target} gaf HTTP ${res.status}`);
-        showToast(`POD PUT gaf HTTP ${res.status} — gelogd in Bugtracker.`);
-      }
-    } catch (err) {
-      addBugEntry(`PUT ${target} geblokkeerd (CORS/401/offline)`);
-      showToast("POD PUT geblokkeerd (CORS/offline) — gelogd in ICT Bugtracker.");
-    }
-  });
-
-  document.getElementById("btnCalcBundleSha").addEventListener("click", async () => {
-    const payload = document.getElementById("solidPayload").value;
-    if (!payload) {
-      showToast("Payload is leeg. Genereer eerst een bundel of plak tekst.");
-      return;
-    }
-    const hash = await sha256Hex(payload);
-    document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256: " + hash;
-    showToast("SHA-256 berekend.");
-  });
-
-  document.getElementById("btnAesEncrypt").addEventListener("click", async () => {
-    const pw = document.getElementById("aesPassword").value;
-    const payload = document.getElementById("solidPayload").value;
-    if (!pw) { showToast("Vul eerst een wachtwoord in voor AES-256-GCM."); return; }
-    if (!payload) { showToast("Geen payload om te versleutelen."); return; }
-    try {
-      const enc = await encryptAesGcm(payload, pw);
-      document.getElementById("solidPayload").value = enc;
-      const hash = await sha256Hex(enc);
-      document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256 (AES-256-GCM): " + hash;
-      showToast("Payload versleuteld met AES-256-GCM (PBKDF2).");
-    } catch (e) {
-      showToast("Versleuteling mislukt.");
-    }
-  });
-
-  document.getElementById("btnAesDecrypt").addEventListener("click", async () => {
-    const pw = document.getElementById("aesPassword").value;
-    const payload = document.getElementById("solidPayload").value;
-    if (!pw) { showToast("Vul het wachtwoord in om te ontsleutelen."); return; }
-    try {
-      const dec = await decryptAesGcm(payload, pw);
-      document.getElementById("solidPayload").value = dec;
-      const hash = await sha256Hex(dec);
-      document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256 (Ontsleuteld): " + hash;
-      showToast("Payload succesvol ontsleuteld.");
-    } catch (e) {
-      showToast("Ontsleuteling mislukt: onjuist wachtwoord of ongeldige ciphertext.");
-    }
-  });
-
-  function addBugEntry(text) {
-    const nextNum = String(appState.bugs.length + 1).padStart(2, "0");
-    appState.bugs.unshift({
-      id: `#ICT-${nextNum}`,
-      text,
-      time: new Date().toISOString().slice(0, 16).replace("T", " ")
-    });
-    saveState();
-    renderBugs();
-  }
-
-  function renderBugs() {
-    document.getElementById("bugList").innerHTML = appState.bugs.map(b => `
-      <li>
-        <span><strong>${escHtml(b.id)}:</strong> ${escHtml(b.text)}</span>
-        <span style="color:var(--text-muted); font-size:0.75rem;">${escHtml(b.time)}</span>
-      </li>
+        </div>
+        <textarea class="fragment-input" rows="3">${f.text}</textarea>
+      </div>
     `).join("");
+
+    // Event listeners voor textarea en knoppen
+    container.querySelectorAll(".fragment-box").forEach(box => {
+      const id = box.dataset.id;
+      const textarea = box.querySelector("textarea");
+      
+      textarea.addEventListener("input", () => {
+        const item = fragments.find(x => x.id === id);
+        if (item) {
+          item.text = textarea.value;
+          updateCombined();
+        }
+      });
+
+      box.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const action = btn.dataset.action;
+          const index = fragments.findIndex(x => x.id === id);
+          if (index === -1) return;
+
+          if (action === "up" && index > 0) {
+            const temp = fragments[index];
+            fragments[index] = fragments[index - 1];
+            fragments[index - 1] = temp;
+            renderFragments();
+            updateCombined();
+          } else if (action === "down" && index < fragments.length - 1) {
+            const temp = fragments[index];
+            fragments[index] = fragments[index + 1];
+            fragments[index + 1] = temp;
+            renderFragments();
+            updateCombined();
+          } else if (action === "delete") {
+            fragments.splice(index, 1);
+            renderFragments();
+            updateCombined();
+            showToast("Fragment verwijderd.");
+          }
+        });
+      });
+    });
   }
 
-  document.getElementById("btnLogBug").addEventListener("click", () => {
-    const input = document.getElementById("bugInput");
-    const val = input.value.trim();
-    if (!val) return;
-    addBugEntry(val);
-    input.value = "";
-    showToast("Melding toegevoegd aan ICT Bugtracker.");
+  document.getElementById("btnAddFragment").addEventListener("click", () => {
+    fragments.push({
+      id: "frag-" + Date.now().toString(36),
+      text: "Nieuw tekstfragment..."
+    });
+    renderFragments();
+    updateCombined();
+    showToast("Nieuw fragment toegevoegd.");
   });
 
-  /* =========================================================================
-     7. SECTIE 4: EXPORT & INTEGRITEIT + WIS LOKALE OPSLAG
-     ========================================================================= */
-  function downloadFile(filename, content) {
-    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  document.getElementById("btnClearAll").addEventListener("click", () => {
+    fragments = [];
+    document.getElementById("rawTextArea").value = "";
+    renderFragments();
+    updateCombined();
+    showToast("Alle fragmenten gewist.");
+  });
+
+  async function updateCombined() {
+    const combined = fragments.map(f => f.text).join("\n\n");
+    document.getElementById("combinedOutput").value = combined;
+    const hash = await sha256Hex(combined);
+    document.getElementById("globalHashBar").textContent = "SHA-256: " + hash;
+  }
+
+  document.getElementById("btnExportCombined").addEventListener("click", async () => {
+    const combined = document.getElementById("combinedOutput").value;
+    if (!combined.trim()) {
+      showToast("Geen inhoud om te exporteren.");
+      return;
+    }
+    const blob = new Blob([combined], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = filename;
+    a.download = "gecombineerd-dossier.md";
     a.click();
     URL.revokeObjectURL(url);
-  }
-
-  document.getElementById("dlTtl").addEventListener("click", () => {
-    downloadFile("padmos-beheergroep.ttl", buildFullTurtle());
-    showToast("Gedownload: padmos-beheergroep.ttl");
-  });
-
-  document.getElementById("dlAcl").addEventListener("click", () => {
-    downloadFile(".acl", buildAcl());
-    showToast("Gedownload: .acl (WAC)");
-  });
-
-  document.getElementById("dlJson").addEventListener("click", () => {
-    downloadFile("beheergroep-documenten.json", JSON.stringify(appState, null, 2));
-    showToast("Gedownload: beheergroep-documenten.json");
-  });
-
-  document.getElementById("dlSha").addEventListener("click", async () => {
-    const files = [
-      { name: "padmos-beheergroep.ttl", content: buildFullTurtle() },
-      { name: ".acl", content: buildAcl() },
-      { name: "beheergroep-documenten.json", content: JSON.stringify(appState, null, 2) }
-    ];
-    const lines = [];
-    for (const f of files) {
-      const h = await sha256Hex(f.content);
-      lines.push(`${h}  ${f.name}`);
-    }
-    downloadFile("SHA256SUMS.txt", lines.join("\n") + "\n");
-    showToast("Gedownload: SHA256SUMS.txt");
-  });
-
-  const clearConfirmBox = document.getElementById("clearConfirmBox");
-  document.getElementById("btnRequestClear").addEventListener("click", () => {
-    clearConfirmBox.classList.add("visible");
-  });
-  document.getElementById("btnCancelClear").addEventListener("click", () => {
-    clearConfirmBox.classList.remove("visible");
-  });
-  document.getElementById("btnConfirmClear").addEventListener("click", async () => {
-    localStorage.removeItem(STORAGE_KEY);
-    appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
-    await ensureAllDocHashes();
-    clearConfirmBox.classList.remove("visible");
-    renderDomains();
-    renderDocuments();
-    renderBugs();
-    showToast("Lokale opslag gewist en standaard voorbeelddossiers hersteld.");
-  });
-
-  /* =========================================================================
-     8. INITIALISATIE
-     ========================================================================= */
-  async function ensureAllDocHashes() {
-    for (const doc of appState.documents) {
-      if (!doc.sha256) {
-        doc.sha256 = await sha256Hex(`${doc.titel}|${doc.domainId}|${doc.zaaknummer}|${doc.inhoud}`);
-      }
-    }
-  }
-
-  window.addEventListener("load", async () => {
-    applyFont();
-    await ensureAllDocHashes();
-    saveState();
-    renderDomains();
-    renderDocuments();
-    renderBugs();
+    showToast("Gecombineerd dossier succesvol gedownload als Markdown.");
   });
 })();
 </script>
+
 </body>
 </html>
