@@ -857,6 +857,7 @@
               <button type="button" class="btn-compact" id="btnImgZoomOut" aria-label="Uitzoomen">Zoom -</button>
               <button type="button" class="btn-compact" id="btnImgZoomReset">100%</button>
               <button type="button" class="btn-compact" id="btnImgZoomIn" aria-label="Inzoomen">Zoom +</button>
+              <button type="button" class="btn-compact btn-ok" id="btnExtractStudioImg">Extract Tekst uit Beeld</button>
             </div>
             <div class="viewport-wrap" id="studioViewport" tabindex="0" aria-label="Bronbeeld weergavegebied">
               <img id="studioRefImg" alt="Ingelezen boekpagina ter transcriptie">
@@ -1637,9 +1638,60 @@
     return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
+  function sha256Fallback(str) {
+    const bytes = new TextEncoder().encode(str);
+    const K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const bitLen = bytes.length * 8;
+    const padLen = ((bytes.length + 9 + 63) & ~63);
+    const buf = new Uint8Array(padLen);
+    buf.set(bytes);
+    buf[bytes.length] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 4, bitLen >>> 0, false);
+    dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+    const W = new Uint32Array(64);
+    for (let off = 0; off < padLen; off += 64) {
+      for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = ((W[i-15]>>>7)|(W[i-15]<<25)) ^ ((W[i-15]>>>18)|(W[i-15]<<14)) ^ (W[i-15]>>>3);
+        const s1 = ((W[i-2]>>>17)|(W[i-2]<<15)) ^ ((W[i-2]>>>19)|(W[i-2]<<13)) ^ (W[i-2]>>>10);
+        W[i] = (W[i-16] + s0 + W[i-7] + s1) >>> 0;
+      }
+      let [a,b,c,d,e,f,g,h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7));
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+        const S0 = ((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10));
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H = [(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,(H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+    }
+    return H.map(x => x.toString(16).padStart(8, "0")).join("");
+  }
+
   async function sha256Hex(text) {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text || "")));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    const s = String(text || "");
+    if (window.crypto && window.crypto.subtle) {
+      try {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      } catch (e) { /* fallback */ }
+    }
+    return sha256Fallback(s);
   }
 
   function bytesToB64(bytes) {
@@ -1693,8 +1745,29 @@
     const a = document.createElement("a");
     a.href = url;
     a.download = filename;
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  async function safeFetch(url, options = {}, timeoutMs = 10000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { ...options, signal: controller.signal });
+      clearTimeout(timer);
+      return { ok: res.ok, status: res.status, res, error: null };
+    } catch (err) {
+      clearTimeout(timer);
+      const isAbort = err && err.name === "AbortError";
+      return {
+        ok: false,
+        status: 0,
+        res: null,
+        error: isAbort ? "Time-out: server reageert niet binnen de tijd." : "Geen netwerkverbinding of CORS geblokkeerd (lokaal/offline)."
+      };
+    }
   }
 
   function formatTime(sec) {
@@ -1915,6 +1988,7 @@
       showToast(`Boekfoto '${file.name}' lokaal geladen.`);
     };
     reader.readAsDataURL(file);
+    e.target.value = "";
   });
 
   /* =========================================================================
@@ -2141,6 +2215,8 @@
       showToast(`Tekst geëxtraheerd uit '${file.name}' (${extracted.length} tekens).`);
     } catch (err) {
       showToast(err.message || "Extractie mislukt.");
+    } finally {
+      e.target.value = "";
     }
   });
 
@@ -2271,10 +2347,14 @@
   const audioTranscriptEl = document.getElementById("audioTranscript");
   const audioStatusBadge = document.getElementById("audioStatusBadge");
 
+  let currentAudioUrl = null;
   document.getElementById("audioFileInput").addEventListener("change", e => {
     const file = e.target.files[0];
     if (!file) return;
-    audioPlayer.src = URL.createObjectURL(file);
+    if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+    currentAudioUrl = URL.createObjectURL(file);
+    audioPlayer.src = currentAudioUrl;
+    e.target.value = "";
     showToast(`Audiobestand '${file.name}' lokaal geladen.`);
   });
 
@@ -2460,6 +2540,12 @@
 
   function stopCamera() {
     if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+    if (typeof liveOcrTimer !== "undefined" && liveOcrTimer) {
+      clearInterval(liveOcrTimer);
+      liveOcrTimer = null;
+    }
+    const swAuto = document.getElementById("swLiveOcrAuto");
+    if (swAuto) swAuto.checked = false;
     videoEl.srcObject = null;
     videoEl.style.display = "none";
     placeholderEl.style.display = "block";
@@ -2521,6 +2607,7 @@
           <strong>${escHtml(s.id)} (${escHtml(s.time)})</strong>
           <div class="touch-bar">
             <button type="button" class="btn-compact btn-primary" data-use-snap="${idx}" style="flex:1;">Naar Studio</button>
+            <button type="button" class="btn-compact btn-ok" data-ocr-snap="${idx}">OCR</button>
             <a href="${s.dataUrl}" download="${escHtml(s.id)}.jpg" class="btn btn-compact">JPG</a>
           </div>
         </div>
@@ -2540,6 +2627,14 @@
         showToast(`${s.id} geladen in Transcribeer Studio.`);
       });
     });
+
+    gal.querySelectorAll("[data-ocr-snap]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const s = snapshots[Number(btn.dataset.ocrSnap)];
+        if (!s) return;
+        await extractTextFromDataUrl(s.dataUrl, s.id);
+      });
+    });
   }
 
   /* =========================================================================
@@ -2549,6 +2644,68 @@
   const liveOcrOutput = document.getElementById("liveOcrOutput");
   let liveOcrTimer = null;
   let liveOcrBusy = false;
+
+  async function runLocalImageOcr(canvas) {
+    const engine = document.getElementById("liveOcrEngine").value;
+    if (engine === "browser") {
+      if (typeof window.TextDetector === "undefined") {
+        throw new Error("Browser TextDetector API niet actief in deze browser. Kies 'Lokale Ollama Vision' in tab 3.");
+      }
+      const detector = new window.TextDetector();
+      const results = await detector.detect(canvas);
+      return results.map(r => r.rawValue).join("\n").trim();
+    }
+    const endpoint = document.getElementById("ollamaEndpoint").value.trim() || "http://localhost:11434/api/generate";
+    const model = document.getElementById("ollamaModel").value.trim() || "llama3.2-vision";
+    const b64 = canvas.toDataURL("image/jpeg", 0.92).split(",")[1];
+    const result = await safeFetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model,
+        prompt: "Transcribeer alle zichtbare tekst op deze afbeelding exact zoals geschreven (inclusief Latijn, Oudgrieks of historische spelling). Geef alleen de getranscribeerde tekst terug zonder uitleg.",
+        images: [b64],
+        stream: false
+      })
+    }, 25000);
+    if (!result.ok) {
+      throw new Error(result.error || `Lokale Ollama antwoordde met status ${result.status}. Controleer of model '${model}' actief is.`);
+    }
+    const data = await result.res.json();
+    return String(data.response || "").trim();
+  }
+
+  async function extractTextFromDataUrl(dataUrl, label) {
+    try {
+      showToast(`Bezig met tekst-extractie uit '${label}'...`);
+      const img = new Image();
+      img.src = dataUrl;
+      await img.decode();
+      const canvas = document.getElementById("snapCanvas");
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      const extracted = await runLocalImageOcr(canvas);
+      if (extracted) {
+        pageTextEl.value = pageTextEl.value ? pageTextEl.value + "\n\n" + extracted : extracted;
+        switchTab("sec-studio");
+        showToast(`Tekst uit '${label}' (${extracted.length} tekens) ingelezen in Boekeditor.`);
+      } else {
+        showToast(`Geen tekst herkend in '${label}'.`);
+      }
+    } catch (err) {
+      showToast(err.message || "Lokale beeld-OCR mislukt (controleer Ollama op localhost:11434).");
+    }
+  }
+
+  document.getElementById("btnExtractStudioImg").addEventListener("click", async () => {
+    if (!studioImg.src || studioImg.style.display === "none") {
+      showToast("Laad eerst een boekfoto via 'Kies Boekfoto' of maak een scan.");
+      return;
+    }
+    await extractTextFromDataUrl(studioImg.src, "Boekfoto");
+  });
 
   async function extractTextFromLivestreamFrame() {
     if (!mediaStream || !videoEl.videoWidth) {
@@ -2571,34 +2728,7 @@
       ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
       ctx.restore();
 
-      const engine = document.getElementById("liveOcrEngine").value;
-      let extracted = "";
-
-      if (engine === "browser") {
-        if (typeof window.TextDetector === "undefined") {
-          throw new Error("Browser TextDetector API niet actief. Kies 'Lokale Ollama Vision'.");
-        }
-        const detector = new window.TextDetector();
-        const results = await detector.detect(canvas);
-        extracted = results.map(r => r.rawValue).join("\n").trim();
-      } else {
-        const endpoint = document.getElementById("ollamaEndpoint").value.trim() || "http://localhost:11434/api/generate";
-        const model = document.getElementById("ollamaModel").value.trim() || "llama3.2-vision";
-        const b64 = canvas.toDataURL("image/jpeg", 0.9).split(",")[1];
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            model,
-            prompt: "Transcribeer alle zichtbare tekst op deze afbeelding exact zoals geschreven (inclusief Latijn, Oudgrieks of historische spelling). Geef alleen de getranscribeerde tekst terug zonder uitleg.",
-            images: [b64],
-            stream: false
-          })
-        });
-        if (!res.ok) throw new Error(`Ollama foutstatus: ${res.status}`);
-        const data = await res.json();
-        extracted = String(data.response || "").trim();
-      }
+      const extracted = await runLocalImageOcr(canvas);
 
       if (extracted) {
         liveOcrOutput.value = liveOcrOutput.value ? liveOcrOutput.value + "\n\n" + extracted : extracted;
@@ -2611,8 +2741,13 @@
         liveOcrStatus.textContent = "OCR: Geen tekst herkend";
       }
     } catch (err) {
-      liveOcrStatus.textContent = "OCR: Fout / Niet bereikbaar";
-      showToast(err.message || "Lokale livestream OCR mislukt (controleer Ollama CORS/poort 11434).");
+      if (liveOcrTimer) {
+        clearInterval(liveOcrTimer);
+        liveOcrTimer = null;
+        document.getElementById("swLiveOcrAuto").checked = false;
+      }
+      liveOcrStatus.textContent = "OCR: Lokaal niet bereikbaar (gestopt)";
+      showToast(err.message || "Lokale OCR niet bereikbaar. Auto-Extract is gepauzeerd.");
     } finally {
       liveOcrBusy = false;
     }
@@ -2723,8 +2858,20 @@
   });
 
   document.getElementById("btnCopyConverted").addEventListener("click", async () => {
-    await navigator.clipboard.writeText(document.getElementById("convOutput").value);
-    showToast("Uitvoer gekopieerd naar klembord.");
+    const outEl = document.getElementById("convOutput");
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(outEl.value);
+      } else {
+        outEl.select();
+        document.execCommand("copy");
+      }
+      showToast("Uitvoer gekopieerd naar klembord.");
+    } catch (e) {
+      outEl.select();
+      document.execCommand("copy");
+      showToast("Uitvoer gekopieerd (fallback).");
+    }
   });
 
   document.getElementById("btnBackToStudio").addEventListener("click", () => {
@@ -3075,26 +3222,29 @@
 
   document.getElementById("btnSolidGet").addEventListener("click", async () => {
     const uri = document.getElementById("podUri").value.trim();
-    try {
-      const res = await fetch(uri, { method: "GET", headers: authHeaders("text/turtle") });
-      const txt = await res.text();
-      document.getElementById("solidPayload").value = txt;
-      document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256 (GET): " + await sha256Hex(txt);
-      showToast(`Solid POD geladen (${res.status}).`);
-    } catch (e) {
-      showToast("POD niet bereikbaar (CORS of offline).");
+    if (!uri) return showToast("Vul een geldige POD Container URI in.");
+    const result = await safeFetch(uri, { method: "GET", headers: authHeaders("text/turtle") }, 10000);
+    if (!result.res) {
+      showToast("POD lokaal/offline niet bereikbaar. Gebruik 'Genereer RDF/Turtle Bundel' voor offline opslag.");
+      return;
     }
+    const txt = await result.res.text();
+    document.getElementById("solidPayload").value = txt;
+    document.getElementById("bundleShaBar").textContent = "BUNDLE SHA-256 (GET): " + await sha256Hex(txt);
+    showToast(`Solid POD geladen (HTTP ${result.status}).`);
   });
 
   document.getElementById("btnSolidPut").addEventListener("click", async () => {
-    const target = document.getElementById("podUri").value.trim().replace(/\/?$/, "/") + "nehalennia.ttl";
+    const uri = document.getElementById("podUri").value.trim();
+    if (!uri) return showToast("Vul een geldige POD Container URI in.");
+    const target = uri.replace(/\/?$/, "/") + "nehalennia.ttl";
     const body = document.getElementById("solidPayload").value.trim() || buildFullTurtle();
-    try {
-      const res = await fetch(target, { method: "PUT", headers: authHeaders("text/turtle"), body });
-      showToast(`POD PUT status: ${res.status}`);
-    } catch (e) {
-      showToast("POD PUT geblokkeerd (CORS/401/offline).");
+    const result = await safeFetch(target, { method: "PUT", headers: authHeaders("text/turtle"), body }, 10000);
+    if (!result.res) {
+      showToast("POD PUT niet mogelijk (offline of CORS). Download nehalennia.ttl lokaal via de exportknop.");
+      return;
     }
+    showToast(`POD PUT voltooid (HTTP ${result.status}).`);
   });
 
   document.getElementById("btnCalcSha").addEventListener("click", async () => {
@@ -3104,6 +3254,7 @@
   });
 
   document.getElementById("btnAesEncrypt").addEventListener("click", async () => {
+    if (!window.crypto || !window.crypto.subtle) return showToast("AES-256-GCM vereist localhost of HTTPS.");
     const pw = document.getElementById("aesPassword").value;
     const txt = document.getElementById("solidPayload").value;
     if (!pw || !txt) return showToast("Vul wachtwoord en payload in.");
